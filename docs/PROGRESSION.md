@@ -20,9 +20,9 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 | 10 | Interactions immersives | ✅ | étape 6 |
 | 11 | Panier | ✅ à vérifier dans la boutique | étape 7 |
 | 12 | Pages informatives | ✅ textes [À REMPLACER] à rédiger | étape 8 |
-| 13 | Optimisation mobile | ⏳ | |
-| 14 | SEO | ⏳ | |
-| 15 | Performances | ⏳ | |
+| 13 | Optimisation mobile | ✅ | étape 9 |
+| 14 | SEO | ✅ | étape 9 |
+| 15 | Performances | ✅ à mesurer sur la boutique (Lighthouse) | étape 9 |
 | 16 | Tests fonctionnels | ⏳ | |
 | 17 | Corrections finales | ⏳ | |
 
@@ -98,6 +98,12 @@ Nouvelles sections réutilisables (`assets/tapis-pages.css`) : `tapis-page-heade
 Modèles : `page.about` (photo, philosophie, importance du tapis, approche de sélection, inspirations et valeurs, invitation), `page.contact` (+ FAQ), `page.faq`, `page.size-guide` (dispositions illustrées, mesure en 3 étapes, texte, FAQ), `page.materials`, `page.shipping`, `page` (par défaut).
 Tous les textes provisoires sont marqués [À REMPLACER] ; aucun atelier, fondateur, origine ni engagement inventé. Mentions légales, CGV et confidentialité : pages de règles natives de Shopify (Paramètres → Règles), liées dans le footer.
 Testé sur maquette (contact + FAQ, 1440 et 375 px) : aucun débordement.
+
+### 2 décembre 2026 — Étapes 13 à 15 (mobile, SEO, performances)
+- Mobile : test automatique sur maquettes (fiche produit, collection, contact, galerie suspendue) à 375, 390, 430, 768, 1024, 1440 et 1920 px → aucun débordement horizontal. Cibles tactiles ≥ 44 px, barre d'achat et bouton « Filtrer » fixes en bas, galeries au doigt, rien n'exige le survol.
+- Recherche : résultats en cartes tapis (pastilles, dimensions), mêmes filtres et grille que les collections.
+- SEO : un seul H1 par modèle (hero, collection, liste, produit, pages, panier, recherche) ; fil d'Ariane + BreadcrumbList ; données structurées produit natives de Shopify (prix, dispo, variantes) ; FAQPage uniquement avec de vraies réponses ; aucune note ni avis inventé ; canonique, title, description et Open Graph de Dawn conservés ; textes alternatifs = ceux des médias Shopify ; aucun traceur ajouté.
+- Performances : CSS et JS chargés uniquement par les sections qui les utilisent, JS en `defer` ; image LCP en `fetchpriority="high"` (hero, aperçu produit, photo de collection) ; autres images en lazy-load avec `srcset` ; polices en `font-display: swap` et préchargées (Dawn) ; aucune dépendance externe. Total des fichiers tapis-* ≈ 130 Ko non compressés, répartis par page. Mesure Lighthouse à faire sur la boutique.
 
 ## Décisions prises
 - ✅ 2 décembre 2026 — Gris taupe passé de `#77736B` à **`#6F6B63`** (4,87:1 sur ivoire, AA). Sur beige : grand texte uniquement.
