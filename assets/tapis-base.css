@@ -1,0 +1,503 @@
+/*
+ * tapis-base.css — Design system de la boutique (chargé sur toutes les pages, après base.css de Dawn).
+ * Toutes les valeurs viennent des variables --tapis-* (snippets/tapis-variables.liquid)
+ * ou des variables de Dawn (--buttons-radius, --page-width, schémas de couleurs…).
+ * Mobile d'abord. Points de rupture Dawn : 750px et 990px.
+ */
+
+/* ---------- Socle ---------- */
+
+html,
+body {
+  overflow-x: clip; /* aucun débordement horizontal, sans casser position: sticky */
+}
+
+body {
+  font-size: var(--tapis-body-size);
+  line-height: var(--tapis-line-height);
+  letter-spacing: 0;
+  color: rgb(var(--color-foreground));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media screen and (min-width: 750px) {
+  body {
+    font-size: var(--tapis-body-size);
+  }
+}
+
+::selection {
+  background: rgba(var(--tapis-color-accent-rgb), 0.18);
+  color: inherit;
+}
+
+/* ---------- Titres (Fraunces) ---------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+.h0,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.hxl,
+.hxxl {
+  letter-spacing: var(--tapis-heading-tracking);
+  line-height: var(--tapis-heading-line-height);
+  text-wrap: balance;
+}
+
+.hxxl,
+.hxl,
+.h0,
+h1,
+.h1 {
+  font-size: var(--tapis-h1);
+}
+
+@media only screen and (min-width: 750px) {
+  .hxxl,
+  .hxl,
+  .h0,
+  h1,
+  .h1 {
+    font-size: var(--tapis-h1);
+  }
+}
+
+h2,
+.h2 {
+  font-size: var(--tapis-h2);
+}
+
+@media only screen and (min-width: 750px) {
+  h2,
+  .h2 {
+    font-size: var(--tapis-h2);
+  }
+}
+
+h3,
+.h3 {
+  font-size: var(--tapis-h3);
+  line-height: 1.25;
+}
+
+@media only screen and (min-width: 750px) {
+  h3,
+  .h3 {
+    font-size: var(--tapis-h3);
+  }
+}
+
+h4,
+.h4 {
+  font-size: var(--tapis-h4);
+  line-height: 1.35;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* ---------- Boutons (Manrope) ---------- */
+
+.button,
+.shopify-challenge__button,
+.customer button {
+  font-family: var(--font-body-family);
+  font-size: var(--tapis-nav-size);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.06em;
+  min-height: 4.8rem;
+  padding: 0 3.2rem;
+  transition:
+    background-color var(--tapis-duration-fast) var(--tapis-ease),
+    color var(--tapis-duration-fast) var(--tapis-ease),
+    box-shadow var(--tapis-duration-fast) var(--tapis-ease);
+}
+
+/* Bouton d'accent vert olive — à utiliser avec parcimonie (achat, action principale). */
+.button.tapis-button--accent {
+  --color-button: var(--tapis-color-accent-rgb);
+  --color-button-text: 255, 255, 255;
+  --border-opacity: 0;
+}
+
+@media (hover: hover) {
+  .button.tapis-button--accent:not([disabled]):hover {
+    background-color: var(--tapis-color-accent-hover);
+  }
+}
+
+.button--full-width {
+  width: 100%;
+}
+
+/* Lien éditorial avec soulignement fin */
+.tapis-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  text-decoration-color: rgba(var(--color-foreground), 0.35);
+  transition: text-decoration-color var(--tapis-duration-fast) var(--tapis-ease);
+}
+
+@media (hover: hover) {
+  .tapis-link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ---------- Conteneurs et sections ---------- */
+
+.page-width {
+  padding-left: var(--tapis-gutter);
+  padding-right: var(--tapis-gutter);
+}
+
+@media screen and (min-width: 750px) {
+  .page-width {
+    padding-left: var(--tapis-gutter);
+    padding-right: var(--tapis-gutter);
+  }
+}
+
+.tapis-container {
+  width: 100%;
+  max-width: calc(var(--tapis-page-width) + 2 * var(--tapis-gutter));
+  margin-inline: auto;
+  padding-inline: var(--tapis-gutter);
+}
+
+.tapis-container--narrow {
+  max-width: calc(76rem + 2 * var(--tapis-gutter));
+}
+
+.tapis-container--full {
+  max-width: none;
+}
+
+.tapis-section {
+  padding-block: var(--tapis-section-space);
+}
+
+.tapis-section--tight {
+  padding-block: calc(var(--tapis-section-space) * 0.5);
+}
+
+.tapis-section--flush-top {
+  padding-top: 0;
+}
+
+.tapis-section--flush-bottom {
+  padding-bottom: 0;
+}
+
+.tapis-section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.6rem 4rem;
+  margin-bottom: clamp(2.8rem, 4vw, 5.6rem);
+}
+
+.tapis-section-header--center {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tapis-section-header > :first-child {
+  max-width: 64rem;
+}
+
+.tapis-section-header h2,
+.tapis-section-header .h2 {
+  margin: 0;
+}
+
+/* ---------- Typographie utilitaire ---------- */
+
+.tapis-eyebrow {
+  display: inline-block;
+  margin: 0 0 1.2rem;
+  font-family: var(--font-body-family);
+  font-size: var(--tapis-eyebrow-size);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--tapis-color-text-muted);
+}
+
+.tapis-lead {
+  font-size: calc(var(--tapis-body-size) + 2px);
+  line-height: 1.6;
+  max-width: 60ch;
+}
+
+.tapis-muted {
+  color: var(--tapis-color-text-muted);
+}
+
+/* Sur fond sombre/accent, le gris taupe n'est pas lisible : on dérive du texte du schéma. */
+.color-scheme-3 .tapis-muted,
+.color-scheme-4 .tapis-muted,
+.color-scheme-3 .tapis-eyebrow,
+.color-scheme-4 .tapis-eyebrow {
+  color: rgba(var(--color-foreground), 0.78);
+}
+
+.tapis-small {
+  font-size: var(--tapis-small-size);
+  line-height: 1.55;
+}
+
+.tapis-placeholder-note {
+  /* Repère visible des textes provisoires [À REMPLACER] dans l'éditeur uniquement */
+  outline: 1px dashed var(--tapis-color-accent-2);
+  outline-offset: 4px;
+}
+
+/* ---------- Bordures et séparateurs ---------- */
+
+.tapis-rule {
+  border: 0;
+  border-top: var(--tapis-border);
+  margin: 0;
+}
+
+.tapis-bordered {
+  border: var(--tapis-border);
+  border-radius: var(--tapis-radius);
+}
+
+/* ---------- Médias ---------- */
+
+.tapis-media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--tapis-radius);
+  background-color: var(--tapis-color-beige);
+}
+
+.tapis-media > img,
+.tapis-media > picture > img,
+.tapis-media > svg,
+.tapis-media > video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tapis-media--zoom > img,
+.tapis-media--zoom > picture > img {
+  transition: transform var(--tapis-duration-slow) var(--tapis-ease-out);
+}
+
+@media (hover: hover) {
+  .tapis-media--zoom:hover > img,
+  .tapis-media--zoom:hover > picture > img,
+  .tapis-zoom-trigger:hover .tapis-media--zoom > img,
+  .tapis-zoom-trigger:hover .tapis-media--zoom > picture > img {
+    transform: scale(var(--tapis-zoom));
+  }
+}
+
+.tapis-media--placeholder svg {
+  fill: rgba(var(--tapis-color-text-rgb), 0.18);
+}
+
+/* ---------- Sélecteurs de variantes ---------- */
+
+/* Pastille de coloris : circulaire, couleur ou texture réelle */
+.tapis-swatch {
+  --swatch-size: 3.6rem;
+  position: relative;
+  display: inline-block;
+  width: var(--swatch-size);
+  height: var(--swatch-size);
+  border-radius: 50%;
+  background: var(--swatch-background, var(--tapis-color-beige)) center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(var(--tapis-color-text-rgb), 0.12);
+}
+
+.tapis-swatch-input {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 4.4rem; /* cible tactile ≥ 44 px */
+  height: 4.4rem;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.tapis-swatch-input::after {
+  content: '';
+  position: absolute;
+  inset: 0.1rem;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  transition: border-color var(--tapis-duration-fast) var(--tapis-ease);
+}
+
+input:checked + .tapis-swatch-input::after,
+.tapis-swatch-input[aria-pressed='true']::after,
+.tapis-swatch-input.is-active::after {
+  border-color: var(--tapis-color-text);
+}
+
+input:focus-visible + .tapis-swatch-input::after {
+  border-color: var(--tapis-color-accent);
+  outline: 2px solid var(--tapis-color-accent);
+  outline-offset: 2px;
+}
+
+input.disabled + .tapis-swatch-input .tapis-swatch,
+.tapis-swatch-input.is-unavailable .tapis-swatch {
+  opacity: 0.45;
+}
+
+input.disabled + .tapis-swatch-input .tapis-swatch::after,
+.tapis-swatch-input.is-unavailable .tapis-swatch::after {
+  /* barre diagonale « indisponible » */
+  content: '';
+  position: absolute;
+  inset: 50% -2px auto;
+  height: 1px;
+  background: var(--tapis-color-text);
+  transform: rotate(-45deg);
+}
+
+/* Pilule de dimensions */
+.tapis-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.4rem;
+  padding: 0.8rem 1.6rem;
+  border: 1px solid var(--tapis-color-border);
+  border-radius: var(--variant-pills-radius);
+  background: transparent;
+  font-family: var(--font-body-family);
+  font-size: var(--tapis-nav-size);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  color: rgb(var(--color-foreground));
+  cursor: pointer;
+  transition:
+    border-color var(--tapis-duration-fast) var(--tapis-ease),
+    background-color var(--tapis-duration-fast) var(--tapis-ease),
+    color var(--tapis-duration-fast) var(--tapis-ease);
+}
+
+@media (hover: hover) {
+  .tapis-pill:hover {
+    border-color: var(--tapis-color-text-muted);
+  }
+}
+
+input:checked + .tapis-pill,
+.tapis-pill[aria-pressed='true'],
+.tapis-pill.is-active {
+  border-color: var(--tapis-color-text);
+  background-color: var(--tapis-color-text);
+  color: var(--tapis-color-ivoire);
+}
+
+input:focus-visible + .tapis-pill {
+  outline: 2px solid var(--tapis-color-accent);
+  outline-offset: 2px;
+}
+
+input.disabled + .tapis-pill,
+.tapis-pill.is-unavailable {
+  color: var(--tapis-color-text-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+/* ---------- Compteur rond (panier) ---------- */
+
+.tapis-count-bubble {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.8rem;
+  height: 1.8rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background-color: var(--tapis-color-accent);
+  color: var(--tapis-color-white);
+  font-family: var(--font-body-family);
+  font-size: 1.1rem;
+  font-weight: var(--font-body-weight-bold);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Icônes fines ---------- */
+
+.tapis-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Champs de formulaire ---------- */
+
+/* Bordures de champs : contraste ≥ 3:1 exigé par le WCAG pour les composants d'interface. */
+.tapis-field {
+  width: 100%;
+  min-height: 4.8rem;
+  padding: 1.2rem 1.6rem;
+  border: 1px solid var(--tapis-color-text-muted);
+  border-radius: var(--inputs-radius);
+  background: var(--tapis-color-white);
+  color: var(--tapis-color-text);
+  font: inherit;
+  font-size: max(16px, var(--tapis-body-size)); /* évite le zoom auto d'iOS */
+  transition: border-color var(--tapis-duration-fast) var(--tapis-ease);
+}
+
+.tapis-field:focus-visible {
+  outline: 2px solid var(--tapis-color-accent);
+  outline-offset: 1px;
+  border-color: var(--tapis-color-accent);
+}
+
+/* ---------- Mouvement : réglage global et préférence système ---------- */
+
+.tapis-motion-off *,
+.tapis-motion-off *::before,
+.tapis-motion-off *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

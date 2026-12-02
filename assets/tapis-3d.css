@@ -1,0 +1,160 @@
+/*
+ * tapis-3d.css — Primitives de profondeur partagées (hero, rail immersif, aperçu produit).
+ * Simulation 100 % CSS : perspective + transforms + preserve-3d. Aucune image n'est recolorée.
+ * À charger uniquement par les sections qui l'utilisent.
+ *
+ * Structure :
+ *   <div class="tapis-stage">
+ *     <div class="tapis-rug" data-tapis-tilt style="--rug-ratio: 160 / 230">
+ *       <div class="tapis-rug__surface"><img …></div>
+ *       <span class="tapis-rug__sheen" aria-hidden="true"></span>
+ *     </div>
+ *     <span class="tapis-rug__shadow" aria-hidden="true"></span>
+ *   </div>
+ *
+ * --rx / --ry : inclinaison (pilotée par tapis-tilt.js, ordinateur uniquement)
+ * --tilt-x / --tilt-y : position normalisée du pointeur (-1 à 1, sans unité)
+ * --rug-base-rx : inclinaison de repos (tapis « posé au sol » vu en légère plongée)
+ * --rug-ratio : largeur / longueur réelle du tapis (dimensions de la variante)
+ */
+
+.tapis-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: var(--tapis-perspective);
+  perspective-origin: 50% 30%;
+  isolation: isolate;
+}
+
+.tapis-rug {
+  --rx: 0deg;
+  --ry: 0deg;
+  --lift: 0px;
+  --rug-base-rx: 0deg;
+  --rug-ratio: 2 / 3;
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--rug-ratio);
+  transform-style: preserve-3d;
+  transform: rotateX(calc(var(--rug-base-rx) + var(--rx))) rotateY(var(--ry)) translateZ(var(--lift));
+  transition:
+    transform var(--tapis-duration-slow) var(--tapis-ease-out),
+    aspect-ratio var(--tapis-duration-slow) var(--tapis-ease-out),
+    width var(--tapis-duration-slow) var(--tapis-ease-out);
+}
+
+/* Pendant le suivi de la souris : réponse immédiate, pas de traîne. */
+.tapis-rug.is-tilting {
+  transition:
+    transform 120ms linear,
+    aspect-ratio var(--tapis-duration-slow) var(--tapis-ease-out),
+    width var(--tapis-duration-slow) var(--tapis-ease-out);
+}
+
+.tapis-rug--floor {
+  --rug-base-rx: 28deg;
+}
+
+.tapis-rug__surface {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--tapis-radius-sm);
+  background-color: var(--tapis-color-beige);
+  /* tranche du tapis : un liseré plus sombre suggère l'épaisseur */
+  box-shadow:
+    inset 0 0 0 1px rgba(var(--tapis-color-text-rgb), 0.06),
+    0 1px 0 rgba(var(--tapis-color-text-rgb), 0.18),
+    0 2px 0 rgba(var(--tapis-color-text-rgb), 0.08);
+}
+
+.tapis-rug__surface img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--tapis-duration) var(--tapis-ease);
+}
+
+/* Fondu entre deux photos de variantes (vraies photos uniquement) */
+.tapis-rug__surface img + img {
+  position: absolute;
+  inset: 0;
+}
+
+.tapis-rug__surface img.is-leaving {
+  opacity: 0;
+}
+
+/* Reflet doux qui suit l'inclinaison (lumière rasante sur les fibres) */
+.tapis-rug__sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 35%,
+    rgba(255, 255, 255, 0.14) 48%,
+    rgba(255, 255, 255, 0) 62%
+  );
+  background-size: 220% 100%;
+  background-position: calc(50% + var(--tilt-x, 0) * -18%) 0;
+  mix-blend-mode: soft-light;
+  transition: background-position var(--tapis-duration-slow) var(--tapis-ease-out);
+}
+
+.tapis-rug.is-tilting .tapis-rug__sheen {
+  transition: background-position 120ms linear;
+}
+
+/* Ombre au sol : diffuse, jamais prononcée */
+.tapis-rug__shadow {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -4%;
+  height: 14%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(var(--tapis-color-text-rgb), 0.22), transparent);
+  filter: blur(10px);
+  transform: translateX(calc(var(--shadow-shift, 0) * 1px));
+  pointer-events: none;
+  z-index: -1;
+  transition: transform var(--tapis-duration-slow) var(--tapis-ease-out), opacity var(--tapis-duration) var(--tapis-ease);
+}
+
+/* Élévation (survol, sélection) */
+.tapis-rug.is-lifted {
+  --lift: 24px;
+}
+
+.tapis-stage:has(.tapis-rug.is-lifted) .tapis-rug__shadow {
+  opacity: 0.75;
+  transform: translateX(calc(var(--shadow-shift, 0) * 1px)) scale(1.04, 1.25);
+}
+
+/* ---------- Désactivations ---------- */
+
+/* Réglage « effets 3D » désactivé, ou préférence système : tapis à plat, sans mouvement. */
+.tapis-3d-off .tapis-rug,
+.tapis-motion-off .tapis-rug {
+  --rx: 0deg !important;
+  --ry: 0deg !important;
+  --lift: 0px !important;
+  --rug-base-rx: 0deg !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tapis-rug {
+    --rx: 0deg !important;
+    --ry: 0deg !important;
+    --lift: 0px !important;
+    transition: none !important;
+  }
+
+  .tapis-rug__sheen {
+    display: none;
+  }
+}

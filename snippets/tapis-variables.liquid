@@ -1,0 +1,81 @@
+{% doc %}
+  Variables CSS globales de la boutique (design system « tapis »).
+  Toutes les valeurs proviennent des réglages du thème (config/settings_schema.json).
+  Rendu une seule fois, dans layout/theme.liquid, après les variables de Dawn.
+{% enddoc %}
+{%- liquid
+  assign h1_min = settings.tapis_h1_mobile
+  assign h1_max = settings.tapis_h1_desktop
+  assign h2_min = settings.tapis_h2_mobile
+  assign h2_max = settings.tapis_h2_desktop
+  assign h1_delta = h1_max | minus: h1_min
+  assign h2_delta = h2_max | minus: h2_min
+  assign line_height = settings.tapis_line_height | divided_by: 10.0
+  assign heading_tracking = settings.tapis_heading_letter_spacing | divided_by: 1000.0
+  assign zoom = settings.tapis_image_zoom | divided_by: 100.0 | plus: 1
+-%}
+{% style %}
+  :root {
+    /* Palette de la marque */
+    --tapis-color-ivoire: {{ settings.tapis_color_ivoire }};
+    --tapis-color-beige: {{ settings.tapis_color_beige }};
+    --tapis-color-text: {{ settings.tapis_color_text }};
+    --tapis-color-text-rgb: {{ settings.tapis_color_text.red }}, {{ settings.tapis_color_text.green }}, {{ settings.tapis_color_text.blue }};
+    --tapis-color-text-muted: {{ settings.tapis_color_text_muted }};
+    --tapis-color-accent: {{ settings.tapis_color_accent }};
+    --tapis-color-accent-rgb: {{ settings.tapis_color_accent.red }}, {{ settings.tapis_color_accent.green }}, {{ settings.tapis_color_accent.blue }};
+    --tapis-color-accent-hover: {{ settings.tapis_color_accent | color_darken: 6 }};
+    --tapis-color-accent-2: {{ settings.tapis_color_accent_2 }};
+    --tapis-color-border: {{ settings.tapis_color_border }};
+    --tapis-color-white: {{ settings.tapis_color_white }};
+
+    /* Typographie : tailles fluides entre 375 px et 1440 px de large */
+    --tapis-h1: clamp({{ h1_min }}px, calc({{ h1_min }}px + {{ h1_delta }} * ((100vw - 375px) / 1065)), {{ h1_max }}px);
+    --tapis-h2: clamp({{ h2_min }}px, calc({{ h2_min }}px + {{ h2_delta }} * ((100vw - 375px) / 1065)), {{ h2_max }}px);
+    --tapis-h3: clamp(20px, calc(20px + 6 * ((100vw - 375px) / 1065)), 26px);
+    --tapis-h4: 18px;
+    --tapis-body-size: {{ settings.tapis_body_size }}px;
+    --tapis-small-size: {{ settings.tapis_body_size | minus: 2 }}px;
+    --tapis-nav-size: {{ settings.tapis_nav_size }}px;
+    --tapis-eyebrow-size: 12px;
+    --tapis-line-height: {{ line_height }};
+    --tapis-heading-line-height: 1.12;
+    --tapis-heading-tracking: {{ heading_tracking }}em;
+
+    /* Mise en page */
+    --tapis-page-width: {{ settings.page_width }}px;
+    --tapis-gutter: {{ settings.tapis_gutter_mobile }}px;
+    --tapis-section-space: {{ settings.tapis_section_spacing_mobile }}px;
+    --tapis-radius: {{ settings.tapis_radius }}px;
+    --tapis-radius-sm: {{ settings.tapis_radius | at_most: 3 }}px;
+    --tapis-border: 1px solid var(--tapis-color-border);
+
+    /* Mouvement */
+    --tapis-duration: {{ settings.tapis_duration }}ms;
+    --tapis-duration-fast: {{ settings.tapis_duration | times: 0.6 | round | at_least: 200 }}ms;
+    --tapis-duration-slow: {{ settings.tapis_duration | times: 1.4 | round | at_most: 500 }}ms;
+    --tapis-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --tapis-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --tapis-zoom: {{ zoom }};
+    --tapis-tilt-max: {% if settings.tapis_3d_enabled %}{{ settings.tapis_tilt_strength }}{% else %}0{% endif %}deg;
+    --tapis-perspective: 1400px;
+
+    /* Ombres douces (jamais prononcées) */
+    --tapis-shadow-soft: 0 1px 2px rgba(var(--tapis-color-text-rgb), 0.04), 0 8px 24px -12px rgba(var(--tapis-color-text-rgb), 0.12);
+    --tapis-shadow-lift: 0 2px 4px rgba(var(--tapis-color-text-rgb), 0.04), 0 24px 48px -24px rgba(var(--tapis-color-text-rgb), 0.22);
+  }
+
+  @media screen and (min-width: 750px) {
+    :root {
+      --tapis-gutter: {{ settings.tapis_gutter_mobile | plus: settings.tapis_gutter_desktop | divided_by: 2 }}px;
+      --tapis-section-space: {{ settings.tapis_section_spacing_mobile | plus: settings.tapis_section_spacing_desktop | divided_by: 2 }}px;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    :root {
+      --tapis-gutter: {{ settings.tapis_gutter_desktop }}px;
+      --tapis-section-space: {{ settings.tapis_section_spacing_desktop }}px;
+    }
+  }
+{% endstyle %}

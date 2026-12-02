@@ -1,5 +1,5 @@
 <!doctype html>
-<html class="js" lang="{{ request.locale.iso_code }}">
+<html class="js{% unless settings.tapis_motion_enabled %} tapis-motion-off{% endunless %}{% unless settings.tapis_3d_enabled %} tapis-3d-off{% endunless %}" lang="{{ request.locale.iso_code }}">
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -119,7 +119,8 @@
       {% endfor %}
 
       {{ scheme_classes | prepend: 'body' }} {
-        color: rgba(var(--color-foreground), 0.75);
+        {%- comment %} tapis: texte en noir charbon plein (Dawn l'atténuait à 75 %) {% endcomment %}
+        color: rgb(var(--color-foreground));
         background-color: rgb(var(--color-background));
       }
 
@@ -279,6 +280,9 @@
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
+    {%- comment %} tapis: design system de la boutique (variables issues des réglages + styles de base) {% endcomment %}
+    {%- render 'tapis-variables' -%}
+    {{ 'tapis-base.css' | asset_url | stylesheet_tag }}
     <link rel="stylesheet" href="{{ 'component-cart-items.css' | asset_url }}" media="print" onload="this.media='all'">
 
     {%- if settings.cart_type == 'drawer' -%}
