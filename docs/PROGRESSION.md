@@ -105,6 +105,11 @@ Testé sur maquette (contact + FAQ, 1440 et 375 px) : aucun débordement.
 - SEO : un seul H1 par modèle (hero, collection, liste, produit, pages, panier, recherche) ; fil d'Ariane + BreadcrumbList ; données structurées produit natives de Shopify (prix, dispo, variantes) ; FAQPage uniquement avec de vraies réponses ; aucune note ni avis inventé ; canonique, title, description et Open Graph de Dawn conservés ; textes alternatifs = ceux des médias Shopify ; aucun traceur ajouté.
 - Performances : CSS et JS chargés uniquement par les sections qui les utilisent, JS en `defer` ; image LCP en `fetchpriority="high"` (hero, aperçu produit, photo de collection) ; autres images en lazy-load avec `srcset` ; polices en `font-display: swap` et préchargées (Dawn) ; aucune dépendance externe. Total des fichiers tapis-* ≈ 130 Ko non compressés, répartis par page. Mesure Lighthouse à faire sur la boutique.
 
+### 2 décembre 2026 — Aperçu Shopify : erreur « lost its lock » résolue
+Cause : le dossier `~/Documents` est synchronisé par iCloud Drive ; iCloud modifie la date du verrou `.shopify/dev/*.lock` environ 3 s après sa création, ce que Shopify CLI interprète comme une perte de verrou (test reproduit hors CLI).
+Correctif : `.shopify` (dossier technique de la CLI, ignoré par Git) est devenu un lien vers `.shopify.nosync`, qu'iCloud ne synchronise pas. Le projet reste à sa place.
+Recommandation : à terme, déplacer le dépôt hors d'iCloud (ex. `~/Developer/boutique-tapis1`), iCloud pouvant aussi perturber Git.
+
 ## Décisions prises
 - ✅ 2 décembre 2026 — Gris taupe passé de `#77736B` à **`#6F6B63`** (4,87:1 sur ivoire, AA). Sur beige : grand texte uniquement.
 

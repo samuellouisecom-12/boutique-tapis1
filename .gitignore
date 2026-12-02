@@ -12,3 +12,6 @@ node_modules
 *.zip
 # Outils locaux (Claude Code)
 .claude/
+
+# Dossier technique de Shopify CLI hors synchronisation iCloud (voir docs/PROGRESSION.md)
+.shopify.nosync
