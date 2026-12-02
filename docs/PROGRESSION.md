@@ -23,8 +23,8 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 | 13 | Optimisation mobile | ✅ | étape 9 |
 | 14 | SEO | ✅ | étape 9 |
 | 15 | Performances | ✅ à mesurer sur la boutique (Lighthouse) | étape 9 |
-| 16 | Tests fonctionnels | ⏳ | |
-| 17 | Corrections finales | ⏳ | |
+| 16 | Tests fonctionnels | 🟡 maquettes OK ; boutique réelle à tester | — |
+| 17 | Corrections finales | 🟡 première passe faite | `9e25583` |
 
 ## Journal
 ### 2 décembre 2026 — Étapes 1 à 5
