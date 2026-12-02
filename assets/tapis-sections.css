@@ -1,0 +1,663 @@
+/*
+ * tapis-sections.css — Sections éditoriales de la boutique
+ * (réassurance, collections, inspiration par pièce, marque, guide des tailles, avis, newsletter).
+ * Chargé uniquement par ces sections.
+ */
+
+/* ---------- Espacements verticaux réglables ---------- */
+
+.tapis-section--normal {
+  padding-block: var(--tapis-section-space);
+}
+
+.tapis-section--tight {
+  padding-block: calc(var(--tapis-section-space) * 0.55);
+}
+
+.tapis-section--compact {
+  padding-block: 2.4rem;
+}
+
+.tapis-section-header__text {
+  margin-top: 1.6rem;
+  max-width: 56ch;
+}
+
+.tapis-section-header__text p {
+  margin: 0;
+}
+
+.tapis-section-header--center .tapis-section-header__text {
+  margin-inline: auto;
+}
+
+.tapis-section-header__link {
+  font-size: var(--tapis-nav-size);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* Défilement horizontal au doigt (mobile) */
+.tapis-scroller {
+  display: flex;
+  gap: 1.6rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin-inline: calc(-1 * var(--tapis-gutter));
+  padding-inline: var(--tapis-gutter);
+  scroll-padding-inline: var(--tapis-gutter);
+}
+
+.tapis-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- Réassurance ---------- */
+
+.tapis-reassurance__list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.4rem 1.6rem;
+  margin: 0;
+  padding: 2.4rem 0;
+}
+
+.tapis-reassurance__list--bordered {
+  border-top: var(--tapis-border);
+  border-bottom: var(--tapis-border);
+}
+
+@media screen and (min-width: 990px) {
+  .tapis-reassurance__list {
+    grid-template-columns: repeat(var(--items, 4), minmax(0, 1fr));
+    gap: 3.2rem;
+    padding: 2.8rem 0;
+  }
+}
+
+.tapis-reassurance__item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+@media screen and (min-width: 990px) {
+  .tapis-reassurance__item {
+    justify-content: center;
+  }
+}
+
+.tapis-reassurance__icon {
+  display: inline-flex;
+  color: var(--tapis-color-accent);
+}
+
+.color-scheme-3 .tapis-reassurance__icon,
+.color-scheme-4 .tapis-reassurance__icon {
+  color: inherit;
+}
+
+.tapis-reassurance__icon .tapis-icon {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+
+.tapis-reassurance__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.tapis-reassurance__title {
+  font-size: var(--tapis-nav-size);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.03em;
+  line-height: 1.35;
+  color: rgb(var(--color-foreground));
+}
+
+/* ---------- Collections (composition éditoriale) ---------- */
+
+.tapis-collections__grid {
+  display: flex;
+  gap: 1.6rem;
+  margin: 0 calc(-1 * var(--tapis-gutter));
+  padding: 0 var(--tapis-gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--tapis-gutter);
+  scrollbar-width: none;
+}
+
+.tapis-collections__grid::-webkit-scrollbar {
+  display: none;
+}
+
+.tapis-collections__item {
+  flex: 0 0 78vw;
+  scroll-snap-align: start;
+}
+
+.tapis-collections__media {
+  aspect-ratio: 4 / 5;
+}
+
+@media screen and (min-width: 750px) {
+  .tapis-collections__grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 4rem 2.4rem;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+
+  .tapis-collections__item--small {
+    grid-column: span 2;
+  }
+
+  .tapis-collections__item--large {
+    grid-column: span 3;
+  }
+
+  .tapis-collections__item--wide {
+    grid-column: span 6;
+  }
+
+  .tapis-collections__item--large .tapis-collections__media {
+    aspect-ratio: 6 / 5;
+  }
+
+  .tapis-collections__item--wide .tapis-collections__media {
+    aspect-ratio: 12 / 5;
+  }
+}
+
+.tapis-collections__link {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tapis-collections__media .placeholder-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tapis-collections__caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.tapis-collections__title {
+  margin: 0;
+}
+
+.tapis-collections__text {
+  margin: 0;
+}
+
+@media (hover: hover) {
+  .tapis-collections__link:hover .tapis-collections__title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+}
+
+/* ---------- Inspiration par pièce ---------- */
+
+.tapis-rooms__grid {
+  display: flex;
+  gap: 1.2rem;
+  margin: 0 calc(-1 * var(--tapis-gutter));
+  padding: 0 var(--tapis-gutter);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--tapis-gutter);
+  scrollbar-width: none;
+}
+
+.tapis-rooms__grid::-webkit-scrollbar {
+  display: none;
+}
+
+.tapis-rooms__item {
+  flex: 0 0 72vw;
+  scroll-snap-align: start;
+}
+
+.tapis-rooms__media {
+  aspect-ratio: 3 / 4;
+  height: 100%;
+}
+
+@media screen and (min-width: 990px) {
+  .tapis-rooms__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: minmax(0, 1fr);
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    height: clamp(56rem, 62vw, 84rem);
+  }
+
+  .tapis-rooms__grid--5 .tapis-rooms__item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .tapis-rooms__grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: 1fr;
+    height: clamp(40rem, 32vw, 56rem);
+  }
+
+  .tapis-rooms__grid--3 .tapis-rooms__item:first-child,
+  .tapis-rooms__grid--2 .tapis-rooms__item {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .tapis-rooms__media {
+    aspect-ratio: auto;
+  }
+}
+
+.tapis-rooms__link {
+  position: relative;
+  display: block;
+  height: 100%;
+  color: #fff;
+  text-decoration: none;
+}
+
+.tapis-rooms__media .placeholder-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tapis-rooms__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.12) 38%, rgba(0, 0, 0, 0) 60%);
+  pointer-events: none;
+}
+
+.tapis-rooms__caption {
+  position: absolute;
+  left: 2rem;
+  right: 2rem;
+  bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+@media screen and (min-width: 990px) {
+  .tapis-rooms__caption {
+    left: 2.8rem;
+    right: 2.8rem;
+    bottom: 2.8rem;
+  }
+}
+
+.tapis-rooms__title {
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.2rem, 2vw, 3.2rem);
+  line-height: 1.15;
+  letter-spacing: var(--tapis-heading-tracking);
+}
+
+.tapis-rooms__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.06em;
+}
+
+.tapis-rooms__cta .tapis-icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  transition: transform var(--tapis-duration) var(--tapis-ease-out);
+}
+
+@media (hover: hover) {
+  .tapis-rooms__link:hover .tapis-rooms__cta .tapis-icon {
+    transform: translateX(0.4rem);
+  }
+}
+
+.tapis-rooms__link:focus-visible {
+  outline: 2px solid var(--tapis-color-accent);
+  outline-offset: 4px;
+}
+
+/* ---------- Présentation de la marque (asymétrique) ---------- */
+
+.tapis-story__grid {
+  display: grid;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .tapis-story__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 8rem;
+  }
+
+  .tapis-story--image-right .tapis-story__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .tapis-story--image-right .tapis-story__visual {
+    order: 2;
+  }
+}
+
+.tapis-story__visual {
+  position: relative;
+  padding-bottom: 0;
+}
+
+.tapis-story__visual:has(.tapis-story__media--detail) {
+  padding-bottom: 12%;
+}
+
+.tapis-story__media--main {
+  aspect-ratio: 4 / 5;
+}
+
+@media screen and (min-width: 990px) {
+  .tapis-story__media--main {
+    aspect-ratio: 5 / 6;
+    width: 88%;
+  }
+
+  .tapis-story--image-right .tapis-story__media--main {
+    margin-left: auto;
+  }
+}
+
+.tapis-story__media--detail {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 42%;
+  aspect-ratio: 1;
+  border: 0.8rem solid rgb(var(--color-background));
+}
+
+.tapis-story--image-right .tapis-story__media--detail {
+  right: auto;
+  left: 0;
+}
+
+.tapis-story__media .placeholder-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tapis-story__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  max-width: 52rem;
+}
+
+.tapis-story__heading {
+  margin: 0;
+}
+
+.tapis-story__text p {
+  margin: 0 0 1.2rem;
+}
+
+.tapis-story__text p:last-child {
+  margin-bottom: 0;
+}
+
+.tapis-story__button {
+  margin-top: 0.8rem;
+}
+
+/* ---------- Guide des tailles ---------- */
+
+.tapis-sizes__list {
+  display: flex;
+  gap: 1.6rem;
+  margin: 0 calc(-1 * var(--tapis-gutter));
+  padding: 0 var(--tapis-gutter) 0.4rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--tapis-gutter);
+  scrollbar-width: none;
+}
+
+.tapis-sizes__list::-webkit-scrollbar {
+  display: none;
+}
+
+.tapis-sizes__item {
+  flex: 0 0 70vw;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+@media screen and (min-width: 750px) {
+  .tapis-sizes__item {
+    flex-basis: 38vw;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .tapis-sizes__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 2.4rem;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+  }
+}
+
+.tapis-sizes__visual {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 1.2rem;
+  padding: 1.6rem;
+  border-radius: var(--tapis-radius);
+  background: var(--tapis-color-beige);
+}
+
+.color-scheme-2 .tapis-sizes__visual {
+  background: var(--tapis-color-ivoire);
+}
+
+.tapis-sizes__visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.tapis-room {
+  width: 100%;
+  height: 100%;
+}
+
+.tapis-room__floor rect {
+  fill: none;
+  stroke: none;
+}
+
+.tapis-room__rug {
+  fill: var(--tapis-color-accent-2);
+  fill-opacity: 0.32;
+  stroke: var(--tapis-color-accent-2);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.tapis-room__furniture {
+  fill: var(--tapis-color-ivoire);
+  fill-opacity: 0.85;
+  stroke: var(--tapis-color-text);
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.tapis-sizes__title {
+  margin: 0;
+  font-size: 1.9rem;
+}
+
+.tapis-sizes__dimensions {
+  margin: 0;
+  font-size: var(--tapis-nav-size);
+  font-weight: var(--font-body-weight-bold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.tapis-sizes__text {
+  margin: 0;
+}
+
+/* ---------- Avis clients ---------- */
+
+.tapis-reviews__list {
+  display: grid;
+  gap: 2.4rem;
+  margin: 0;
+}
+
+@media screen and (min-width: 990px) {
+  .tapis-reviews__list {
+    grid-template-columns: repeat(auto-fit, minmax(28rem, 1fr));
+    gap: 3.2rem;
+  }
+}
+
+.tapis-reviews__app {
+  grid-column: 1 / -1;
+}
+
+.tapis-reviews__figure {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  height: 100%;
+  margin: 0;
+  padding: 3.2rem;
+  border: var(--tapis-border);
+  border-radius: var(--tapis-radius);
+}
+
+.tapis-reviews__rating {
+  display: flex;
+  gap: 0.2rem;
+  margin: 0;
+  color: var(--tapis-color-accent);
+}
+
+.tapis-reviews__star .tapis-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.tapis-reviews__star.is-filled .tapis-icon {
+  fill: currentColor;
+}
+
+.tapis-reviews__quote {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-heading-family);
+  font-size: 1.9rem;
+  line-height: 1.5;
+  font-style: normal;
+}
+
+.tapis-reviews__quote p {
+  margin: 0;
+}
+
+.tapis-reviews__empty {
+  text-align: center;
+}
+
+/* ---------- Newsletter ---------- */
+
+.tapis-newsletter__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tapis-newsletter__heading {
+  margin: 0;
+}
+
+.tapis-newsletter__text {
+  margin-top: 1.6rem;
+  max-width: 48ch;
+}
+
+.tapis-newsletter__text p {
+  margin: 0;
+}
+
+.tapis-newsletter__form {
+  width: 100%;
+  max-width: 52rem;
+  margin-top: 3.2rem;
+}
+
+.tapis-newsletter__row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media screen and (min-width: 750px) {
+  .tapis-newsletter__row {
+    flex-direction: row;
+  }
+
+  .tapis-newsletter__row .tapis-field {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+.tapis-newsletter__message {
+  margin: 1.6rem 0 0;
+}
+
+.tapis-newsletter__legal {
+  margin-top: 1.6rem;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.tapis-newsletter__legal p {
+  margin: 0;
+}
+
+.tapis-newsletter__legal a {
+  color: inherit;
+}

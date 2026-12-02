@@ -97,6 +97,17 @@ Classes : `.tapis-container` (+ `--narrow`, `--full`), `.tapis-section` (+ `--ti
 - Changement de coloris : fondu entre **deux vraies photos** (`img.is-leaving`). Jamais de filtre ni de recoloration.
 - Inclinaison max : `tapis_tilt_strength` (0–12°, défaut 6°). Uniquement `(hover: hover) and (pointer: fine)`.
 
+## Sections et composants de l'accueil
+| Fichier | CSS | JS |
+|---|---|---|
+| `sections/tapis-hero.liquid` | `tapis-hero.css` | — |
+| `sections/tapis-reassurance.liquid`, `tapis-collections`, `tapis-rooms`, `tapis-brand-story`, `tapis-size-guide`, `tapis-reviews`, `tapis-newsletter` | `tapis-sections.css` | — |
+| `sections/tapis-rug-rail.liquid` | `tapis-rail.css` | `tapis-rail.js`, `tapis-tilt.js` |
+| `sections/tapis-featured-products.liquid` + `snippets/tapis-product-card.liquid` | `tapis-product-card.css` | — |
+
+Snippets utilitaires : `tapis-option-position` (repère l'option Coloris/Dimensions d'après les réglages), `tapis-icon` (icônes au trait), `tapis-room-illustration` (plans vus de dessus).
+Espacement par section : `tapis-section--compact` (24 px), `--tight` (55 %), `--normal` (réglage global).
+
 ## Mouvement
 - Durées : `--tapis-duration` (réglage 200–500 ms, défaut 350), `--tapis-duration-fast` (≥ 200 ms), `--tapis-duration-slow` (≤ 500 ms).
 - Courbes : `--tapis-ease`, `--tapis-ease-out`.

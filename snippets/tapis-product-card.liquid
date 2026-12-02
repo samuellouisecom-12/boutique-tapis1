@@ -1,0 +1,141 @@
+{% doc %}
+  Carte produit de la boutique : photo principale, photo secondaire au survol, nom, prix réel,
+  coloris disponibles (pastilles réelles) et dimensions disponibles.
+  Toute la carte est cliquable via le lien du titre (un seul lien pour les lecteurs d'écran).
+
+  @param {product} [product] - Produit à afficher. Vide = carte d'exemple (éditeur).
+  @param {boolean} [show_secondary_image] - Photo secondaire au survol (souris uniquement)
+  @param {boolean} [show_swatches] - Pastilles des coloris
+  @param {boolean} [show_sizes] - Dimensions disponibles
+  @param {string} [sizes] - Attribut sizes des images
+  @param {string} [heading_tag] - Balise du titre (h2, h3). Défaut : h3
+  @param {boolean} [eager] - Chargement immédiat de l'image (cartes visibles au chargement)
+  @param {number} [placeholder_index] - Numéro de l'illustration d'exemple
+
+  @example
+  {% render 'tapis-product-card', product: product, show_secondary_image: true, show_swatches: true, show_sizes: true %}
+{% enddoc %}
+{%- liquid
+  assign heading_tag = heading_tag | default: 'h3'
+  assign sizes = sizes | default: '(min-width: 990px) 25vw, 50vw'
+  assign loading = 'lazy'
+  if eager
+    assign loading = 'eager'
+  endif
+-%}
+
+{%- if product == blank -%}
+  {%- assign placeholder_number = placeholder_index | default: 1 | modulo: 6 | plus: 1 -%}
+  <article class="tapis-card tapis-card--placeholder">
+    <div class="tapis-card__media tapis-media">
+      {{ 'product-' | append: placeholder_number | placeholder_svg_tag: 'placeholder-svg' }}
+    </div>
+    <div class="tapis-card__info">
+      <{{ heading_tag }} class="tapis-card__title">{{ 'tapis.card.placeholder_title' | t }}</{{ heading_tag }}>
+      <div class="tapis-card__price">{% render 'price', placeholder: true %}</div>
+    </div>
+  </article>
+{%- else -%}
+  {%- liquid
+    assign primary = product.featured_media
+    assign primary_alt = primary.alt | default: product.title
+    assign secondary = null
+    if show_secondary_image and product.media.size > 1
+      assign secondary = product.media[1]
+    endif
+  -%}
+  {%- capture color_position -%}
+    {%- render 'tapis-option-position', product: product, names: settings.tapis_option_color_names -%}
+  {%- endcapture -%}
+  {%- capture size_position -%}
+    {%- render 'tapis-option-position', product: product, names: settings.tapis_option_size_names -%}
+  {%- endcapture -%}
+
+  <article class="tapis-card{% if secondary %} tapis-card--has-secondary{% endif %}">
+    <div class="tapis-card__media tapis-media">
+      {%- if primary != blank -%}
+        {{
+          primary.preview_image
+          | image_url: width: 1200
+          | image_tag:
+            class: 'tapis-card__image tapis-card__image--primary',
+            loading: loading,
+            widths: '320, 480, 640, 800, 1000, 1200',
+            sizes: sizes,
+            alt: primary_alt
+        }}
+        {%- if secondary -%}
+          {{
+            secondary.preview_image
+            | image_url: width: 1200
+            | image_tag:
+              class: 'tapis-card__image tapis-card__image--secondary',
+              loading: 'lazy',
+              widths: '320, 480, 640, 800, 1000, 1200',
+              sizes: sizes,
+              alt: ''
+          }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+      {%- unless product.available -%}
+        <span class="tapis-card__status tapis-small">{{ 'products.product.sold_out' | t }}</span>
+      {%- endunless -%}
+    </div>
+
+    <div class="tapis-card__info">
+      <{{ heading_tag }} class="tapis-card__title">
+        <a href="{{ product.url }}" class="tapis-card__link">{{ product.title | escape }}</a>
+      </{{ heading_tag }}>
+
+      <div class="tapis-card__price">
+        {%- render 'price', product: product -%}
+      </div>
+
+      {%- if show_swatches and color_position != blank -%}
+        {%- assign color_index = color_position | plus: 0 | minus: 1 -%}
+        {%- assign color_option = product.options_with_values[color_index] -%}
+        {%- assign color_values = color_option.values -%}
+        <div class="tapis-card__swatches">
+          <span class="visually-hidden">{{ color_option.name | escape }} :</span>
+          <ul class="tapis-card__swatch-list list-unstyled" role="list">
+            {%- for value in color_values limit: 5 -%}
+              {%- liquid
+                assign swatch_style = ''
+                if value.swatch.image
+                  assign swatch_url = value.swatch.image | image_url: width: 64
+                  assign swatch_style = '--swatch-background: url(' | append: swatch_url | append: ')'
+                elsif value.swatch.color
+                  assign swatch_style = '--swatch-background: rgb(' | append: value.swatch.color.rgb | append: ')'
+                elsif value.variant.featured_media
+                  assign swatch_url = value.variant.featured_media.preview_image | image_url: width: 64, height: 64, crop: 'center'
+                  assign swatch_style = '--swatch-background: url(' | append: swatch_url | append: ')'
+                endif
+              -%}
+              <li class="tapis-card__swatch-item">
+                <span class="tapis-swatch tapis-card__swatch" style="{{ swatch_style }}" title="{{ value | escape }}"></span>
+                <span class="visually-hidden">{{ value | escape }}{% unless forloop.last %},{% endunless %}</span>
+              </li>
+            {%- endfor -%}
+            {%- if color_values.size > 5 -%}
+              <li class="tapis-card__swatch-more tapis-small tapis-muted">+{{ color_values.size | minus: 5 }}</li>
+            {%- endif -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      {%- if show_sizes and size_position != blank -%}
+        {%- assign size_index = size_position | plus: 0 | minus: 1 -%}
+        {%- assign size_option = product.options_with_values[size_index] -%}
+        <p class="tapis-card__sizes tapis-small tapis-muted">
+          {%- if size_option.values.size <= 3 -%}
+            {{ size_option.values | join: ' · ' | escape }}
+          {%- else -%}
+            {{- 'tapis.card.sizes_range' | t: count: size_option.values.size, min: size_option.values.first, max: size_option.values.last | escape -}}
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+  </article>
+{%- endif -%}

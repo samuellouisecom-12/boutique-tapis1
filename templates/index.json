@@ -1,75 +1,304 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "hero": {
+      "type": "tapis-hero",
+      "settings": {
+        "heading": "Le caractère d'un intérieur commence au sol.",
+        "heading_tag": "h1",
+        "subheading": "<p>Découvrez des tapis qui transforment vos espaces et révèlent votre style.</p>",
+        "button_label_1": "Découvrir la collection",
+        "button_link_1": "shopify://collections/all",
+        "button_label_2": "Explorer notre univers",
+        "content_position": "bottom-left",
+        "mobile_content_position": "bottom",
+        "text_alignment": "left",
+        "text_color": "light",
+        "overlay_opacity": 25,
+        "height_desktop": 90,
+        "height_mobile": 85,
+        "animate": true,
+        "focal_style": "object-position: 50% 100%"
+      }
+    },
+    "reassurance": {
+      "type": "tapis-reassurance",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "r1": {
+          "type": "item",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "icon": "lock",
+            "title": "Paiement sécurisé"
           }
         },
-        "button": {
-          "type": "buttons",
+        "r2": {
+          "type": "item",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "icon": "truck",
+            "title": "Livraison suivie"
+          }
+        },
+        "r3": {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "title": "Service client à votre écoute"
+          }
+        },
+        "r4": {
+          "type": "item",
+          "settings": {
+            "icon": "eye",
+            "title": "Sélection soignée"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "r1",
+        "r2",
+        "r3",
+        "r4"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "aria_label": "Nos engagements",
+        "show_borders": true,
+        "color_scheme": "scheme-1",
+        "spacing": "compact"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "collections": {
+      "type": "tapis-collections",
+      "blocks": {
+        "c1": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c2": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c3": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c4": {
+          "type": "collection",
+          "settings": {}
+        },
+        "c5": {
+          "type": "collection",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ],
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
+        "eyebrow": "Collections",
+        "heading": "Des tapis pour chaque intérieur",
+        "link_label": "Toutes les collections",
+        "layout": "editorial",
+        "show_count": true,
+        "color_scheme": "scheme-1",
+        "spacing": "normal"
+      }
+    },
+    "rail": {
+      "type": "tapis-rug-rail",
+      "settings": {
+        "eyebrow": "Le showroom",
+        "heading": "Parcourez nos pièces comme en galerie",
+        "products_to_show": 8,
+        "show_price": true,
+        "detail_button_label": "Découvrir ce tapis",
+        "button_label": "Voir toute la collection",
+        "color_scheme": "scheme-1",
+        "spacing": "normal",
+        "hint": "Survolez ou faites défiler pour mettre une pièce en lumière, touchez-la pour l'agrandir."
+      }
+    },
+    "featured": {
+      "type": "tapis-featured-products",
+      "settings": {
+        "eyebrow": "Sélection",
+        "heading": "Nos pièces du moment",
         "products_to_show": 8,
         "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
         "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "link_label": "Tous les tapis",
+        "show_secondary_image": true,
+        "show_swatches": true,
+        "show_sizes": true,
+        "color_scheme": "scheme-1",
+        "spacing": "normal"
+      }
+    },
+    "rooms": {
+      "type": "tapis-rooms",
+      "blocks": {
+        "salon": {
+          "type": "room",
+          "settings": {
+            "title": "Salon",
+            "link_label": "Voir les tapis"
+          }
+        },
+        "chambre": {
+          "type": "room",
+          "settings": {
+            "title": "Chambre",
+            "link_label": "Voir les tapis"
+          }
+        },
+        "salle-a-manger": {
+          "type": "room",
+          "settings": {
+            "title": "Salle à manger",
+            "link_label": "Voir les tapis"
+          }
+        },
+        "bureau": {
+          "type": "room",
+          "settings": {
+            "title": "Bureau",
+            "link_label": "Voir les tapis"
+          }
+        },
+        "entree": {
+          "type": "room",
+          "settings": {
+            "title": "Entrée",
+            "link_label": "Voir les tapis"
+          }
+        }
+      },
+      "block_order": [
+        "salon",
+        "chambre",
+        "salle-a-manger",
+        "bureau",
+        "entree"
+      ],
+      "settings": {
+        "eyebrow": "Inspiration",
+        "heading": "Un tapis pour chaque pièce",
+        "color_scheme": "scheme-1",
+        "spacing": "normal"
+      }
+    },
+    "brand": {
+      "type": "tapis-brand-story",
+      "settings": {
+        "image_position": "left",
+        "eyebrow": "Notre univers",
+        "heading": "Bien plus qu'un tapis.",
+        "text": "<p>Un tapis définit une atmosphère, apporte du caractère et transforme la perception d'un espace. Notre ambition est de vous accompagner dans la création d'un intérieur qui vous ressemble.</p>",
+        "button_label": "Découvrir notre univers",
+        "color_scheme": "scheme-1",
+        "spacing": "normal"
+      }
+    },
+    "sizes": {
+      "type": "tapis-size-guide",
+      "blocks": {
+        "s1": {
+          "type": "layout",
+          "settings": {
+            "illustration": "sofa_small",
+            "title": "Petit tapis devant le canapé",
+            "dimensions": "120 × 170 cm",
+            "text": "Le tapis se place devant le canapé, sous la table basse."
+          }
+        },
+        "s2": {
+          "type": "layout",
+          "settings": {
+            "illustration": "sofa_medium",
+            "title": "Pieds avant sur le tapis",
+            "dimensions": "160 × 230 cm",
+            "text": "Les pieds avant du canapé reposent sur le tapis et relient l'espace."
+          }
+        },
+        "s3": {
+          "type": "layout",
+          "settings": {
+            "illustration": "living_large",
+            "title": "Tout le salon sur le tapis",
+            "dimensions": "200 × 290 cm",
+            "text": "Canapé et fauteuils reposent entièrement sur le tapis."
+          }
+        },
+        "s4": {
+          "type": "layout",
+          "settings": {
+            "illustration": "dining",
+            "title": "Sous la table à manger",
+            "dimensions": "200 × 290 cm",
+            "text": "Prévoyez environ 60 cm autour de la table pour reculer les chaises."
+          }
+        },
+        "s5": {
+          "type": "layout",
+          "settings": {
+            "illustration": "bed",
+            "title": "Sous le lit",
+            "dimensions": "160 × 230 cm",
+            "text": "Le tapis dépasse de part et d'autre du lit pour un réveil tout en douceur."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "settings": {
+        "eyebrow": "Bien choisir",
+        "heading": "Quel format pour votre pièce ?",
+        "text": "<p>Quelques repères pour disposer un tapis harmonieusement. Mesurez votre pièce et votre mobilier avant de choisir.</p>",
+        "button_label": "Consulter le guide complet",
+        "color_scheme": "scheme-1",
+        "spacing": "normal"
+      }
+    },
+    "reviews": {
+      "type": "tapis-reviews",
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Avis clients",
+        "heading": "Ils ont choisi leur tapis",
+        "color_scheme": "scheme-1",
+        "spacing": "normal"
+      }
+    },
+    "newsletter": {
+      "type": "tapis-newsletter",
+      "settings": {
+        "eyebrow": "Newsletter",
+        "heading": "Un intérieur qui vous ressemble.",
+        "text": "<p>Recevez nos inspirations, nos nouveautés et nos conseils décoration.</p>",
+        "button_label": "S’inscrire",
+        "button_accent": true,
+        "color_scheme": "scheme-2",
+        "spacing": "normal"
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "hero",
+    "reassurance",
+    "collections",
+    "rail",
+    "featured",
+    "rooms",
+    "brand",
+    "sizes",
+    "reviews",
+    "newsletter"
   ]
 }

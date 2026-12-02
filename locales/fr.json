@@ -543,5 +543,30 @@
       "expanded": "Formulaire de destinataire de carte-cadeau agrandi",
       "collapsed": "Formulaire de destinataire de carte-cadeau réduit"
     }
+  },
+  "tapis": {
+    "card": {
+      "placeholder_title": "Nom du tapis",
+      "sizes_range": {
+        "one": "{{ count }} dimension : {{ min }}",
+        "other": "{{ count }} dimensions, de {{ min }} à {{ max }}"
+      }
+    },
+    "collections": {
+      "placeholder_title": "Votre collection",
+      "count": {
+        "one": "{{ count }} tapis",
+        "other": "{{ count }} tapis"
+      }
+    },
+    "rail": {
+      "enlarge": "Agrandir : {{ title }}",
+      "previous": "Tapis précédents",
+      "next": "Tapis suivants",
+      "close": "Fermer"
+    },
+    "reviews": {
+      "rating": "Note : {{ rating }} sur 5"
+    }
   }
 }

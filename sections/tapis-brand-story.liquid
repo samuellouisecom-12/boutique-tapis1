@@ -1,0 +1,138 @@
+{{ 'tapis-sections.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="tapis-story tapis-story--image-{{ section.settings.image_position }} color-{{ section.settings.color_scheme }} gradient tapis-section--{{ section.settings.spacing }}"
+  aria-labelledby="StoryHeading-{{ section.id }}"
+>
+  <div class="tapis-container tapis-story__grid">
+    <div class="tapis-story__visual">
+      <div class="tapis-media tapis-story__media tapis-story__media--main{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1800
+            | image_tag:
+              loading: 'lazy',
+              widths: '500, 750, 1000, 1400, 1800',
+              sizes: '(min-width: 990px) 50vw, 100vw',
+              alt: section.settings.image.alt
+          }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+      </div>
+      {%- if section.settings.image_secondary != blank -%}
+        <div class="tapis-media tapis-story__media tapis-story__media--detail{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          {{
+            section.settings.image_secondary
+            | image_url: width: 900
+            | image_tag:
+              loading: 'lazy',
+              widths: '300, 450, 600, 900',
+              sizes: '(min-width: 990px) 20vw, 40vw',
+              alt: section.settings.image_secondary.alt
+          }}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="tapis-story__content{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="tapis-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 id="StoryHeading-{{ section.id }}" class="h2 tapis-story__heading">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="rte tapis-story__text tapis-lead">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: '#' }}" class="button button--secondary tapis-story__button">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Présentation de la marque",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "N'indiquez que des informations exactes : pas d'histoire de fabrication, d'origine artisanale ni de certification non vérifiées."
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Photo principale"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_secondary",
+      "label": "Photo de détail",
+      "info": "Facultative. Crée une composition asymétrique (ex. gros plan d'une texture)."
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Position de la photo",
+      "options": [
+        { "value": "left", "label": "À gauche" },
+        { "value": "right", "label": "À droite" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sur-titre",
+      "default": "Notre univers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Bien plus qu'un tapis."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texte",
+      "default": "<p>Un tapis définit une atmosphère, apporte du caractère et transforme la perception d'un espace. Notre ambition est de vous accompagner dans la création d'un intérieur qui vous ressemble.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texte du bouton",
+      "default": "Découvrir notre univers"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Lien du bouton"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Schéma de couleurs",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Espacement vertical",
+      "options": [
+        { "value": "tight", "label": "Réduit" },
+        { "value": "normal", "label": "Normal" }
+      ],
+      "default": "normal"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Présentation de la marque"
+    }
+  ]
+}
+{% endschema %}

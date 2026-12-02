@@ -1,0 +1,295 @@
+{{ 'tapis-hero.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign image = section.settings.image
+  assign image_mobile = section.settings.image_mobile | default: image
+  assign heading_tag = section.settings.heading_tag
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .tapis-hero {
+    --hero-height-mobile: {{ section.settings.height_mobile }}svh;
+    --hero-height-desktop: {{ section.settings.height_desktop }}vh;
+    --hero-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+  }
+{%- endstyle -%}
+
+<section
+  class="tapis-hero tapis-hero--{{ section.settings.text_color }} tapis-hero--desktop-{{ section.settings.content_position }} tapis-hero--mobile-{{ section.settings.mobile_content_position }} tapis-hero--align-{{ section.settings.text_alignment }}{% if section.settings.animate %} tapis-hero--animate{% endif %}"
+  aria-labelledby="HeroHeading-{{ section.id }}"
+>
+  <div class="tapis-hero__media">
+    {%- if image != blank -%}
+      {%- liquid
+        assign alt = image.alt | escape
+        assign widths = '750, 1100, 1500, 1800, 2200, 2800, 3200, 3840'
+        assign mobile_widths = '375,550,750,1100,1500' | split: ','
+      -%}
+      <picture>
+        <source
+          media="(max-width: 749px)"
+          srcset="
+            {%- for width_text in mobile_widths -%}
+              {%- assign width = width_text | plus: 0 -%}
+              {{ image_mobile | image_url: width: width }} {{ width }}w{% unless forloop.last %}, {% endunless %}
+            {%- endfor -%}
+          "
+          sizes="100vw"
+        >
+        {{
+          image
+          | image_url: width: 3840
+          | image_tag:
+            class: 'tapis-hero__image',
+            widths: widths,
+            sizes: '100vw',
+            alt: alt,
+            loading: 'eager',
+            fetchpriority: 'high',
+            style: section.settings.focal_style
+        }}
+      </picture>
+    {%- else -%}
+      {{ 'hero-apparel-1' | placeholder_svg_tag: 'tapis-hero__image placeholder-svg' }}
+    {%- endif -%}
+    <span class="tapis-hero__overlay" aria-hidden="true"></span>
+  </div>
+
+  <div class="tapis-hero__inner tapis-container">
+    <div class="tapis-hero__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="tapis-eyebrow tapis-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <{{ heading_tag }} id="HeroHeading-{{ section.id }}" class="tapis-hero__heading h1">
+        {{- section.settings.heading | escape -}}
+      </{{ heading_tag }}>
+      {%- if section.settings.subheading != blank -%}
+        <div class="tapis-hero__text tapis-lead">{{ section.settings.subheading }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label_1 != blank or section.settings.button_label_2 != blank -%}
+        <div class="tapis-hero__buttons">
+          {%- if section.settings.button_label_1 != blank -%}
+            <a
+              {% if section.settings.button_link_1 != blank %}
+                href="{{ section.settings.button_link_1 }}"
+              {% else %}
+                role="link" aria-disabled="true"
+              {% endif %}
+              class="button tapis-hero__button tapis-hero__button--primary{% if section.settings.button_1_accent %} tapis-button--accent{% endif %}"
+            >
+              {{- section.settings.button_label_1 | escape -}}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.button_label_2 != blank -%}
+            <a
+              {% if section.settings.button_link_2 != blank %}
+                href="{{ section.settings.button_link_2 }}"
+              {% else %}
+                role="link" aria-disabled="true"
+              {% endif %}
+              class="button button--secondary tapis-hero__button tapis-hero__button--secondary"
+            >
+              {{- section.settings.button_label_2 | escape -}}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero immersif",
+  "tag": "div",
+  "class": "tapis-section-hero",
+  "limit": 1,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image ordinateur",
+      "info": "Photographie d'intérieur mettant en valeur un tapis. Format paysage, 2 800 px de large minimum. Le texte alternatif se règle dans Contenu > Fichiers."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Image mobile",
+      "info": "Facultative. Format portrait conseillé (ex. 1 080 × 1 600 px)."
+    },
+    {
+      "type": "select",
+      "id": "focal_style",
+      "label": "Cadrage de l'image",
+      "options": [
+        { "value": "object-position: 50% 50%", "label": "Centre" },
+        { "value": "object-position: 50% 100%", "label": "Bas (mettre le sol en valeur)" },
+        { "value": "object-position: 50% 0%", "label": "Haut" },
+        { "value": "object-position: 25% 50%", "label": "Gauche" },
+        { "value": "object-position: 75% 50%", "label": "Droite" }
+      ],
+      "default": "object-position: 50% 100%"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Voile sur l'image",
+      "info": "Améliore la lisibilité du texte.",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "%",
+      "default": 25
+    },
+    {
+      "type": "header",
+      "content": "Texte"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sur-titre"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Le caractère d'un intérieur commence au sol."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Niveau du titre (SEO)",
+      "info": "Gardez H1 si ce hero est la première section de l'accueil : une page ne doit avoir qu'un seul H1.",
+      "options": [
+        { "value": "h1", "label": "H1 (titre principal de la page)" },
+        { "value": "h2", "label": "H2" }
+      ],
+      "default": "h1"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Sous-titre",
+      "default": "<p>Découvrez des tapis qui transforment vos espaces et révèlent votre style.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Boutons"
+    },
+    {
+      "type": "text",
+      "id": "button_label_1",
+      "label": "Bouton principal — texte",
+      "default": "Découvrir la collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link_1",
+      "label": "Bouton principal — lien"
+    },
+    {
+      "type": "checkbox",
+      "id": "button_1_accent",
+      "label": "Bouton principal en vert olive",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "Bouton secondaire — texte",
+      "default": "Explorer notre univers"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "Bouton secondaire — lien"
+    },
+    {
+      "type": "header",
+      "content": "Mise en page"
+    },
+    {
+      "type": "select",
+      "id": "content_position",
+      "label": "Position du texte — ordinateur",
+      "options": [
+        { "value": "top-left", "label": "En haut à gauche" },
+        { "value": "middle-left", "label": "Au milieu à gauche" },
+        { "value": "bottom-left", "label": "En bas à gauche" },
+        { "value": "middle-center", "label": "Au centre" },
+        { "value": "bottom-center", "label": "En bas au centre" },
+        { "value": "bottom-right", "label": "En bas à droite" },
+        { "value": "middle-right", "label": "Au milieu à droite" }
+      ],
+      "default": "bottom-left"
+    },
+    {
+      "type": "select",
+      "id": "mobile_content_position",
+      "label": "Position du texte — mobile",
+      "options": [
+        { "value": "top", "label": "En haut" },
+        { "value": "center", "label": "Au centre" },
+        { "value": "bottom", "label": "En bas" }
+      ],
+      "default": "bottom"
+    },
+    {
+      "type": "select",
+      "id": "text_alignment",
+      "label": "Alignement du texte",
+      "options": [
+        { "value": "left", "label": "Gauche" },
+        { "value": "center", "label": "Centré" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "label": "Couleur du texte",
+      "options": [
+        { "value": "light", "label": "Claire (photo sombre)" },
+        { "value": "dark", "label": "Foncée (photo claire)" }
+      ],
+      "default": "light"
+    },
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "label": "Hauteur — ordinateur",
+      "min": 60,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 90
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "Hauteur — mobile",
+      "min": 60,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 85
+    },
+    {
+      "type": "checkbox",
+      "id": "animate",
+      "label": "Apparition douce du texte au chargement",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero immersif"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,132 @@
+{{ 'tapis-sections.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="tapis-reassurance color-{{ section.settings.color_scheme }} gradient tapis-section--{{ section.settings.spacing }}"
+  aria-label="{{ section.settings.aria_label | escape }}"
+>
+  <div class="tapis-container">
+    <ul
+      class="tapis-reassurance__list list-unstyled{% if section.settings.show_borders %} tapis-reassurance__list--bordered{% endif %}"
+      role="list"
+      style="--items: {{ section.blocks.size | at_least: 1 }};"
+    >
+      {%- for block in section.blocks -%}
+        <li
+          class="tapis-reassurance__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+          {{ block.shopify_attributes }}
+          {% if settings.animations_reveal_on_scroll %}
+            style="--animation-order: {{ forloop.index }};"
+          {% endif %}
+        >
+          <span class="tapis-reassurance__icon">{% render 'tapis-icon', name: block.settings.icon %}</span>
+          <span class="tapis-reassurance__text">
+            {%- if block.settings.link != blank -%}
+              <a href="{{ block.settings.link }}" class="tapis-reassurance__title tapis-link">{{ block.settings.title | escape }}</a>
+            {%- else -%}
+              <span class="tapis-reassurance__title">{{ block.settings.title | escape }}</span>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <span class="tapis-reassurance__detail tapis-small tapis-muted">{{ block.settings.text | escape }}</span>
+            {%- endif -%}
+          </span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Réassurance",
+  "tag": "div",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "N'affichez que des engagements réellement tenus (moyens de paiement, transporteur, délais). Aucune promesse non confirmée."
+    },
+    {
+      "type": "text",
+      "id": "aria_label",
+      "label": "Nom de la section pour les lecteurs d'écran",
+      "default": "Nos engagements"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_borders",
+      "label": "Afficher des filets fins",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Schéma de couleurs",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Espacement vertical",
+      "options": [
+        { "value": "compact", "label": "Compact" },
+        { "value": "tight", "label": "Réduit" },
+        { "value": "normal", "label": "Normal" }
+      ],
+      "default": "compact"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Engagement",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icône",
+          "options": [
+            { "value": "lock", "label": "Cadenas (paiement)" },
+            { "value": "truck", "label": "Camion (livraison)" },
+            { "value": "chat", "label": "Bulle (service client)" },
+            { "value": "eye", "label": "Œil (sélection)" },
+            { "value": "return", "label": "Flèche (retours)" },
+            { "value": "ruler", "label": "Règle (dimensions)" },
+            { "value": "box", "label": "Colis" },
+            { "value": "home", "label": "Maison" }
+          ],
+          "default": "lock"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titre",
+          "default": "Paiement sécurisé"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Précision",
+          "info": "Facultative. Ex. « Carte bancaire, PayPal » — uniquement si c'est exact."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Lien",
+          "info": "Facultatif. Ex. vers la page Livraison et retours."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Réassurance",
+      "blocks": [
+        { "type": "item", "settings": { "icon": "lock", "title": "Paiement sécurisé" } },
+        { "type": "item", "settings": { "icon": "truck", "title": "Livraison suivie" } },
+        { "type": "item", "settings": { "icon": "chat", "title": "Service client à votre écoute" } },
+        { "type": "item", "settings": { "icon": "eye", "title": "Sélection soignée" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

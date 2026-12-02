@@ -278,7 +278,6 @@
       "announcement": "Announcement",
       "announcement_bar": "Announcement bar"
     },
-
     "header": {
       "announcement": "Announcement",
       "menu": "Menu",
@@ -531,6 +530,31 @@
       "max_characters": "{{ max_chars }} characters max",
       "send_on": "YYYY-MM-DD",
       "send_on_label": "Send on (optional)"
+    }
+  },
+  "tapis": {
+    "card": {
+      "placeholder_title": "Rug name",
+      "sizes_range": {
+        "one": "{{ count }} size: {{ min }}",
+        "other": "{{ count }} sizes, from {{ min }} to {{ max }}"
+      }
+    },
+    "collections": {
+      "placeholder_title": "Your collection",
+      "count": {
+        "one": "{{ count }} rug",
+        "other": "{{ count }} rugs"
+      }
+    },
+    "rail": {
+      "enlarge": "Enlarge: {{ title }}",
+      "previous": "Previous rugs",
+      "next": "Next rugs",
+      "close": "Close"
+    },
+    "reviews": {
+      "rating": "Rated {{ rating }} out of 5"
     }
   }
 }

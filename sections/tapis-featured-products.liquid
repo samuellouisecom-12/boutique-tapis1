@@ -1,0 +1,174 @@
+{{ 'tapis-sections.css' | asset_url | stylesheet_tag }}
+{{ 'tapis-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign collection = section.settings.collection | default: collections.all
+  assign limit = section.settings.products_to_show
+  assign cols = section.settings.columns_desktop
+  assign card_sizes = '(min-width: 990px) calc((100vw - 10rem) / ' | append: cols | append: '), (min-width: 750px) 33vw, 50vw'
+-%}
+
+<section
+  class="tapis-featured color-{{ section.settings.color_scheme }} gradient tapis-section--{{ section.settings.spacing }}"
+  aria-labelledby="FeaturedHeading-{{ section.id }}"
+>
+  <div class="tapis-container">
+    <header class="tapis-section-header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="tapis-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 id="FeaturedHeading-{{ section.id }}" class="h2">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="tapis-section-header__text tapis-muted">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ collection.url | default: routes.all_products_collection_url }}" class="tapis-link tapis-section-header__link">
+          {{- section.settings.link_label | escape -}}
+        </a>
+      {%- endif -%}
+    </header>
+
+    <ul
+      class="tapis-product-grid"
+      role="list"
+      style="--cols-desktop: {{ cols }}; --cols-mobile: {{ section.settings.columns_mobile }};"
+    >
+      {%- if collection.products_count > 0 -%}
+        {%- for product in collection.products limit: limit -%}
+          <li
+            class="tapis-product-grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+            {% if settings.animations_reveal_on_scroll %}
+              style="--animation-order: {{ forloop.index }};"
+            {% endif %}
+          >
+            {%- render 'tapis-product-card',
+              product: product,
+              show_secondary_image: section.settings.show_secondary_image,
+              show_swatches: section.settings.show_swatches,
+              show_sizes: section.settings.show_sizes,
+              sizes: card_sizes
+            -%}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          <li class="tapis-product-grid__item">
+            {%- render 'tapis-product-card', placeholder_index: i -%}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Produits phares",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sur-titre",
+      "default": "Sélection"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Nos pièces du moment"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texte"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection",
+      "info": "Par défaut : tous les produits."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Nombre de produits",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Colonnes sur ordinateur",
+      "min": 3,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Colonnes sur mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Texte du lien vers la collection",
+      "default": "Tous les tapis"
+    },
+    {
+      "type": "header",
+      "content": "Cartes produits"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary_image",
+      "label": "Deuxième photo au survol",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_swatches",
+      "label": "Afficher les coloris disponibles",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sizes",
+      "label": "Afficher les dimensions disponibles",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Schéma de couleurs",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Espacement vertical",
+      "options": [
+        { "value": "tight", "label": "Réduit" },
+        { "value": "normal", "label": "Normal" }
+      ],
+      "default": "normal"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Produits phares"
+    }
+  ]
+}
+{% endschema %}

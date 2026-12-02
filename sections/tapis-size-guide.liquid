@@ -1,0 +1,209 @@
+{{ 'tapis-sections.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="tapis-sizes color-{{ section.settings.color_scheme }} gradient tapis-section--{{ section.settings.spacing }}"
+  aria-labelledby="SizesHeading-{{ section.id }}"
+>
+  <div class="tapis-container">
+    <header class="tapis-section-header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="tapis-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 id="SizesHeading-{{ section.id }}" class="h2">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="tapis-section-header__text tapis-muted">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: '#' }}" class="button button--secondary tapis-section-header__button">
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </header>
+
+    <ul class="tapis-sizes__list list-unstyled" role="list">
+      {%- for block in section.blocks -%}
+        <li
+          class="tapis-sizes__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          {{ block.shopify_attributes }}
+          {% if settings.animations_reveal_on_scroll %}
+            style="--animation-order: {{ forloop.index }};"
+          {% endif %}
+        >
+          <div class="tapis-sizes__visual">
+            {%- if block.settings.image != blank -%}
+              {{
+                block.settings.image
+                | image_url: width: 800
+                | image_tag: loading: 'lazy', widths: '300, 500, 800', sizes: '(min-width: 990px) 20vw, 70vw', alt: ''
+              }}
+            {%- else -%}
+              {% render 'tapis-room-illustration', layout: block.settings.illustration %}
+            {%- endif -%}
+          </div>
+          <h3 class="tapis-sizes__title">{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.dimensions != blank -%}
+            <p class="tapis-sizes__dimensions">{{ block.settings.dimensions | escape }}</p>
+          {%- endif -%}
+          {%- if block.settings.text != blank -%}
+            <p class="tapis-sizes__text tapis-small tapis-muted">{{ block.settings.text | escape }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Guide des tailles",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sur-titre",
+      "default": "Bien choisir"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Quel format pour votre pièce ?"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texte",
+      "default": "<p>Quelques repères pour disposer un tapis harmonieusement. Mesurez votre pièce et votre mobilier avant de choisir.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texte du bouton",
+      "default": "Consulter le guide complet"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Lien du bouton",
+      "info": "Page « Guide des tailles »."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Schéma de couleurs",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Espacement vertical",
+      "options": [
+        { "value": "tight", "label": "Réduit" },
+        { "value": "normal", "label": "Normal" }
+      ],
+      "default": "normal"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "layout",
+      "name": "Disposition",
+      "settings": [
+        {
+          "type": "select",
+          "id": "illustration",
+          "label": "Illustration",
+          "options": [
+            { "value": "sofa_small", "label": "Canapé avec un petit tapis" },
+            { "value": "sofa_medium", "label": "Canapé avec un tapis intermédiaire" },
+            { "value": "living_large", "label": "Salon avec un grand tapis" },
+            { "value": "dining", "label": "Table à manger avec un tapis" },
+            { "value": "bed", "label": "Lit avec un tapis" }
+          ],
+          "default": "sofa_small"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image personnalisée",
+          "info": "Facultative. Remplace l'illustration."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titre",
+          "default": "Petit tapis devant le canapé"
+        },
+        {
+          "type": "text",
+          "id": "dimensions",
+          "label": "Dimensions indicatives",
+          "default": "120 × 170 cm"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Conseil",
+          "default": "Le tapis se place devant le canapé, sous la table basse."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Guide des tailles",
+      "blocks": [
+        {
+          "type": "layout",
+          "settings": {
+            "illustration": "sofa_small",
+            "title": "Petit tapis devant le canapé",
+            "dimensions": "120 × 170 cm",
+            "text": "Le tapis se place devant le canapé, sous la table basse."
+          }
+        },
+        {
+          "type": "layout",
+          "settings": {
+            "illustration": "sofa_medium",
+            "title": "Pieds avant sur le tapis",
+            "dimensions": "160 × 230 cm",
+            "text": "Les pieds avant du canapé reposent sur le tapis et relient l'espace."
+          }
+        },
+        {
+          "type": "layout",
+          "settings": {
+            "illustration": "living_large",
+            "title": "Tout le salon sur le tapis",
+            "dimensions": "200 × 290 cm",
+            "text": "Canapé et fauteuils reposent entièrement sur le tapis."
+          }
+        },
+        {
+          "type": "layout",
+          "settings": {
+            "illustration": "dining",
+            "title": "Sous la table à manger",
+            "dimensions": "200 × 290 cm",
+            "text": "Prévoyez environ 60 cm autour de la table pour reculer les chaises."
+          }
+        },
+        {
+          "type": "layout",
+          "settings": {
+            "illustration": "bed",
+            "title": "Sous le lit",
+            "dimensions": "160 × 230 cm",
+            "text": "Le tapis dépasse de part et d'autre du lit pour un réveil tout en douceur."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

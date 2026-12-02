@@ -1,0 +1,162 @@
+/*
+ * tapis-product-card.css — Carte produit (snippets/tapis-product-card.liquid) et grilles de produits.
+ * Chargé par les sections qui affichent des cartes produits.
+ */
+
+.tapis-product-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--cols-mobile, 2), minmax(0, 1fr));
+  gap: 3.2rem 1.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media screen and (min-width: 750px) {
+  .tapis-product-grid {
+    grid-template-columns: repeat(min(3, var(--cols-desktop, 4)), minmax(0, 1fr));
+    gap: 4.8rem 2rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .tapis-product-grid {
+    grid-template-columns: repeat(var(--cols-desktop, 4), minmax(0, 1fr));
+    gap: 5.6rem 2.4rem;
+  }
+}
+
+.tapis-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  height: 100%;
+}
+
+.tapis-card__media {
+  aspect-ratio: 4 / 5;
+}
+
+.tapis-card__media .placeholder-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tapis-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition:
+    opacity var(--tapis-duration) var(--tapis-ease),
+    transform var(--tapis-duration-slow) var(--tapis-ease-out);
+}
+
+.tapis-card__image--secondary {
+  opacity: 0;
+}
+
+/* Survol à la souris uniquement : seconde photo + zoom discret. Sur tactile, la photo principale reste. */
+@media (hover: hover) {
+  .tapis-card--has-secondary:hover .tapis-card__image--secondary {
+    opacity: 1;
+  }
+
+  .tapis-card--has-secondary:hover .tapis-card__image--primary {
+    opacity: 0;
+  }
+
+  .tapis-card:hover .tapis-card__image {
+    transform: scale(var(--tapis-zoom));
+  }
+}
+
+.tapis-card__status {
+  position: absolute;
+  left: 1.2rem;
+  top: 1.2rem;
+  padding: 0.4rem 1rem;
+  border-radius: var(--tapis-radius-sm);
+  background: var(--tapis-color-ivoire);
+  color: var(--tapis-color-text);
+  letter-spacing: 0.04em;
+}
+
+.tapis-card__info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tapis-card__title {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-size: clamp(1.7rem, 1.4vw, 2rem);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.3;
+  letter-spacing: var(--tapis-heading-tracking);
+}
+
+.tapis-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Toute la carte est cliquable (un seul lien dans l'ordre de tabulation). */
+.tapis-card__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.tapis-card__link:focus-visible {
+  outline: none;
+}
+
+.tapis-card__link:focus-visible::after {
+  outline: 2px solid var(--tapis-color-accent);
+  outline-offset: 4px;
+  border-radius: var(--tapis-radius);
+}
+
+@media (hover: hover) {
+  .tapis-card:hover .tapis-card__link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+}
+
+.tapis-card__price .price {
+  font-size: var(--tapis-body-size);
+  letter-spacing: 0.01em;
+}
+
+.tapis-card__price .price-item--regular,
+.tapis-card__price .price-item--sale {
+  font-variant-numeric: tabular-nums;
+}
+
+.tapis-card__swatch-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.2rem 0 0;
+}
+
+.tapis-card__swatch {
+  --swatch-size: 1.8rem;
+}
+
+.tapis-card__swatch-more {
+  margin-left: 0.2rem;
+}
+
+.tapis-card__sizes {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}

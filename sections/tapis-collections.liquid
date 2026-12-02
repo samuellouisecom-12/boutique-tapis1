@@ -1,0 +1,217 @@
+{{ 'tapis-sections.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign count = section.blocks.size
+  assign rest = count | minus: 2
+  assign rest_mod = rest | modulo: 3
+  assign second_last = count | minus: 1
+-%}
+
+<section
+  class="tapis-collections color-{{ section.settings.color_scheme }} gradient tapis-section--{{ section.settings.spacing }}"
+  aria-labelledby="CollectionsHeading-{{ section.id }}"
+>
+  <div class="tapis-container">
+    <header class="tapis-section-header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="tapis-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 id="CollectionsHeading-{{ section.id }}" class="h2">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="tapis-section-header__text tapis-muted">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ section.settings.link | default: routes.collections_url }}" class="tapis-link tapis-section-header__link">
+          {{- section.settings.link_label | escape -}}
+        </a>
+      {%- endif -%}
+    </header>
+
+    <ul class="tapis-collections__grid list-unstyled" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign collection = block.settings.collection
+          assign image = block.settings.image | default: collection.featured_image
+          assign title = block.settings.title | default: collection.title
+          if title == blank
+            assign title = 'tapis.collections.placeholder_title' | t
+          endif
+          assign index = forloop.index
+
+          # Composition éditoriale : 2 grandes cartes, puis des rangées de 3 ; la dernière rangée se complète.
+          assign size = 'small'
+          if index <= 2
+            assign size = 'large'
+          elsif rest_mod == 2 and index >= second_last
+            assign size = 'large'
+          elsif rest_mod == 1 and index == count
+            assign size = 'wide'
+          endif
+          if count == 1
+            assign size = 'wide'
+          endif
+          if section.settings.layout == 'grid'
+            assign size = 'small'
+          endif
+        -%}
+        <li
+          class="tapis-collections__item tapis-collections__item--{{ size }}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          {{ block.shopify_attributes }}
+          {% if settings.animations_reveal_on_scroll %}
+            style="--animation-order: {{ forloop.index }};"
+          {% endif %}
+        >
+          <a
+            href="{{ collection.url | default: '#' }}"
+            class="tapis-collections__link tapis-zoom-trigger"
+            {% if collection == blank %}
+              aria-disabled="true"
+            {% endif %}
+          >
+            <div class="tapis-media tapis-media--zoom tapis-collections__media">
+              {%- if image != blank -%}
+                {{
+                  image
+                  | image_url: width: 1800
+                  | image_tag:
+                    loading: 'lazy',
+                    widths: '400, 600, 800, 1000, 1200, 1500, 1800',
+                    sizes: '(min-width: 990px) 50vw, (min-width: 750px) 50vw, 80vw',
+                    alt: ''
+                }}
+              {%- else -%}
+                {{ 'collection-' | append: index | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <div class="tapis-collections__caption">
+              <h3 class="tapis-collections__title h3">{{ title | escape }}</h3>
+              {%- if block.settings.text != blank -%}
+                <p class="tapis-collections__text tapis-small tapis-muted">{{ block.settings.text | escape }}</p>
+              {%- elsif section.settings.show_count and collection != blank -%}
+                <p class="tapis-collections__text tapis-small tapis-muted">
+                  {{- 'tapis.collections.count' | t: count: collection.products_count -}}
+                </p>
+              {%- endif -%}
+            </div>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections",
+  "tag": "div",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sur-titre",
+      "default": "Collections"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Des tapis pour chaque intérieur"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texte"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Texte du lien",
+      "default": "Toutes les collections"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Lien",
+      "info": "Par défaut : la page de toutes les collections."
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Composition",
+      "options": [
+        { "value": "editorial", "label": "Éditoriale (grandes et petites images)" },
+        { "value": "grid", "label": "Grille régulière" }
+      ],
+      "default": "editorial"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Afficher le nombre de tapis",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Schéma de couleurs",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Espacement vertical",
+      "options": [
+        { "value": "tight", "label": "Réduit" },
+        { "value": "normal", "label": "Normal" }
+      ],
+      "default": "normal"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo",
+          "info": "Par défaut : l'image de la collection."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titre",
+          "info": "Par défaut : le titre de la collection."
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Courte description",
+          "info": "Remplace le nombre de tapis."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collections",
+      "blocks": [
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" },
+        { "type": "collection" }
+      ]
+    }
+  ]
+}
+{% endschema %}

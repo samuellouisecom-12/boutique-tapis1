@@ -1,0 +1,53 @@
+{% doc %}
+  Icônes fines au trait (1,25 px), cohérentes avec l'identité visuelle. Décoratives (aria-hidden).
+
+  @param {string} name - lock, truck, chat, eye, return, ruler, box, star, home, arrow, chevron, close, plus, minus
+
+  @example
+  {% render 'tapis-icon', name: 'truck' %}
+{% enddoc %}
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.25"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class="tapis-icon tapis-icon--{{ name }}"
+  aria-hidden="true"
+  focusable="false"
+>
+  {%- case name -%}
+    {%- when 'lock' -%}
+      <rect x="5" y="10.5" width="14" height="9.5" rx="1.5"/><path d="M8.25 10.5V8a3.75 3.75 0 0 1 7.5 0v2.5"/><path d="M12 14.25v2"/>
+    {%- when 'truck' -%}
+      <path d="M2.75 6.75h10.5v9.5H2.75z"/><path d="M13.25 9.75h4l3 3.25v3.25h-7"/><circle cx="7" cy="17.5" r="1.75"/><circle cx="17" cy="17.5" r="1.75"/>
+    {%- when 'chat' -%}
+      <path d="M4.75 5.75h14.5v9.5H10.5l-4 3.25v-3.25H4.75z"/><path d="M8.5 10.5h7"/>
+    {%- when 'eye' -%}
+      <path d="M2.75 12S6.25 5.75 12 5.75 21.25 12 21.25 12 17.75 18.25 12 18.25 2.75 12 2.75 12z"/><circle cx="12" cy="12" r="2.75"/>
+    {%- when 'return' -%}
+      <path d="M8.75 8.25 5 12l3.75 3.75"/><path d="M5.25 12h9.5a4.25 4.25 0 0 1 0 8.5H12"/>
+    {%- when 'ruler' -%}
+      <path d="m3.5 15.5 12-12 5 5-12 12z"/><path d="m7.5 11.5 1.75 1.75M10 9l1.75 1.75M12.5 6.5l1.75 1.75"/>
+    {%- when 'box' -%}
+      <path d="M3.75 7.5 12 3.75l8.25 3.75v9L12 20.25 3.75 16.5z"/><path d="M3.75 7.5 12 11.25l8.25-3.75M12 11.25v9"/>
+    {%- when 'star' -%}
+      <path d="m12 4 2.35 4.9 5.4.7-3.95 3.75.98 5.35L12 16.1l-4.78 2.6.98-5.35L4.25 9.6l5.4-.7z"/>
+    {%- when 'home' -%}
+      <path d="M4.25 10.5 12 4.25l7.75 6.25v9.25H4.25z"/><path d="M9.75 19.75v-5.5h4.5v5.5"/>
+    {%- when 'arrow' -%}
+      <path d="M4 12h15.5m-5.5-5.5L19.5 12 14 17.5"/>
+    {%- when 'chevron' -%}
+      <path d="m6.5 9.5 5.5 5.5 5.5-5.5"/>
+    {%- when 'close' -%}
+      <path d="m6 6 12 12M18 6 6 18"/>
+    {%- when 'plus' -%}
+      <path d="M12 5v14M5 12h14"/>
+    {%- when 'minus' -%}
+      <path d="M5 12h14"/>
+    {%- else -%}
+      <circle cx="12" cy="12" r="7.25"/>
+  {%- endcase -%}
+</svg>

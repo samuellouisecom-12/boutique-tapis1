@@ -1,0 +1,25 @@
+{% doc %}
+  Affiche (sans espace) la position (1, 2, 3) de l'option du produit dont le nom figure dans la liste `names`,
+  ou rien si aucune option ne correspond. Comparaison insensible à la casse et aux espaces.
+  À utiliser avec {% capture %}.
+
+  @param {product} product - Produit à inspecter
+  @param {string} names - Noms acceptés, séparés par des virgules (ex. réglage « Coloris, Couleur, Color »)
+
+  @example
+  {%- capture color_position -%}{%- render 'tapis-option-position', product: product, names: settings.tapis_option_color_names -%}{%- endcapture -%}
+{% enddoc %}
+{%- liquid
+  assign accepted = names | downcase | split: ','
+  assign found = ''
+  for option in product.options_with_values
+    assign option_name = option.name | downcase | strip
+    for candidate in accepted
+      assign candidate_name = candidate | strip
+      if candidate_name != blank and candidate_name == option_name and found == ''
+        assign found = option.position
+      endif
+    endfor
+  endfor
+-%}
+{{- found -}}

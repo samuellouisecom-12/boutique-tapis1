@@ -1,0 +1,235 @@
+/* tapis-hero.css — Hero immersif (sections/tapis-hero.liquid) */
+
+.tapis-hero {
+  position: relative;
+  display: grid;
+  min-height: var(--hero-height-mobile, 85svh);
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--tapis-color-beige);
+}
+
+@media screen and (min-width: 750px) {
+  .tapis-hero {
+    min-height: var(--hero-height-desktop, 90vh);
+  }
+}
+
+.tapis-hero__media,
+.tapis-hero__media picture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.tapis-hero__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tapis-hero__media .placeholder-svg {
+  width: 100%;
+  height: 100%;
+  background: var(--tapis-color-beige);
+  fill: rgba(var(--tapis-color-text-rgb), 0.15);
+}
+
+.tapis-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, calc(var(--hero-overlay) * 1.6)) 0%,
+    rgba(0, 0, 0, var(--hero-overlay)) 45%,
+    rgba(0, 0, 0, calc(var(--hero-overlay) * 0.6)) 100%
+  );
+}
+
+.tapis-hero--dark .tapis-hero__overlay {
+  background: rgba(255, 255, 255, var(--hero-overlay));
+}
+
+.tapis-hero__inner {
+  display: flex;
+  height: 100%;
+  /* espace pour le header transparent posé au-dessus */
+  padding-top: calc(var(--tapis-header-h, 0px) + 3.2rem);
+  padding-bottom: clamp(4rem, 8vh, 9.6rem);
+}
+
+.tapis-hero__content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 64rem;
+}
+
+/* Couleurs du texte */
+.tapis-hero--light {
+  --color-foreground: 255, 255, 255;
+  color: #fff;
+}
+
+.tapis-hero--light .tapis-hero__heading,
+.tapis-hero--light .tapis-eyebrow {
+  color: #fff;
+}
+
+.tapis-hero--dark {
+  --color-foreground: var(--tapis-color-text-rgb);
+  color: var(--tapis-color-text);
+}
+
+.tapis-hero__heading {
+  margin: 0;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+.tapis-hero__text {
+  margin: 0;
+}
+
+.tapis-hero__text p {
+  margin: 0;
+}
+
+.tapis-hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 1.2rem;
+}
+
+/* Boutons sur photo : plein ivoire + contour clair (texte clair) ; charbon + contour charbon (texte foncé) */
+.tapis-hero--light .tapis-hero__button--primary:not(.tapis-button--accent) {
+  --color-button: 247, 245, 240;
+  --color-button-text: var(--tapis-color-text-rgb);
+}
+
+.tapis-hero--light .tapis-hero__button--secondary {
+  --color-button: 255, 255, 255;
+  --color-button-text: 255, 255, 255;
+  --color-secondary-button-text: 255, 255, 255;
+  background-color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+.tapis-hero--light .tapis-hero__button--secondary::after {
+  display: none;
+}
+
+@media (hover: hover) {
+  .tapis-hero--light .tapis-hero__button--secondary:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* Positions — mobile */
+.tapis-hero--mobile-top .tapis-hero__inner {
+  align-items: flex-start;
+}
+
+.tapis-hero--mobile-center .tapis-hero__inner {
+  align-items: center;
+}
+
+.tapis-hero--mobile-bottom .tapis-hero__inner {
+  align-items: flex-end;
+}
+
+.tapis-hero--align-center .tapis-hero__inner {
+  justify-content: center;
+}
+
+.tapis-hero--align-center .tapis-hero__content {
+  align-items: center;
+  text-align: center;
+}
+
+.tapis-hero--align-center .tapis-hero__heading {
+  margin-inline: auto;
+}
+
+/* Positions — ordinateur (classes explicites pour ne pas interférer avec les réglages mobile) */
+@media screen and (min-width: 750px) {
+  .tapis-hero--desktop-top-left .tapis-hero__inner {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+
+  .tapis-hero--desktop-middle-left .tapis-hero__inner {
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .tapis-hero--desktop-bottom-left .tapis-hero__inner {
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  .tapis-hero--desktop-middle-center .tapis-hero__inner {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tapis-hero--desktop-bottom-center .tapis-hero__inner {
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .tapis-hero--desktop-bottom-right .tapis-hero__inner {
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+
+  .tapis-hero--desktop-middle-right .tapis-hero__inner {
+    align-items: center;
+    justify-content: flex-end;
+  }
+}
+
+/* Apparition douce au chargement (texte seulement : l'image, élément LCP, s'affiche immédiatement) */
+@media (prefers-reduced-motion: no-preference) {
+  .tapis-hero--animate .tapis-hero__content > * {
+    animation: tapis-hero-in var(--tapis-duration-slow) var(--tapis-ease-out) both;
+  }
+
+  .tapis-hero--animate .tapis-hero__content > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .tapis-hero--animate .tapis-hero__content > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  .tapis-hero--animate .tapis-hero__content > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+
+  .tapis-hero--animate .tapis-hero__image {
+    animation: tapis-hero-settle 1.2s var(--tapis-ease-out) both;
+  }
+}
+
+@keyframes tapis-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.2rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tapis-hero-settle {
+  from {
+    transform: scale(1.035);
+  }
+  to {
+    transform: none;
+  }
+}

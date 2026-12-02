@@ -14,7 +14,7 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 | 4 | Design system | ✅ `docs/DESIGN-SYSTEM.md`, `tapis-base.css`, `tapis-3d.css`, `tapis-tilt.js` | étape 1 |
 | 5 | Réglages globaux | ✅ palette, typos, espacements, formes, mouvement, options de variantes | étape 1 |
 | 6 | Header et footer | ✅ à vérifier en prévisualisation | étape 2 |
-| 7 | Page d'accueil | ⏳ | |
+| 7 | Page d'accueil | ✅ à vérifier avec de vrais produits | étape 3 |
 | 8 | Pages collections | ⏳ | |
 | 9 | Page produit | ⏳ | |
 | 10 | Interactions immersives | ⏳ | |
@@ -43,6 +43,21 @@ Principe : **extension** des sections Dawn (pas de réécriture) pour garder int
 - Footer : bloc « Newsletter (colonne) » (`{% form 'customer' %}`), 4 colonnes marque / collections / aide / newsletter sur fond beige ; moyens de paiement réels (`shop.enabled_payment_types`), politiques Shopify, sélecteurs pays/devise et langue ; mention « Optimisé par Shopify » désactivable (masquée par défaut).
 - `theme check` : 0 erreur, 9 avertissements Dawn (aucun nouveau).
 
+### 2 décembre 2026 — Étape 7 (page d'accueil)
+`templates/index.json` : 10 sections, toutes modifiables (blocs, presets, réglages en français, schéma de couleurs et espacement par section).
+1. `tapis-hero` — image ordinateur + mobile (`<picture>`), **seul H1 de la page**, 2 boutons, 7 positions de texte, hauteur 60–100 %, voile réglable, image chargée en priorité (`fetchpriority="high"`), apparition douce du texte uniquement (l'image LCP n'est pas masquée).
+2. `tapis-reassurance` — 4 engagements configurables, icônes fines (`snippets/tapis-icon.liquid`), rappel « aucune promesse non confirmée ».
+3. `tapis-collections` — vraies collections (blocs), composition éditoriale (2 grandes + rangées de 3) ou grille, nombre de tapis, zoom discret, défilement au doigt sur mobile.
+4. `tapis-rug-rail` — **galerie immersive** : tapis suspendus à une tringle, mise en lumière (halo chaud) + élévation + inclinaison souris + léger balancement, défilement horizontal aimanté, flèches (souris), clavier (←/→), agrandissement en `<dialog>` natif avec prix et lien vers la fiche. Mobile : la pièce au centre s'allume. Testé sur maquette (ordinateur 800 px, mobile 375 px) : OK, aucun débordement.
+5. `tapis-featured-products` — collection choisie, 4 colonnes / 2 sur mobile, carte `snippets/tapis-product-card.liquid` (2e photo au survol, prix réel via `price` de Dawn, pastilles de coloris réelles, dimensions).
+6. `tapis-rooms` — 5 pièces (Salon, Chambre, Salle à manger, Bureau, Entrée), photo + collection liée, mosaïque sur ordinateur, défilement au doigt sur mobile.
+7. `tapis-brand-story` — composition asymétrique (photo + photo de détail facultative), textes du cahier des charges.
+8. `tapis-size-guide` — 5 dispositions illustrées en SVG (`snippets/tapis-room-illustration.liquid`) ou image personnalisée, bouton vers le guide.
+9. `tapis-reviews` — **désactivée** ; bloc d'application d'avis ou avis réels saisis à la main ; aucune donnée structurée de note.
+10. `tapis-newsletter` — fond beige, `{% form 'customer' %}`, messages succès/erreur accessibles.
+- Textes de l'interface : clés `tapis.*` dans `locales/fr.json` et `locales/en.default.json`.
+- `theme check` : 0 erreur, 9 avertissements Dawn (aucun nouveau).
+
 ## Décisions prises
 - ✅ 2 décembre 2026 — Gris taupe passé de `#77736B` à **`#6F6B63`** (4,87:1 sur ivoire, AA). Sur beige : grand texte uniquement.
 
@@ -56,3 +71,4 @@ Principe : **extension** des sections Dawn (pas de réécriture) pour garder int
 - Connecter GitHub à Shopify sur un **thème non publié** (jamais sur le thème en ligne).
 - Menus (Boutique en ligne → Navigation) : `main-menu` avec Tous les tapis · Collections · Styles · Matières · Guide des tailles · Notre univers (sous-liens vers les collections pour le mega menu) ; un menu dédié « Collections » et « Aide et informations » pour le footer (par défaut : `main-menu` et `footer`).
 - Paramètres du thème → Informations sur la marque : titre et texte de présentation du footer.
+- Accueil (Personnaliser) : choisir les photos (hero ordinateur + mobile, pièces, marque), les collections des blocs « Collections » et « Inspiration par pièce », et les liens des boutons « Explorer notre univers », « Découvrir notre univers » et « Consulter le guide complet » (pages créées à l'étape 12).

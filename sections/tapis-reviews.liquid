@@ -1,0 +1,170 @@
+{%- comment -%}
+  Avis clients. Désactivée par défaut sur l'accueil tant qu'aucun avis réel n'existe.
+  Deux usages : bloc d'application d'avis (recommandé) ou avis réels saisis à la main.
+  Jamais de faux avis, de faux noms ni de fausses notes ; aucune donnée structurée de note n'est émise ici.
+{%- endcomment -%}
+{{ 'tapis-sections.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign has_content = false
+  if section.blocks.size > 0
+    assign has_content = true
+  endif
+-%}
+
+{%- if has_content or request.design_mode -%}
+  <section
+    class="tapis-reviews color-{{ section.settings.color_scheme }} gradient tapis-section--{{ section.settings.spacing }}"
+    aria-labelledby="ReviewsHeading-{{ section.id }}"
+  >
+    <div class="tapis-container">
+      <header class="tapis-section-header tapis-section-header--center">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="tapis-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2 id="ReviewsHeading-{{ section.id }}" class="h2">{{ section.settings.heading | escape }}</h2>
+        </div>
+      </header>
+
+      {%- if has_content == false -%}
+        <p class="tapis-reviews__empty tapis-muted">
+          Ajoutez un bloc d'application d'avis ou des avis réels. Cette note n'est visible que dans l'éditeur.
+        </p>
+      {%- endif -%}
+
+      <ul class="tapis-reviews__list list-unstyled" role="list">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              <li class="tapis-reviews__app">{% render block %}</li>
+            {%- when 'review' -%}
+              <li class="tapis-reviews__item" {{ block.shopify_attributes }}>
+                <figure class="tapis-reviews__figure">
+                  {%- if block.settings.rating != 'none' -%}
+                    {%- assign rating = block.settings.rating | plus: 0 -%}
+                    <p class="tapis-reviews__rating" aria-label="{{ 'tapis.reviews.rating' | t: rating: rating }}">
+                      {%- for i in (1..5) -%}
+                        <span class="tapis-reviews__star{% if i <= rating %} is-filled{% endif %}" aria-hidden="true">
+                          {%- render 'tapis-icon', name: 'star' -%}
+                        </span>
+                      {%- endfor -%}
+                    </p>
+                  {%- endif -%}
+                  <blockquote class="tapis-reviews__quote">{{ block.settings.text }}</blockquote>
+                  <figcaption class="tapis-reviews__author tapis-small">
+                    <span>{{ block.settings.author | escape }}</span>
+                    {%- if block.settings.product != blank -%}
+                      <span class="tapis-muted">
+                        · <a href="{{ block.settings.product.url }}" class="tapis-link">{{ block.settings.product.title | escape }}</a></span
+                      >
+                    {%- endif -%}
+                    {%- if block.settings.date != blank -%}
+                      <span class="tapis-muted"> · {{ block.settings.date | escape }}</span>
+                    {%- endif -%}
+                  </figcaption>
+                </figure>
+              </li>
+          {%- endcase -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Avis clients",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Uniquement des avis réels et vérifiables. N'inventez jamais d'avis, de nom ni de note. Recommandé : installer une application d'avis et ajouter son bloc ici."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sur-titre",
+      "default": "Avis clients"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Ils ont choisi leur tapis"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Schéma de couleurs",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Espacement vertical",
+      "options": [
+        { "value": "tight", "label": "Réduit" },
+        { "value": "normal", "label": "Normal" }
+      ],
+      "default": "normal"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "review",
+      "name": "Avis réel",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Recopiez un avis réellement reçu, avec l'accord de son auteur."
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Texte de l'avis"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Auteur",
+          "info": "Ex. prénom et initiale, avec son accord."
+        },
+        {
+          "type": "select",
+          "id": "rating",
+          "label": "Note donnée par le client",
+          "options": [
+            { "value": "none", "label": "Ne pas afficher" },
+            { "value": "5", "label": "5 / 5" },
+            { "value": "4", "label": "4 / 5" },
+            { "value": "3", "label": "3 / 5" },
+            { "value": "2", "label": "2 / 5" },
+            { "value": "1", "label": "1 / 5" }
+          ],
+          "default": "none"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Produit concerné"
+        },
+        {
+          "type": "text",
+          "id": "date",
+          "label": "Date",
+          "info": "Ex. « Octobre 2026 »."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Avis clients"
+    }
+  ]
+}
+{% endschema %}
