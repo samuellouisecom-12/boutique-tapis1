@@ -567,6 +567,19 @@
     },
     "reviews": {
       "rating": "Note : {{ rating }} sur 5"
+    },
+    "breadcrumbs": {
+      "home": "Accueil",
+      "label": "Fil d’Ariane"
+    },
+    "collection": {
+      "count": {
+        "one": "{{ count }} tapis",
+        "other": "{{ count }} tapis"
+      },
+      "all_collections": "Collections",
+      "filters_button": "Filtrer et trier",
+      "empty": "Aucun tapis dans cette collection pour le moment."
     }
   }
 }

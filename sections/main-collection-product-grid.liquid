@@ -1,5 +1,7 @@
 {{ 'template-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'tapis-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'tapis-collection.css' | asset_url | stylesheet_tag }}
 {{ 'component-price.css' | asset_url | stylesheet_tag }}
 
 {% if section.settings.image_shape == 'blob' %}
@@ -36,11 +38,21 @@
   }
 {%- endstyle -%}
 
+{%- liquid
+  assign mobile_cols = section.settings.columns_mobile | plus: 0
+  assign mobile_vw = 100 | divided_by: mobile_cols
+  capture card_sizes
+    echo '(min-width: 990px) calc((100vw - 36rem) / ' | append: section.settings.columns_desktop | append: '), '
+    echo '(min-width: 750px) calc((100vw - 30rem) / 2), '
+    echo mobile_vw | append: 'vw'
+  endcapture
+-%}
+
 <collection-component
   view-event-payload="{{ collection | standard_event_data: 'view' | escape }}"
   data-collection-id="{{ collection.id }}"
 >
-  <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+  <div class="tapis-collection-grid tapis-collection-grid--{{ section.settings.filter_type }} section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
     {%- paginate collection.products by section.settings.products_per_page -%}
       {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
       {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
@@ -155,12 +167,13 @@
                   {% if section.settings.quick_add == 'bulk' %} collection-quick-add-bulk{% endif %}
                 "
               >
-                {% assign skip_card_product_styles = false %}
                 {%- for product in collection.products -%}
-                  {% assign lazy_load = false %}
-                  {%- if forloop.index > 2 -%}
-                    {%- assign lazy_load = true -%}
-                  {%- endif -%}
+                  {%- liquid
+                    assign eager_card = false
+                    if forloop.index <= section.settings.columns_desktop
+                      assign eager_card = true
+                    endif
+                  -%}
                   <li
                     class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                     {% if settings.animations_reveal_on_scroll %}
@@ -168,21 +181,16 @@
                       style="--animation-order: {{ forloop.index }};"
                     {% endif %}
                   >
-                    {% render 'card-product',
-                      card_product: product,
-                      media_aspect_ratio: section.settings.image_ratio,
-                      image_shape: section.settings.image_shape,
+                    {% render 'tapis-product-card',
+                      product: product,
                       show_secondary_image: section.settings.show_secondary_image,
-                      show_vendor: section.settings.show_vendor,
-                      show_rating: section.settings.show_rating,
-                      lazy_load: lazy_load,
-                      skip_styles: skip_card_product_styles,
-                      quick_add: section.settings.quick_add,
-                      section_id: section.id,
-                      product_view_context: 'collection'
+                      show_swatches: section.settings.tapis_show_swatches,
+                      show_sizes: section.settings.tapis_show_sizes,
+                      sizes: card_sizes,
+                      heading_tag: 'h3',
+                      eager: eager_card
                     %}
                   </li>
-                  {%- assign skip_card_product_styles = true -%}
                 {%- endfor -%}
               </ul>
 
@@ -315,6 +323,22 @@
       "id": "show_secondary_image",
       "default": false,
       "label": "t:sections.main-collection-product-grid.settings.show_secondary_image.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "tapis_show_swatches",
+      "default": true,
+      "label": "Afficher les pastilles de coloris"
+    },
+    {
+      "type": "checkbox",
+      "id": "tapis_show_sizes",
+      "default": true,
+      "label": "Afficher les dimensions disponibles"
+    },
+    {
+      "type": "paragraph",
+      "content": "Les cartes tapis utilisent un format portrait 4:5 : les réglages de format, de forme d'image, de fournisseur, de note et d'ajout rapide ci-dessous ne s'appliquent pas."
     },
     {
       "type": "checkbox",

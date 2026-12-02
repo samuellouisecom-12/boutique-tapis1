@@ -15,7 +15,7 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 | 5 | Réglages globaux | ✅ palette, typos, espacements, formes, mouvement, options de variantes | étape 1 |
 | 6 | Header et footer | ✅ à vérifier en prévisualisation | étape 2 |
 | 7 | Page d'accueil | ✅ à vérifier avec de vrais produits | étape 3 |
-| 8 | Pages collections | ⏳ | |
+| 8 | Pages collections | ✅ à vérifier avec de vrais produits et filtres | étape 4 |
 | 9 | Page produit | ⏳ | |
 | 10 | Interactions immersives | ⏳ | |
 | 11 | Panier | ⏳ | |
@@ -58,6 +58,16 @@ Principe : **extension** des sections Dawn (pas de réécriture) pour garder int
 - Textes de l'interface : clés `tapis.*` dans `locales/fr.json` et `locales/en.default.json`.
 - `theme check` : 0 erreur, 9 avertissements Dawn (aucun nouveau).
 
+### 2 décembre 2026 — Étape 8 (pages collections)
+- `templates/collection.json` : `tapis-collection-header` + grille Dawn `main-collection-product-grid` étendue (24 tapis par page, 3 colonnes / 2 sur mobile, filtres en colonne latérale).
+- `tapis-collection-header` (remplace `main-collection-banner`) : fil d'Ariane Accueil › Collections › collection, **H1 unique** (titre de la collection), description éditoriale, nombre de tapis, photo de la collection (facultative, chargée en priorité).
+- `snippets/tapis-breadcrumbs.liquid` : `nav` + `ol`, `aria-current="page"`, données structurées `BreadcrumbList` (JSON-LD).
+- Grille : cartes `tapis-product-card` (2e photo, pastilles de coloris réelles, dimensions) à la place de `card-product` ; les identifiants de Dawn (`#product-grid`, `#ProductGridContainer`) sont conservés, donc filtres, tri et pagination en AJAX fonctionnent comme dans Dawn, avec des URL de filtres natives (`?filter.v.option.coloris=…`).
+- `assets/tapis-collection.css` : filtres restylés (intitulés en petites capitales, cases de 44 px, coche olive, filtres actifs en pastilles), colonne de filtres **collante** sur ordinateur, bouton **« Filtrer et trier » fixe en bas d'écran** sur mobile (au-dessus de la zone de sécurité de l'iPhone).
+- `templates/list-collections.json` → `tapis-list-collections` : H1, introduction, fil d'Ariane, grille des vraies collections (photo, nom, nombre de tapis), tri et colonnes réglables, pagination.
+- Testé sur maquette (1440 px et 375 px) : colonne latérale + 3 colonnes, pastille fixe sur mobile.
+- `theme check` : 0 erreur, 9 avertissements Dawn (aucun nouveau).
+
 ## Décisions prises
 - ✅ 2 décembre 2026 — Gris taupe passé de `#77736B` à **`#6F6B63`** (4,87:1 sur ivoire, AA). Sur beige : grand texte uniquement.
 
@@ -66,7 +76,8 @@ Principe : **extension** des sections Dawn (pas de réécriture) pour garder int
 
 ## Actions à faire par le propriétaire (plus tard)
 - Lancer la prévisualisation : `shopify theme dev --store <boutique>.myshopify.com`.
-- Installer l'app gratuite **Shopify Search & Discovery** (filtres), à l'étape « collections ».
+- Installer l'app gratuite **Shopify Search & Discovery** et y activer les filtres : Coloris, Taille, Prix, Disponibilité (puis Style, Matière, Forme via les métachamps de l'étape produit).
+- Collections : renseigner pour chacune une description éditoriale et une photo (Produits → Collections).
 - Créer les métachamps listés dans `docs/DESIGN-SYSTEM.md`, à l'étape « page produit ».
 - Connecter GitHub à Shopify sur un **thème non publié** (jamais sur le thème en ligne).
 - Menus (Boutique en ligne → Navigation) : `main-menu` avec Tous les tapis · Collections · Styles · Matières · Guide des tailles · Notre univers (sous-liens vers les collections pour le mega menu) ; un menu dédié « Collections » et « Aide et informations » pour le footer (par défaut : `main-menu` et `footer`).

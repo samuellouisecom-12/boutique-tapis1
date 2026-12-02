@@ -555,6 +555,19 @@
     },
     "reviews": {
       "rating": "Rated {{ rating }} out of 5"
+    },
+    "breadcrumbs": {
+      "home": "Home",
+      "label": "Breadcrumb"
+    },
+    "collection": {
+      "count": {
+        "one": "{{ count }} rug",
+        "other": "{{ count }} rugs"
+      },
+      "all_collections": "Collections",
+      "filters_button": "Filter and sort",
+      "empty": "No rugs in this collection yet."
     }
   }
 }

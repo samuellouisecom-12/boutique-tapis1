@@ -1,0 +1,61 @@
+{% doc %}
+  Fil d'Ariane accessible (nav + liste ordonnée) avec données structurées BreadcrumbList.
+  Accueil › [parent facultatif] › page courante.
+
+  @param {string} current_title - Titre de la page courante (non lié)
+  @param {string} [current_url] - URL de la page courante (données structurées)
+  @param {string} [parent_title] - Titre du niveau intermédiaire
+  @param {string} [parent_url] - URL du niveau intermédiaire
+
+  @example
+  {% render 'tapis-breadcrumbs', parent_title: 'Collections', parent_url: routes.collections_url, current_title: collection.title, current_url: collection.url %}
+{% enddoc %}
+{%- liquid
+  assign home_label = 'tapis.breadcrumbs.home' | t
+  assign current_url = current_url | default: request.path
+  assign position = 2
+-%}
+<nav class="tapis-breadcrumbs tapis-small" aria-label="{{ 'tapis.breadcrumbs.label' | t }}">
+  <ol class="tapis-breadcrumbs__list list-unstyled" role="list">
+    <li class="tapis-breadcrumbs__item">
+      <a href="{{ routes.root_url }}" class="tapis-breadcrumbs__link">{{ home_label }}</a>
+    </li>
+    {%- if parent_title != blank -%}
+      <li class="tapis-breadcrumbs__item">
+        <a href="{{ parent_url }}" class="tapis-breadcrumbs__link">{{ parent_title | escape }}</a>
+      </li>
+    {%- endif -%}
+    <li class="tapis-breadcrumbs__item">
+      <span aria-current="page">{{ current_title | escape }}</span>
+    </li>
+  </ol>
+</nav>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": {{ home_label | json }},
+        "item": {{ request.origin | append: routes.root_url | json }}
+      },
+      {%- if parent_title != blank -%}
+        {%- assign position = 3 -%}
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ parent_title | json }},
+          "item": {{ request.origin | append: parent_url | json }}
+        },
+      {%- endif -%}
+      {
+        "@type": "ListItem",
+        "position": {{ position }},
+        "name": {{ current_title | json }},
+        "item": {{ request.origin | append: current_url | json }}
+      }
+    ]
+  }
+</script>
