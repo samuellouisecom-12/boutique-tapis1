@@ -1733,6 +1733,18 @@
         "id": "cart_color_scheme",
         "label": "t:sections.all.colors.label",
         "default": "scheme-1"
+      },
+      {
+        "type": "checkbox",
+        "id": "tapis_cart_view_link",
+        "label": "Lien « Voir le panier » dans le panier latéral",
+        "default": true
+      },
+      {
+        "type": "richtext",
+        "id": "tapis_cart_reassurance",
+        "label": "Message sous le bouton de commande",
+        "info": "Ex. moyens de paiement ou délais réels. N'indiquez que des informations exactes."
       }
     ]
   },

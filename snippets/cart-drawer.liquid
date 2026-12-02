@@ -64,7 +64,10 @@
         </div>
       {%- endif -%}
       <div class="drawer__header">
-        <h2 class="drawer__heading">{{ 'sections.cart.title' | t }}</h2>
+        <h2 class="drawer__heading">
+          {{- 'sections.cart.title' | t -}}
+          {%- if cart.item_count > 0 %} <span class="tapis-cart__count">({{ cart.item_count }})</span>{% endif -%}
+        </h2>
         <button
           class="drawer__close"
           type="button"
@@ -578,7 +581,7 @@
           <button
             type="submit"
             id="CartDrawer-Checkout"
-            class="cart__checkout-button button"
+            class="cart__checkout-button button tapis-button--accent"
             name="checkout"
             form="CartDrawer-Form"
             {% if cart == empty %}
@@ -587,7 +590,13 @@
           >
             {{ 'sections.cart.checkout' | t }}
           </button>
+          {%- if settings.tapis_cart_view_link -%}
+            <a href="{{ routes.cart_url }}" class="tapis-link tapis-cart__view-link">{{ 'tapis.cart.view_cart' | t }}</a>
+          {%- endif -%}
         </div>
+        {%- if settings.tapis_cart_reassurance != blank -%}
+          <div class="tapis-cart__reassurance rte tapis-small">{{ settings.tapis_cart_reassurance }}</div>
+        {%- endif -%}
       </div>
     </div>
   </div>

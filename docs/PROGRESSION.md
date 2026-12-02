@@ -18,7 +18,7 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 | 8 | Pages collections | ✅ à vérifier avec de vrais produits et filtres | étape 4 |
 | 9 | Page produit | ✅ à vérifier avec de vrais produits | étape 5 |
 | 10 | Interactions immersives | ✅ | étape 6 |
-| 11 | Panier | ⏳ | |
+| 11 | Panier | ✅ à vérifier dans la boutique | étape 7 |
 | 12 | Pages informatives | ⏳ | |
 | 13 | Optimisation mobile | ⏳ | |
 | 14 | SEO | ⏳ | |
@@ -86,6 +86,12 @@ Déjà en place : galerie suspendue (rail), aperçu produit 3D, inclinaison sour
 - Hero : profondeur au défilement en CSS seul (`animation-timeline: view()`), sans JavaScript ; ignorée par les navigateurs qui ne la gèrent pas, coupée si mouvement réduit ou animations désactivées.
 - Cartes produits : la 2e photo apparaît aussi au clavier (`:focus-within`), rien n'exige la souris.
 - Aperçu Shopify : le thème de développement (id 213959737682) est envoyé, mais `shopify theme dev` s'arrête avec « lost its lock » quelques secondes après le démarrage (voir actions propriétaire).
+
+### 2 décembre 2026 — Étape 11 (panier)
+Le fonctionnement reste celui de Dawn (photo, nom, options dont la dimension, quantité modifiable, suppression, prix, sous-total, frais et taxes réels, commande) ; checkout non modifié.
+- `assets/tapis-cart.css` : panier latéral premium (titre Fraunces + nombre d'articles, vignettes 4:5, lignes aérées, cibles de 44 px, pied fixe, fond flouté) et page panier assortie.
+- Bouton « Passer la commande » en vert olive ; lien « Voir le panier » (réglage) ; message de réassurance facultatif sous le bouton (Paramètres du thème → Panier).
+- Page panier : un seul H1 (le message « panier vide » devient un H2).
 
 ## Décisions prises
 - ✅ 2 décembre 2026 — Gris taupe passé de `#77736B` à **`#6F6B63`** (4,87:1 sur ivoire, AA). Sur beige : grand texte uniquement.

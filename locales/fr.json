@@ -592,6 +592,9 @@
       "which_size": "Quel format choisir ?",
       "size_compare_intro": "Les dimensions disponibles, dessinées à la même échelle. Touchez un format pour le choisir.",
       "size_guide_link": "Consulter le guide des tailles"
+    },
+    "cart": {
+      "view_cart": "Voir le panier"
     }
   }
 }

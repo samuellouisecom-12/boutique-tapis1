@@ -108,7 +108,7 @@
                 <button
                   type="submit"
                   id="checkout"
-                  class="cart__checkout-button button"
+                  class="cart__checkout-button button tapis-button--accent"
                   name="checkout"
                   {% if cart == empty %}
                     disabled
@@ -118,6 +118,10 @@
                   {{ 'sections.cart.checkout' | t }}
                 </button>
               </div>
+
+              {%- if settings.tapis_cart_reassurance != blank -%}
+                <div class="tapis-cart__reassurance rte tapis-small">{{ settings.tapis_cart_reassurance }}</div>
+              {%- endif -%}
 
               {%- if additional_checkout_buttons -%}
                 <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">

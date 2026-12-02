@@ -1,0 +1,231 @@
+/*
+ * tapis-cart.css — Panier latéral (snippets/cart-drawer.liquid) et page panier (main-cart-*).
+ * Habillage uniquement : le fonctionnement reste celui de Dawn (cart.js, cart-drawer.js).
+ * Le checkout Shopify n'est pas modifié.
+ */
+
+/* ---------- Panier latéral ---------- */
+
+.cart-drawer__overlay {
+  background-color: rgba(var(--tapis-color-text-rgb), 0.32);
+  backdrop-filter: blur(2px);
+}
+
+.drawer__inner {
+  width: min(46rem, 100vw);
+  max-width: 100vw;
+  padding: 0 clamp(2rem, 3vw, 3.2rem);
+  border-left: 0;
+  box-shadow: -24px 0 48px -32px rgba(var(--tapis-color-text-rgb), 0.35);
+}
+
+.drawer__header {
+  padding: 2.4rem 0 2rem;
+  border-bottom: 1px solid var(--tapis-color-border);
+}
+
+.drawer__heading {
+  font-family: var(--font-heading-family);
+  font-size: 2.6rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.tapis-cart__count {
+  font-family: var(--font-body-family);
+  font-size: 1.5rem;
+  color: rgb(var(--color-foreground), 0.75);
+}
+
+.drawer__close {
+  width: 4.4rem;
+  height: 4.4rem;
+  top: 1.6rem;
+  right: -1rem;
+}
+
+/* Lignes */
+.cart-drawer .cart-items thead {
+  display: none;
+}
+
+.cart-drawer .cart-item {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--tapis-color-border);
+}
+
+.cart-drawer .cart-items td {
+  padding-top: 2rem;
+}
+
+.cart-drawer .cart-item__media {
+  width: 9.6rem;
+}
+
+.cart-item__image {
+  border-radius: var(--tapis-radius-sm);
+  background-color: var(--tapis-color-beige);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  height: auto;
+}
+
+.cart-item__name {
+  font-family: var(--font-heading-family);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.cart-item__name:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.cart-item .product-option {
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: rgb(var(--color-foreground), 0.78);
+}
+
+.cart-item .product-option dt {
+  font-weight: 400;
+}
+
+.cart-item__totals .price,
+.cart-item__final-price {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quantité */
+.cart-quantity.quantity {
+  min-height: 4.4rem;
+  width: 12rem;
+  border-radius: var(--inputs-radius, 4px);
+}
+
+.cart-quantity .quantity__button {
+  width: 4rem;
+}
+
+.cart-remove-button {
+  min-width: 4.4rem;
+  min-height: 4.4rem;
+}
+
+.cart-remove-button .svg-wrapper {
+  opacity: 0.7;
+}
+
+.cart-remove-button:hover .svg-wrapper {
+  opacity: 1;
+}
+
+/* Pied */
+.drawer__footer {
+  padding: 2rem 0 calc(2.4rem + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--tapis-color-border);
+}
+
+.cart-drawer .totals,
+.cart__footer .totals {
+  align-items: baseline;
+}
+
+.totals__total {
+  font-family: var(--font-body-family);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.totals__total-value {
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tax-note {
+  font-size: 1.3rem;
+  color: rgb(var(--color-foreground), 0.78);
+}
+
+.cart__ctas {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1.2rem;
+}
+
+.cart__checkout-button {
+  min-height: 5.2rem;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+}
+
+.tapis-cart__view-link {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem;
+  font-size: 1.4rem;
+}
+
+.tapis-cart__reassurance {
+  margin-top: 1.2rem;
+  text-align: center;
+  color: rgb(var(--color-foreground), 0.78);
+}
+
+.tapis-cart__reassurance p {
+  margin: 0;
+}
+
+/* Panier vide */
+.cart__empty-text {
+  font-family: var(--font-heading-family);
+  font-weight: 400;
+}
+
+.drawer__inner-empty .button {
+  margin-top: 2.4rem;
+}
+
+/* ---------- Page panier ---------- */
+
+cart-items .title--primary {
+  font-size: var(--tapis-h1);
+  font-weight: 400;
+}
+
+cart-items .cart-items th {
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+cart-items .cart-item {
+  border-bottom: 1px solid var(--tapis-color-border);
+}
+
+cart-items .cart-item__media {
+  width: 12rem;
+}
+
+@media screen and (min-width: 750px) {
+  cart-items .cart-item__media {
+    width: 14rem;
+  }
+
+  .cart__footer .cart__ctas {
+    max-width: 38rem;
+    margin-left: auto;
+  }
+
+  .cart__footer .tapis-cart__reassurance {
+    max-width: 38rem;
+    margin-left: auto;
+  }
+}
