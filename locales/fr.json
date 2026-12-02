@@ -595,6 +595,13 @@
     },
     "cart": {
       "view_cart": "Voir le panier"
+    },
+    "contact": {
+      "order": "Numéro de commande",
+      "optional": "facultatif",
+      "subject": "Sujet",
+      "required": "* Champ obligatoire",
+      "details": "Coordonnées"
     }
   }
 }

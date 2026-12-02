@@ -1,0 +1,180 @@
+{
+  "sections": {
+    "header": {
+      "type": "tapis-page-header",
+      "settings": {
+        "eyebrow": "Guide des tailles",
+        "title": "",
+        "text": "<p>[À REMPLACER] Comment mesurer votre pièce et choisir le bon format.</p>",
+        "image_layout": "below",
+        "show_breadcrumbs": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "layouts": {
+      "type": "tapis-size-guide",
+      "blocks": {
+        "s1": {
+          "type": "layout",
+          "settings": {
+            "illustration": "sofa_small",
+            "title": "Petit tapis devant le canapé",
+            "dimensions": "120 × 170 cm",
+            "text": "Le tapis se place devant le canapé, sous la table basse."
+          }
+        },
+        "s2": {
+          "type": "layout",
+          "settings": {
+            "illustration": "sofa_medium",
+            "title": "Pieds avant sur le tapis",
+            "dimensions": "160 × 230 cm",
+            "text": "Les pieds avant du canapé reposent sur le tapis et relient l'espace."
+          }
+        },
+        "s3": {
+          "type": "layout",
+          "settings": {
+            "illustration": "living_large",
+            "title": "Tout le salon sur le tapis",
+            "dimensions": "200 × 290 cm",
+            "text": "Canapé et fauteuils reposent entièrement sur le tapis."
+          }
+        },
+        "s4": {
+          "type": "layout",
+          "settings": {
+            "illustration": "dining",
+            "title": "Sous la table à manger",
+            "dimensions": "200 × 290 cm",
+            "text": "Prévoyez environ 60 cm autour de la table pour reculer les chaises."
+          }
+        },
+        "s5": {
+          "type": "layout",
+          "settings": {
+            "illustration": "bed",
+            "title": "Sous le lit",
+            "dimensions": "160 × 230 cm",
+            "text": "Le tapis dépasse de part et d'autre du lit pour un réveil tout en douceur."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "settings": {
+        "eyebrow": "Disposition",
+        "heading": "Quel format pour votre pièce ?",
+        "text": "<p>Quelques repères pour disposer un tapis harmonieusement. Mesurez votre pièce et votre mobilier avant de choisir.</p>",
+        "button_label": "",
+        "color_scheme": "scheme-1",
+        "spacing": "normal"
+      }
+    },
+    "measure": {
+      "type": "tapis-text-columns",
+      "blocks": {
+        "col_1": {
+          "type": "column",
+          "settings": {
+            "title": "Mesurez la pièce",
+            "text": "<p>[À REMPLACER] Texte.</p>"
+          }
+        },
+        "col_2": {
+          "type": "column",
+          "settings": {
+            "title": "Repérez le mobilier",
+            "text": "<p>[À REMPLACER] Texte.</p>"
+          }
+        },
+        "col_3": {
+          "type": "column",
+          "settings": {
+            "title": "Délimitez au sol",
+            "text": "<p>[À REMPLACER] Texte.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3"
+      ],
+      "settings": {
+        "eyebrow": "Mesurer",
+        "heading": "Mesurer en trois étapes",
+        "columns": 3,
+        "numbered": true,
+        "color_scheme": "scheme-2",
+        "spacing": "normal"
+      }
+    },
+    "content": {
+      "type": "tapis-page-content",
+      "settings": {
+        "source": "page",
+        "heading": "",
+        "spacing": "normal",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "faq": {
+      "type": "tapis-faq",
+      "blocks": {
+        "q_1": {
+          "type": "question",
+          "settings": {
+            "question": "Faut-il que tous les pieds du canapé soient sur le tapis ?",
+            "answer": "<p>[À REMPLACER] Réponse exacte et vérifiée.</p>"
+          }
+        },
+        "q_2": {
+          "type": "question",
+          "settings": {
+            "question": "Quelle marge laisser autour d'une table à manger ?",
+            "answer": "<p>[À REMPLACER] Réponse exacte et vérifiée.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q_1",
+        "q_2"
+      ],
+      "settings": {
+        "eyebrow": "FAQ",
+        "heading": "Questions fréquentes",
+        "structured_data": true,
+        "color_scheme": "scheme-1",
+        "spacing": "normal"
+      }
+    },
+    "cta": {
+      "type": "tapis-cta",
+      "settings": {
+        "heading": "Trouvez votre format",
+        "text": "",
+        "button_label": "Découvrir les collections",
+        "button_link": "shopify://collections",
+        "button_accent": true,
+        "button_2_label": "Tous les tapis",
+        "button_2_link": "shopify://collections/all",
+        "color_scheme": "scheme-2",
+        "spacing": "normal"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "layouts",
+    "measure",
+    "content",
+    "faq",
+    "cta"
+  ]
+}

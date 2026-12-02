@@ -19,7 +19,7 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 | 9 | Page produit | ✅ à vérifier avec de vrais produits | étape 5 |
 | 10 | Interactions immersives | ✅ | étape 6 |
 | 11 | Panier | ✅ à vérifier dans la boutique | étape 7 |
-| 12 | Pages informatives | ⏳ | |
+| 12 | Pages informatives | ✅ textes [À REMPLACER] à rédiger | étape 8 |
 | 13 | Optimisation mobile | ⏳ | |
 | 14 | SEO | ⏳ | |
 | 15 | Performances | ⏳ | |
@@ -93,6 +93,12 @@ Le fonctionnement reste celui de Dawn (photo, nom, options dont la dimension, qu
 - Bouton « Passer la commande » en vert olive ; lien « Voir le panier » (réglage) ; message de réassurance facultatif sous le bouton (Paramètres du thème → Panier).
 - Page panier : un seul H1 (le message « panier vide » devient un H2).
 
+### 2 décembre 2026 — Étape 12 (pages informatives)
+Nouvelles sections réutilisables (`assets/tapis-pages.css`) : `tapis-page-header` (H1, intro, grande photo, fil d'Ariane), `tapis-page-content` (texte de la page Shopify), `tapis-text-columns`, `tapis-faq` (accordéons + données structurées FAQPage, questions « [À REMPLACER] » exclues), `tapis-contact` (formulaire natif : nom, e-mail, n° de commande facultatif, sujet, message ; coordonnées configurables), `tapis-cta` (invitation).
+Modèles : `page.about` (photo, philosophie, importance du tapis, approche de sélection, inspirations et valeurs, invitation), `page.contact` (+ FAQ), `page.faq`, `page.size-guide` (dispositions illustrées, mesure en 3 étapes, texte, FAQ), `page.materials`, `page.shipping`, `page` (par défaut).
+Tous les textes provisoires sont marqués [À REMPLACER] ; aucun atelier, fondateur, origine ni engagement inventé. Mentions légales, CGV et confidentialité : pages de règles natives de Shopify (Paramètres → Règles), liées dans le footer.
+Testé sur maquette (contact + FAQ, 1440 et 375 px) : aucun débordement.
+
 ## Décisions prises
 - ✅ 2 décembre 2026 — Gris taupe passé de `#77736B` à **`#6F6B63`** (4,87:1 sur ivoire, AA). Sur beige : grand texte uniquement.
 
@@ -108,5 +114,7 @@ Le fonctionnement reste celui de Dawn (photo, nom, options dont la dimension, qu
 - Fiche produit (Personnaliser) : remplacer les textes [À REMPLACER] des blocs Réassurance et « Livraison et retours », renseigner les liens du guide des tailles et du guide d'entretien.
 - Connecter GitHub à Shopify sur un **thème non publié** (jamais sur le thème en ligne).
 - Menus (Boutique en ligne → Navigation) : `main-menu` avec Tous les tapis · Collections · Styles · Matières · Guide des tailles · Notre univers (sous-liens vers les collections pour le mega menu) ; un menu dédié « Collections » et « Aide et informations » pour le footer (par défaut : `main-menu` et `footer`).
+- Pages (Boutique en ligne → Pages) : créer « À propos » (modèle `about`), « Contact » (`contact`), « FAQ » (`faq`), « Guide des tailles » (`size-guide`), « Guide des matières » (`materials`), « Livraison et retours » (`shipping`) ; rédiger les textes [À REMPLACER] ; renseigner les coordonnées du formulaire de contact.
+- Règles (Paramètres → Règles) : mentions légales, CGV, confidentialité, expédition, remboursement.
 - Paramètres du thème → Informations sur la marque : titre et texte de présentation du footer.
 - Accueil (Personnaliser) : choisir les photos (hero ordinateur + mobile, pièces, marque), les collections des blocs « Collections » et « Inspiration par pièce », et les liens des boutons « Explorer notre univers », « Découvrir notre univers » et « Consulter le guide complet » (pages créées à l'étape 12).

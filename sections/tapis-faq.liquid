@@ -1,0 +1,148 @@
+{%- comment -%}
+  Questions fréquentes en accordéons (<details>). Données structurées FAQPage générées à partir
+  des questions réellement saisies (aucune question par défaut n'est publiée en données structurées
+  si elle contient [À REMPLACER]).
+{%- endcomment -%}
+{{ 'tapis-pages.css' | asset_url | stylesheet_tag }}
+
+{%- if section.blocks.size > 0 -%}
+  <section
+    class="tapis-faq color-{{ section.settings.color_scheme }} gradient tapis-section--{{ section.settings.spacing }}"
+    aria-labelledby="FaqHeading-{{ section.id }}"
+  >
+    <div class="tapis-container tapis-faq__grid">
+      <header class="tapis-faq__header">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="tapis-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 id="FaqHeading-{{ section.id }}" class="h2">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="rte tapis-muted">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </header>
+      <div class="tapis-faq__list">
+        {%- for block in section.blocks -%}
+          <details class="tapis-accordion" {{ block.shopify_attributes }}>
+            <summary class="tapis-accordion__summary">
+              <span class="tapis-accordion__title">{{ block.settings.question | escape }}</span>
+              <span class="tapis-accordion__icon" aria-hidden="true">{%- render 'tapis-icon', name: 'plus' -%}</span>
+            </summary>
+            <div class="tapis-accordion__content rte">{{ block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+
+  {%- if section.settings.structured_data -%}
+    {%- liquid
+      assign faq_count = 0
+      for block in section.blocks
+        if block.settings.question != blank and block.settings.answer != blank
+          unless block.settings.question contains 'À REMPLACER' or block.settings.answer contains 'À REMPLACER'
+            assign faq_count = faq_count | plus: 1
+          endunless
+        endif
+      endfor
+    -%}
+    {%- if faq_count > 0 -%}
+      {%- assign faq_index = 0 -%}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "mainEntity": [
+            {%- for block in section.blocks -%}
+              {%- if block.settings.question != blank and block.settings.answer != blank -%}
+                {%- unless block.settings.question contains 'À REMPLACER' or block.settings.answer contains 'À REMPLACER' -%}
+                  {%- assign faq_index = faq_index | plus: 1 -%}
+                  {
+                    "@type": "Question",
+                    "name": {{ block.settings.question | json }},
+                    "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+                  }{% if faq_index < faq_count %},{% endif %}
+                {%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          ]
+        }
+      </script>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Questions fréquentes",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sur-titre",
+      "default": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Questions fréquentes"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texte"
+    },
+    {
+      "type": "checkbox",
+      "id": "structured_data",
+      "label": "Données structurées pour Google (FAQ)",
+      "info": "Une seule section FAQ par page doit l'activer. Les questions contenant [À REMPLACER] sont ignorées.",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Schéma de couleurs",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Espacement vertical",
+      "options": [
+        { "value": "tight", "label": "Réduit" },
+        { "value": "normal", "label": "Normal" }
+      ],
+      "default": "normal"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "[À REMPLACER] Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Réponse",
+          "default": "<p>[À REMPLACER] Réponse exacte et vérifiée.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Questions fréquentes",
+      "blocks": [{ "type": "question" }, { "type": "question" }, { "type": "question" }]
+    }
+  ]
+}
+{% endschema %}

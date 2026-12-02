@@ -1,0 +1,91 @@
+{
+  "sections": {
+    "header": {
+      "type": "tapis-page-header",
+      "settings": {
+        "eyebrow": "Guide des matières",
+        "title": "",
+        "text": "<p>[À REMPLACER] Les matières de nos tapis, leurs qualités et leur entretien.</p>",
+        "image_layout": "below",
+        "show_breadcrumbs": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "materials": {
+      "type": "tapis-text-columns",
+      "blocks": {
+        "col_1": {
+          "type": "column",
+          "settings": {
+            "title": "[À REMPLACER] Matière 1",
+            "text": "<p>[À REMPLACER] Texte.</p>"
+          }
+        },
+        "col_2": {
+          "type": "column",
+          "settings": {
+            "title": "[À REMPLACER] Matière 2",
+            "text": "<p>[À REMPLACER] Texte.</p>"
+          }
+        },
+        "col_3": {
+          "type": "column",
+          "settings": {
+            "title": "[À REMPLACER] Matière 3",
+            "text": "<p>[À REMPLACER] Texte.</p>"
+          }
+        },
+        "col_4": {
+          "type": "column",
+          "settings": {
+            "title": "[À REMPLACER] Matière 4",
+            "text": "<p>[À REMPLACER] Texte.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3",
+        "col_4"
+      ],
+      "settings": {
+        "eyebrow": "Matières",
+        "heading": "Nos matières",
+        "columns": 4,
+        "numbered": false,
+        "color_scheme": "scheme-1",
+        "spacing": "normal"
+      }
+    },
+    "content": {
+      "type": "tapis-page-content",
+      "settings": {
+        "source": "page",
+        "heading": "",
+        "spacing": "normal",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "cta": {
+      "type": "tapis-cta",
+      "settings": {
+        "heading": "Trouvez le tapis de votre intérieur",
+        "text": "",
+        "button_label": "Découvrir les collections",
+        "button_link": "shopify://collections",
+        "button_accent": true,
+        "button_2_label": "Tous les tapis",
+        "button_2_link": "shopify://collections/all",
+        "color_scheme": "scheme-2",
+        "spacing": "normal"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "materials",
+    "content",
+    "cta"
+  ]
+}

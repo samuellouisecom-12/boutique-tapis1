@@ -1,0 +1,394 @@
+/*
+ * tapis-pages.css — Pages informatives : en-tête de page, contenu, colonnes, FAQ, contact, invitation.
+ */
+
+/* ---------- En-tête de page ---------- */
+
+.tapis-page-header {
+  padding-top: clamp(2.4rem, 4vw, 4.8rem);
+  padding-bottom: clamp(3.2rem, 5vw, 6.4rem);
+}
+
+.tapis-page-header__grid {
+  display: grid;
+  gap: clamp(2.4rem, 4vw, 4.8rem);
+}
+
+.tapis-page-header__content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  max-width: 76rem;
+}
+
+.tapis-page-header__content > * {
+  margin: 0;
+}
+
+.tapis-page-header__title {
+  font-size: var(--tapis-h1);
+  line-height: 1.05;
+}
+
+.tapis-page-header__text {
+  max-width: 62ch;
+}
+
+.tapis-page-header__media {
+  aspect-ratio: 16 / 10;
+}
+
+.tapis-page-header__media img,
+.tapis-columns__media img,
+.tapis-cta__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media screen and (min-width: 990px) {
+  .tapis-page-header--side .tapis-page-header__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .tapis-page-header--side .tapis-page-header__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .tapis-page-header--below .tapis-page-header__media {
+    aspect-ratio: 21 / 9;
+  }
+}
+
+/* ---------- Contenu ---------- */
+
+.tapis-page-content__heading {
+  margin: 0 0 2.4rem;
+}
+
+.tapis-page-content__body {
+  font-size: var(--tapis-body-size);
+  line-height: var(--tapis-line-height);
+}
+
+.tapis-page-content__body h2,
+.tapis-page-content__body h3 {
+  margin-top: 1.6em;
+}
+
+.tapis-page-content__body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.tapis-page-content__body th,
+.tapis-page-content__body td {
+  padding: 1.2rem 1rem;
+  border-bottom: 1px solid var(--tapis-color-border);
+  text-align: left;
+}
+
+.tapis-page-content__body .table-wrapper,
+.tapis-page-content__body table {
+  display: block;
+  overflow-x: auto;
+}
+
+/* ---------- Colonnes ---------- */
+
+.tapis-columns__list {
+  display: grid;
+  gap: 3.2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .tapis-columns__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4rem 3.2rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .tapis-columns__list {
+    grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
+  }
+}
+
+.tapis-columns__item {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--tapis-color-border);
+}
+
+.tapis-columns__media {
+  aspect-ratio: 4 / 3;
+  margin-bottom: 0.8rem;
+}
+
+.tapis-columns__number {
+  font-family: var(--font-heading-family);
+  font-size: 1.6rem;
+  color: var(--tapis-color-accent);
+}
+
+.tapis-columns__title {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: 400;
+}
+
+.tapis-columns__text p {
+  margin: 0;
+}
+
+/* ---------- FAQ ---------- */
+
+.tapis-faq__grid {
+  display: grid;
+  gap: 3.2rem;
+}
+
+.tapis-faq__header > * {
+  margin: 0 0 1.6rem;
+}
+
+@media screen and (min-width: 990px) {
+  .tapis-faq__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 8rem;
+  }
+
+  .tapis-faq__header {
+    position: sticky;
+    top: calc(var(--tapis-header-h, 0px) + 2.4rem);
+    align-self: start;
+  }
+}
+
+/* Accordéons (identiques à la fiche produit, chargés ici pour les pages sans fiche) */
+.tapis-faq .tapis-accordion {
+  border-top: 1px solid var(--tapis-color-border);
+}
+
+.tapis-faq .tapis-accordion:last-child {
+  border-bottom: 1px solid var(--tapis-color-border);
+}
+
+.tapis-faq .tapis-accordion__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+  min-height: 6rem;
+  padding: 1.2rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tapis-faq .tapis-accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.tapis-faq .tapis-accordion__title {
+  font-size: 1.7rem;
+  font-weight: 500;
+}
+
+.tapis-faq .tapis-accordion__icon .tapis-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  transition: transform var(--tapis-duration) var(--tapis-ease);
+}
+
+.tapis-faq .tapis-accordion[open] .tapis-accordion__icon .tapis-icon {
+  transform: rotate(45deg);
+}
+
+.tapis-faq .tapis-accordion__content {
+  padding-bottom: 2.4rem;
+  max-width: 68ch;
+}
+
+/* ---------- Contact ---------- */
+
+.tapis-contact__grid {
+  display: grid;
+  gap: 4.8rem;
+}
+
+@media screen and (min-width: 990px) {
+  .tapis-contact__grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 8rem;
+  }
+}
+
+.tapis-contact__form-wrap > .h2 {
+  margin: 0 0 1.2rem;
+}
+
+.tapis-contact__form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 3.2rem;
+}
+
+.tapis-contact__row {
+  display: grid;
+  gap: 2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .tapis-contact__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tapis-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.tapis-form-field label {
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.tapis-form-field .tapis-field {
+  width: 100%;
+}
+
+.tapis-form-field textarea.tapis-field {
+  min-height: 16rem;
+  resize: vertical;
+}
+
+.tapis-select {
+  position: relative;
+}
+
+.tapis-select select {
+  appearance: none;
+  padding-right: 4rem;
+}
+
+.tapis-select .tapis-icon {
+  position: absolute;
+  top: 50%;
+  right: 1.4rem;
+  width: 1.4rem;
+  height: 1.4rem;
+  transform: translateY(-50%) rotate(90deg);
+  pointer-events: none;
+}
+
+.tapis-contact__submit {
+  align-self: flex-start;
+  min-width: 22rem;
+  min-height: 5.2rem;
+}
+
+.tapis-contact__message {
+  margin: 0;
+  padding: 1.4rem 1.6rem;
+  border-left: 2px solid var(--tapis-color-accent);
+  background: rgba(var(--tapis-color-accent-rgb), 0.08);
+}
+
+.tapis-contact__message--error {
+  border-left-color: #8a3a2b;
+  background: rgba(138, 58, 43, 0.06);
+}
+
+.tapis-contact__message p,
+.tapis-contact__message ul {
+  margin: 0;
+}
+
+.tapis-contact__aside {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  padding: 3.2rem;
+  border-radius: var(--tapis-radius);
+  background: var(--tapis-color-beige);
+  align-self: start;
+}
+
+.tapis-contact__detail-title {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-body-family);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tapis-contact__detail .rte p {
+  margin: 0;
+}
+
+/* ---------- Invitation ---------- */
+
+.tapis-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+}
+
+.tapis-cta__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.tapis-cta--image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(var(--tapis-color-text-rgb), 0.42);
+}
+
+.tapis-cta--image {
+  color: var(--tapis-color-ivoire);
+}
+
+.tapis-cta--image .h2,
+.tapis-cta--image .tapis-eyebrow {
+  color: inherit;
+}
+
+.tapis-cta__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.tapis-cta__inner > * {
+  margin: 0;
+}
+
+.tapis-cta__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: 0.8rem;
+}
+
+.tapis-cta--image .button--secondary {
+  --color-button-text: 247, 245, 240;
+  color: var(--tapis-color-ivoire);
+  box-shadow: inset 0 0 0 1px var(--tapis-color-ivoire);
+}

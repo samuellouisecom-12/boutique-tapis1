@@ -1,0 +1,139 @@
+{
+  "sections": {
+    "header": {
+      "type": "tapis-page-header",
+      "settings": {
+        "eyebrow": "Notre univers",
+        "title": "",
+        "text": "<p>[À REMPLACER] Introduction : la vision de la marque en deux phrases.</p>",
+        "image_layout": "below",
+        "show_breadcrumbs": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "philosophy": {
+      "type": "tapis-brand-story",
+      "settings": {
+        "eyebrow": "Notre philosophie",
+        "heading": "[À REMPLACER] Notre philosophie",
+        "text": "<p>[À REMPLACER] Texte rédigé par la marque. Ne pas mentionner d'atelier, de fondateur, d'origine ni d'engagement non vérifiés.</p>",
+        "button_label": "",
+        "image_position": "left",
+        "color_scheme": "scheme-1",
+        "spacing": "normal"
+      }
+    },
+    "importance": {
+      "type": "tapis-text-columns",
+      "blocks": {
+        "col_1": {
+          "type": "column",
+          "settings": {
+            "title": "Une atmosphère",
+            "text": "<p>[À REMPLACER] Texte.</p>"
+          }
+        },
+        "col_2": {
+          "type": "column",
+          "settings": {
+            "title": "Un espace structuré",
+            "text": "<p>[À REMPLACER] Texte.</p>"
+          }
+        },
+        "col_3": {
+          "type": "column",
+          "settings": {
+            "title": "Un confort au quotidien",
+            "text": "<p>[À REMPLACER] Texte.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3"
+      ],
+      "settings": {
+        "eyebrow": "Pourquoi un tapis",
+        "heading": "Bien plus qu'un tapis",
+        "columns": 3,
+        "numbered": true,
+        "color_scheme": "scheme-2",
+        "spacing": "normal"
+      }
+    },
+    "selection": {
+      "type": "tapis-brand-story",
+      "settings": {
+        "eyebrow": "Notre sélection",
+        "heading": "[À REMPLACER] Notre approche de la sélection",
+        "text": "<p>[À REMPLACER] Texte rédigé par la marque. Ne pas mentionner d'atelier, de fondateur, d'origine ni d'engagement non vérifiés.</p>",
+        "button_label": "",
+        "image_position": "right",
+        "color_scheme": "scheme-1",
+        "spacing": "normal"
+      }
+    },
+    "values": {
+      "type": "tapis-text-columns",
+      "blocks": {
+        "col_1": {
+          "type": "column",
+          "settings": {
+            "title": "[À REMPLACER] Inspiration",
+            "text": "<p>[À REMPLACER] Texte.</p>"
+          }
+        },
+        "col_2": {
+          "type": "column",
+          "settings": {
+            "title": "[À REMPLACER] Valeur",
+            "text": "<p>[À REMPLACER] Texte.</p>"
+          }
+        },
+        "col_3": {
+          "type": "column",
+          "settings": {
+            "title": "[À REMPLACER] Valeur",
+            "text": "<p>[À REMPLACER] Texte.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "col_1",
+        "col_2",
+        "col_3"
+      ],
+      "settings": {
+        "eyebrow": "Inspirations et valeurs",
+        "heading": "[À REMPLACER] Ce qui nous inspire",
+        "columns": 3,
+        "numbered": false,
+        "color_scheme": "scheme-1",
+        "spacing": "normal"
+      }
+    },
+    "cta": {
+      "type": "tapis-cta",
+      "settings": {
+        "heading": "Trouvez le tapis de votre intérieur",
+        "text": "",
+        "button_label": "Découvrir les collections",
+        "button_link": "shopify://collections",
+        "button_accent": true,
+        "button_2_label": "Tous les tapis",
+        "button_2_link": "shopify://collections/all",
+        "color_scheme": "scheme-2",
+        "spacing": "normal"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "philosophy",
+    "importance",
+    "selection",
+    "values",
+    "cta"
+  ]
+}

@@ -1,14 +1,28 @@
 {
   "sections": {
-    "main": {
-      "type": "main-page",
+    "header": {
+      "type": "tapis-page-header",
       "settings": {
-        "padding_top": 28,
-        "padding_bottom": 28
+        "eyebrow": "",
+        "title": "",
+        "text": "",
+        "image_layout": "below",
+        "show_breadcrumbs": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "content": {
+      "type": "tapis-page-content",
+      "settings": {
+        "source": "page",
+        "heading": "",
+        "spacing": "normal",
+        "color_scheme": "scheme-1"
       }
     }
   },
   "order": [
-    "main"
+    "header",
+    "content"
   ]
 }
