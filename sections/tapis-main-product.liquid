@@ -73,7 +73,18 @@
     assign short_description = product.description | strip_html | truncatewords: section.settings.excerpt_words
   endif
 
-  assign breadcrumb_collection = collection | default: product.collections.first
+  # Collection parente du fil d'Ariane : celle de la navigation, sinon la première collection
+  # du produit, hors collection « Page d'accueil » (frontpage).
+  assign breadcrumb_collection = collection
+  if breadcrumb_collection == blank or breadcrumb_collection.handle == 'frontpage'
+    assign breadcrumb_collection = nil
+    for c in product.collections
+      if c.handle != 'frontpage'
+        assign breadcrumb_collection = c
+        break
+      endif
+    endfor
+  endif
 -%}
 
 <tapis-product
@@ -314,7 +325,14 @@
                   assign option_index = forloop.index0
                   assign picker_type = 'pill'
                   if option_index == color_index
-                    assign picker_type = 'swatch'
+                    # Pastilles uniquement si au moins une valeur a un visuel (nuance Shopify
+                    # ou photo de variante) ; sinon, boutons texte lisibles.
+                    for v in option.values
+                      if v.swatch.image or v.swatch.color or v.variant.featured_media
+                        assign picker_type = 'swatch'
+                        break
+                      endif
+                    endfor
                   elsif option_index == size_index
                     assign picker_type = 'size'
                   endif

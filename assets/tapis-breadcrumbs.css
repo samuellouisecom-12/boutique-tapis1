@@ -1,0 +1,46 @@
+/*
+ * tapis-breadcrumbs.css — Fil d'Ariane (snippets/tapis-breadcrumbs.liquid).
+ * Chargé par le snippet lui-même : il s'applique partout où le fil est affiché.
+ */
+
+.tapis-breadcrumbs {
+  margin-bottom: clamp(2.4rem, 3vw, 4rem);
+}
+
+.tapis-breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0;
+  margin: 0;
+  padding: 0;
+}
+
+.tapis-breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  color: rgb(var(--color-foreground));
+}
+
+.tapis-breadcrumbs__item + .tapis-breadcrumbs__item::before {
+  content: '/';
+  margin: 0 0.8rem;
+  opacity: 0.5;
+}
+
+.tapis-breadcrumbs__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.4rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.tapis-breadcrumbs__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.tapis-breadcrumbs [aria-current='page'] {
+  opacity: 0.8;
+}

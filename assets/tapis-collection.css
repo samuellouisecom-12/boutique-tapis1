@@ -1,52 +1,8 @@
 /*
  * tapis-collection.css — Pages collection et liste des collections.
- * En-tête (sections/tapis-collection-header.liquid), fil d'Ariane, grille de produits,
+ * En-tête (sections/tapis-collection-header.liquid), grille de produits,
  * filtres natifs Shopify (facets de Dawn) restylés, bouton « Filtrer » fixe sur mobile.
  */
-
-/* ---------- Fil d'Ariane ---------- */
-
-.tapis-breadcrumbs {
-  margin-bottom: clamp(2.4rem, 3vw, 4rem);
-}
-
-.tapis-breadcrumbs__list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 0;
-  margin: 0;
-  padding: 0;
-}
-
-.tapis-breadcrumbs__item {
-  display: inline-flex;
-  align-items: center;
-  color: rgb(var(--color-foreground));
-}
-
-.tapis-breadcrumbs__item + .tapis-breadcrumbs__item::before {
-  content: '/';
-  margin: 0 0.8rem;
-  opacity: 0.5;
-}
-
-.tapis-breadcrumbs__link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 4.4rem;
-  color: inherit;
-  text-decoration: none;
-}
-
-.tapis-breadcrumbs__link:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.tapis-breadcrumbs [aria-current='page'] {
-  opacity: 0.8;
-}
 
 /* ---------- En-tête de collection ---------- */
 
@@ -263,6 +219,11 @@
     box-shadow: var(--tapis-shadow-soft, 0 8px 24px rgb(0 0 0 / 0.18));
     font-size: 1.5rem;
     font-weight: 500;
+  }
+
+  /* Masqué quand un menu, le panier latéral ou la recherche est ouvert. */
+  body[class*='overflow-hidden'] .tapis-collection-grid .mobile-facets__open {
+    visibility: hidden;
   }
 
   .tapis-collection-grid .mobile-facets__disclosure:not([open]) .mobile-facets__open line,

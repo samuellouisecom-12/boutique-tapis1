@@ -15,6 +15,7 @@
   assign current_url = current_url | default: request.path
   assign position = 2
 -%}
+{{ 'tapis-breadcrumbs.css' | asset_url | stylesheet_tag }}
 <nav class="tapis-breadcrumbs tapis-small" aria-label="{{ 'tapis.breadcrumbs.label' | t }}">
   <ol class="tapis-breadcrumbs__list list-unstyled" role="list">
     <li class="tapis-breadcrumbs__item">

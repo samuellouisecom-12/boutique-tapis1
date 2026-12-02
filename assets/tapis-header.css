@@ -81,6 +81,11 @@
   justify-content: center;
 }
 
+/* La croix de fermeture de la recherche n'apparaît que lorsque le panneau est ouvert. */
+.tapis-header details:not([open]) .header__icon-close {
+  display: none;
+}
+
 .tapis-header .header__icon .tapis-icon,
 .tapis-header .header__icon-close .tapis-icon,
 .tapis-header .menu-drawer-container .tapis-icon {

@@ -23,8 +23,8 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 | 13 | Optimisation mobile | ✅ | étape 9 |
 | 14 | SEO | ✅ | étape 9 |
 | 15 | Performances | ✅ à mesurer sur la boutique (Lighthouse) | étape 9 |
-| 16 | Tests fonctionnels | 🟡 maquettes OK ; boutique réelle à tester | — |
-| 17 | Corrections finales | 🟡 première passe faite | `9e25583` |
+| 16 | Tests fonctionnels | 🟡 boutique réelle testée ; ajout au panier à retester avec du stock | voir journal |
+| 17 | Corrections finales | 🟡 corrections issues de la boutique réelle faites | voir journal |
 
 ## Journal
 ### 2 décembre 2026 — Étapes 1 à 5
@@ -110,6 +110,14 @@ Cause : le dossier `~/Documents` est synchronisé par iCloud Drive ; iCloud modi
 Correctif : `.shopify` (dossier technique de la CLI, ignoré par Git) est devenu un lien vers `.shopify.nosync`, qu'iCloud ne synchronise pas. Le projet reste à sa place.
 Recommandation : à terme, déplacer le dépôt hors d'iCloud (ex. `~/Developer/boutique-tapis1`), iCloud pouvant aussi perturber Git.
 
+### 2 décembre 2026 — Étape 16 (tests sur la vraie boutique)
+Aperçu `shopify theme dev` sur le thème de développement (jamais publié). Testé à 375, 390, 768, 1024, 1440 et 1920 px : accueil, collection, fiche produit, panier, recherche, liste des collections, contact → un seul H1 et aucun débordement horizontal.
+- Collection : en-tête, fil d'Ariane, nombre de tapis, les 8 filtres de Search & Discovery affichés (Disponibilité, Prix, Catégorie, Couleur, Taille, Style, Matériau, Forme), tri, carte produit ; bouton « Filtrer » fixe sur mobile.
+- Fiche produit (Tapis de test) : changement de taille → aperçu redimensionné à l'échelle (120 × 170 → 240 × 340 cm), URL `?variant=`, libellés, disponibilité mis à jour ; barre fixe mobile.
+- Corrections : croix de fermeture visible à côté de la loupe (en-tête) ; icônes menu/croix superposées dans le menu mobile ; fil d'Ariane sans style sur la fiche produit (CSS désormais chargé par le snippet, `tapis-breadcrumbs.css`) ; « Page d'accueil » (collection frontpage) exclue du fil d'Ariane ; coloris sans visuel → boutons texte au lieu de pastilles vides ; barre d'achat fixe et bouton « Filtrer » masqués quand le menu, le panier ou la recherche sont ouverts.
+- Non testable pour l'instant : l'ajout au panier, car toutes les variantes du produit de test sont épuisées (stock à 0) ; le panier latéral s'ouvre bien (vide).
+- Le bandeau de cookies de Shopify réapparaît à chaque page en local (127.0.0.1) : comportement de l'aperçu, pas du thème.
+
 ## Décisions prises
 - ✅ 2 décembre 2026 — Gris taupe passé de `#77736B` à **`#6F6B63`** (4,87:1 sur ivoire, AA). Sur beige : grand texte uniquement.
 
@@ -117,8 +125,9 @@ Recommandation : à terme, déplacer le dépôt hors d'iCloud (ex. `~/Developer/
 - Nom de la marque et logo : non fournis (le thème utilise le nom de la boutique Shopify).
 
 ## Actions à faire par le propriétaire (plus tard)
-- Lancer la prévisualisation : `shopify theme dev --store <boutique>.myshopify.com`.
-- Installer l'app gratuite **Shopify Search & Discovery** et y activer les filtres : Coloris, Taille, Prix, Disponibilité (puis Style, Matière, Forme via les métachamps de l'étape produit).
+- Produit de test : mettre du stock sur au moins une variante (ou « Continuer à vendre en cas de rupture ») pour tester l'ajout au panier.
+- Coloris : pour des pastilles colorées, définir une nuance par valeur (catégorie de produit + métachamp couleur Shopify) ou associer une photo à chaque variante ; sinon le thème affiche des boutons texte.
+- Aperçu à l'échelle : renseigner `tapis.texture_variante` (photo du tapis vu de dessus) sur chaque variante ; à défaut, la photo de la variante ou du produit est utilisée, et une photo de pièce rend l'aperçu peu lisible.
 - Collections : renseigner pour chacune une description éditoriale et une photo (Produits → Collections).
 - Créer les métachamps listés dans `docs/DESIGN-SYSTEM.md` (Paramètres → Données personnalisées), dont `tapis.texture_variante` sur les variantes (photo du tapis vu de dessus pour chaque coloris).
 - Nommer les options des produits « Coloris » et « Dimensions » avec des valeurs du type « 160 × 230 cm » ; associer à chaque variante la photo de son coloris.

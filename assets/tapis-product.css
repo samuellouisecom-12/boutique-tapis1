@@ -544,6 +544,11 @@
   transform: none;
 }
 
+/* Masquée quand un menu, le panier latéral ou la recherche est ouvert (classes posées par Dawn). */
+body[class*='overflow-hidden'] .tapis-product__bar {
+  visibility: hidden;
+}
+
 .tapis-product__bar-info {
   flex: 1;
   min-width: 0;

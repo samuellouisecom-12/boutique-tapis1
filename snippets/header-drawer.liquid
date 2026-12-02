@@ -22,8 +22,8 @@
       aria-label="{{ 'sections.header.menu' | t }}"
     >
       <span>
-        {{- 'tapis-icon-menu.svg' | inline_asset_content -}}
-        {{- 'tapis-icon-close.svg' | inline_asset_content -}}
+        {{- 'tapis-icon-menu.svg' | inline_asset_content | replace: 'class="tapis-icon"', 'class="tapis-icon icon icon-hamburger"' -}}
+        {{- 'tapis-icon-close.svg' | inline_asset_content | replace: 'class="tapis-icon"', 'class="tapis-icon icon icon-close"' -}}
       </span>
     </summary>
     <div id="menu-drawer" class="gradient menu-drawer motion-reduce color-{{ section.settings.menu_color_scheme }}">
