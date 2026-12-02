@@ -15,7 +15,15 @@
           <div class="tapis-section-header__text tapis-muted">{{ section.settings.text }}</div>
         {%- endif -%}
       </div>
-      {%- if section.settings.button_label != blank -%}
+      {%- liquid
+        assign show_button = false
+        if section.settings.button_label != blank
+          if section.settings.button_link != blank or request.design_mode
+            assign show_button = true
+          endif
+        endif
+      -%}
+      {%- if show_button -%}
         <a href="{{ section.settings.button_link | default: '#' }}" class="button button--secondary tapis-section-header__button">
           {{- section.settings.button_label | escape -}}
         </a>

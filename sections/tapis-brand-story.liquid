@@ -44,7 +44,15 @@
       {%- if section.settings.text != blank -%}
         <div class="rte tapis-story__text tapis-lead">{{ section.settings.text }}</div>
       {%- endif -%}
-      {%- if section.settings.button_label != blank -%}
+      {%- liquid
+        assign show_button = false
+        if section.settings.button_label != blank
+          if section.settings.button_link != blank or request.design_mode
+            assign show_button = true
+          endif
+        endif
+      -%}
+      {%- if show_button -%}
         <a href="{{ section.settings.button_link | default: '#' }}" class="button button--secondary tapis-story__button">
           {{- section.settings.button_label | escape -}}
         </a>
