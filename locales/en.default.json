@@ -568,6 +568,18 @@
       "all_collections": "Collections",
       "filters_button": "Filter and sort",
       "empty": "No rugs in this collection yet."
+    },
+    "product": {
+      "added": "Added to cart",
+      "in_stock": "In stock",
+      "select_size": "Choose a size",
+      "preview_label": "Preview to scale",
+      "zoom": "Enlarge image {{ index }} of {{ total }}",
+      "gallery": "Images of {{ title }}",
+      "read_more": "Read the full description",
+      "which_size": "Which size should I choose?",
+      "size_compare_intro": "Available sizes, drawn to the same scale. Tap a size to select it.",
+      "size_guide_link": "Read the size guide"
     }
   }
 }

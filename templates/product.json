@@ -1,103 +1,225 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "tapis-main-product",
       "blocks": {
-        "vendor": {
-          "type": "text",
+        "reassurance_livraison": {
+          "type": "reassurance",
           "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
+            "icon": "truck",
+            "text": "<p>[À REMPLACER] Délais et frais de livraison réels.</p>"
           }
         },
-        "title": {
-          "type": "title"
-        },
-        "price": {
-          "type": "price"
-        },
-        "variant_picker": {
-          "type": "variant_picker",
+        "reassurance_retours": {
+          "type": "reassurance",
           "settings": {
-            "picker_type": "button",
-            "swatch_shape": "circle"
+            "icon": "return",
+            "text": "<p>[À REMPLACER] Conditions de retour réelles.</p>"
           }
         },
-        "quantity_selector": {
-          "type": "quantity_selector"
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
+        "acc_description": {
+          "type": "accordion",
           "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "heading": "Description",
+            "source": "description",
+            "open": true
           }
         },
-        "description": {
-          "type": "description"
-        },
-        "share": {
-          "type": "share",
+        "acc_composition": {
+          "type": "accordion",
           "settings": {
-            "share_label": "Share"
+            "heading": "Composition et matières",
+            "source": "composition",
+            "open": false
+          }
+        },
+        "acc_dimensions": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Dimensions",
+            "source": "dimensions",
+            "open": false
+          }
+        },
+        "acc_epaisseur": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Épaisseur",
+            "source": "epaisseur",
+            "open": false
+          }
+        },
+        "acc_entretien": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Entretien",
+            "source": "entretien",
+            "open": false
+          }
+        },
+        "acc_origine": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Origine et fabrication",
+            "source": "origine",
+            "open": false
+          }
+        },
+        "acc_livraison": {
+          "type": "accordion",
+          "settings": {
+            "heading": "Livraison et retours",
+            "source": "custom",
+            "open": false,
+            "content": "<p>[À REMPLACER] Délais, frais de livraison et conditions de retour. Vous pouvez aussi choisir une page « Livraison et retours » ci-dessous.</p>"
           }
         }
       },
       "block_order": [
-        "vendor",
-        "title",
-        "price",
-        "variant_picker",
-        "quantity_selector",
-        "buy_buttons",
-        "description",
-        "share"
+        "reassurance_livraison",
+        "reassurance_retours",
+        "acc_description",
+        "acc_composition",
+        "acc_dimensions",
+        "acc_epaisseur",
+        "acc_entretien",
+        "acc_origine",
+        "acc_livraison"
       ],
       "settings": {
-        "enable_sticky_info": true,
+        "show_preview": true,
+        "preview_source": "texture",
+        "preview_view": "floor",
+        "eyebrow": "collection",
+        "show_breadcrumbs": true,
+        "show_excerpt": true,
+        "excerpt_words": 30,
+        "sticky_info": true,
+        "show_size_helper": true,
+        "show_quantity": true,
+        "button_accent": true,
+        "show_dynamic_checkout": false,
+        "sticky_mobile_bar": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "showcase": {
+      "type": "tapis-product-showcase",
+      "settings": {
+        "eyebrow": "En détail",
+        "heading": "Détails et textures",
+        "skip_images": 2,
+        "max_images": 3,
+        "color_scheme": "scheme-2",
+        "spacing": "normal"
+      }
+    },
+    "care": {
+      "type": "tapis-product-care",
+      "settings": {
+        "eyebrow": "Entretien",
+        "heading": "Prendre soin de votre tapis",
+        "button_label": "Guide d'entretien complet",
         "color_scheme": "scheme-1",
-        "media_position": "left",
-        "gallery_layout": "stacked",
-        "media_size": "large",
-        "constrain_to_viewport": true,
-        "media_fit": "contain",
-        "image_zoom": "lightbox",
-        "mobile_thumbnails": "hide",
-        "hide_variants": true,
-        "enable_video_looping": false,
-        "padding_top": 36,
-        "padding_bottom": 12
+        "spacing": "tight"
       }
     },
-    "disclosures": {
-      "type": "disclosures",
+    "sizes": {
+      "type": "tapis-size-guide",
+      "blocks": {
+        "s1": {
+          "type": "layout",
+          "settings": {
+            "illustration": "sofa_small",
+            "title": "Petit tapis devant le canapé",
+            "dimensions": "120 × 170 cm",
+            "text": "Le tapis se place devant le canapé, sous la table basse."
+          }
+        },
+        "s2": {
+          "type": "layout",
+          "settings": {
+            "illustration": "sofa_medium",
+            "title": "Pieds avant sur le tapis",
+            "dimensions": "160 × 230 cm",
+            "text": "Les pieds avant du canapé reposent sur le tapis et relient l'espace."
+          }
+        },
+        "s3": {
+          "type": "layout",
+          "settings": {
+            "illustration": "living_large",
+            "title": "Tout le salon sur le tapis",
+            "dimensions": "200 × 290 cm",
+            "text": "Canapé et fauteuils reposent entièrement sur le tapis."
+          }
+        },
+        "s4": {
+          "type": "layout",
+          "settings": {
+            "illustration": "dining",
+            "title": "Sous la table à manger",
+            "dimensions": "200 × 290 cm",
+            "text": "Prévoyez environ 60 cm autour de la table pour reculer les chaises."
+          }
+        },
+        "s5": {
+          "type": "layout",
+          "settings": {
+            "illustration": "bed",
+            "title": "Sous le lit",
+            "dimensions": "160 × 230 cm",
+            "text": "Le tapis dépasse de part et d'autre du lit pour un réveil tout en douceur."
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5"
+      ],
       "settings": {
-        "padding_top": 36,
-        "padding_bottom": 0
+        "eyebrow": "Guide des dimensions",
+        "heading": "Quel format pour votre pièce ?",
+        "text": "<p>Quelques repères pour disposer un tapis harmonieusement. Mesurez votre pièce et votre mobilier avant de choisir.</p>",
+        "button_label": "Consulter le guide complet",
+        "color_scheme": "scheme-1",
+        "spacing": "normal"
       }
     },
-    "related-products": {
-      "type": "related-products",
+    "related": {
+      "type": "tapis-related-products",
       "settings": {
-        "heading": "You may also like",
-        "heading_size": "h2",
+        "intent": "related",
+        "eyebrow": "Vous aimerez aussi",
+        "heading": "D'autres tapis pour votre intérieur",
         "products_to_show": 4,
         "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
         "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 28
+        "show_swatches": true,
+        "show_sizes": true,
+        "color_scheme": "scheme-1",
+        "spacing": "normal"
+      }
+    },
+    "recent": {
+      "type": "tapis-recently-viewed",
+      "settings": {
+        "heading": "Vus récemment",
+        "products_to_show": 4,
+        "color_scheme": "scheme-1",
+        "spacing": "tight"
       }
     }
   },
   "order": [
     "main",
-    "disclosures",
-    "related-products"
+    "showcase",
+    "care",
+    "sizes",
+    "related",
+    "recent"
   ]
 }

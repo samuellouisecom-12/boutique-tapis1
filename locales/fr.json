@@ -580,6 +580,18 @@
       "all_collections": "Collections",
       "filters_button": "Filtrer et trier",
       "empty": "Aucun tapis dans cette collection pour le moment."
+    },
+    "product": {
+      "added": "Ajouté au panier",
+      "in_stock": "Disponible",
+      "select_size": "Choisissez une dimension",
+      "preview_label": "Aperçu à l’échelle",
+      "zoom": "Agrandir la photo {{ index }} sur {{ total }}",
+      "gallery": "Photos de {{ title }}",
+      "read_more": "Lire la description complète",
+      "which_size": "Quel format choisir ?",
+      "size_compare_intro": "Les dimensions disponibles, dessinées à la même échelle. Touchez un format pour le choisir.",
+      "size_guide_link": "Consulter le guide des tailles"
     }
   }
 }

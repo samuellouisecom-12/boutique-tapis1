@@ -1,0 +1,846 @@
+{%- comment -%}
+  Fiche produit principale.
+  - Gauche (≈ 60 %) : aperçu interactif « 3D » (vraie photo ou texture de la variante, proportions réelles
+    de la dimension choisie) + galerie de photos (zoom en plein écran).
+  - Droite (≈ 40 %) : titre (H1 unique), prix réel, description courte, coloris, dimensions, disponibilité,
+    quantité, vrai formulaire produit (product-form de Dawn → panier latéral et compteur), blocs configurables.
+  - Barre d'ajout au panier fixe en bas de l'écran sur mobile.
+  Aucune recoloration d'image : chaque coloris affiche sa propre photo.
+{%- endcomment -%}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'tapis-3d.css' | asset_url | stylesheet_tag }}
+{{ 'tapis-product.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'tapis-tilt.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'tapis-product.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_form_id = 'product-form-' | append: section.id
+  assign installment_form_id = 'product-form-installment-' | append: section.id
+
+  assign money_filter = 'money'
+  if settings.currency_code_enabled
+    assign money_filter = 'money_with_currency'
+  endif
+-%}
+{%- capture color_position -%}
+  {%- render 'tapis-option-position', product: product, names: settings.tapis_option_color_names -%}
+{%- endcapture -%}
+{%- capture size_position -%}
+  {%- render 'tapis-option-position', product: product, names: settings.tapis_option_size_names -%}
+{%- endcapture -%}
+{%- liquid
+  assign color_index = -1
+  if color_position != blank
+    assign color_index = color_position | plus: 0 | minus: 1
+  endif
+  assign size_index = -1
+  if size_position != blank
+    assign size_index = size_position | plus: 0 | minus: 1
+  endif
+
+  # Image de l'aperçu pour une variante : texture de la variante, sinon sa photo, sinon la photo du produit.
+  assign show_preview = false
+  if section.settings.show_preview and product.featured_media != blank
+    if color_index >= 0 or size_index >= 0
+      assign show_preview = true
+    endif
+  endif
+
+  assign preview_image = null
+  if section.settings.preview_source == 'texture'
+    assign preview_image = current_variant.metafields.tapis.texture_variante.value | default: current_variant.featured_image
+  else
+    assign preview_image = current_variant.featured_image | default: current_variant.metafields.tapis.texture_variante.value
+  endif
+  assign preview_image = preview_image | default: product.featured_image
+
+  assign size_value = ''
+  if size_index >= 0
+    assign size_value = current_variant.options[size_index]
+  endif
+
+  assign image_count = 0
+  for media in product.media
+    if media.media_type == 'image'
+      assign image_count = image_count | plus: 1
+    endif
+  endfor
+
+  assign short_description = product.metafields.tapis.accroche.value
+  if short_description == blank and section.settings.show_excerpt
+    assign short_description = product.description | strip_html | truncatewords: section.settings.excerpt_words
+  endif
+
+  assign breadcrumb_collection = collection | default: product.collections.first
+-%}
+
+<tapis-product
+  class="tapis-product color-{{ section.settings.color_scheme }} gradient"
+  data-section-id="{{ section.id }}"
+  data-url="{{ product.url }}"
+  data-handle="{{ product.handle }}"
+  data-color-index="{{ color_index }}"
+  data-size-index="{{ size_index }}"
+  data-size-unit="{{ settings.tapis_size_unit }}"
+  data-form-id="{{ product_form_id }}"
+  data-installment-form-id="{{ installment_form_id }}"
+  data-string-add="{{ 'products.product.add_to_cart' | t | escape }}"
+  data-string-sold-out="{{ 'products.product.sold_out' | t | escape }}"
+  data-string-unavailable="{{ 'products.product.unavailable' | t | escape }}"
+  data-string-added="{{ 'tapis.product.added' | t | escape }}"
+  data-string-in-stock="{{ 'tapis.product.in_stock' | t | escape }}"
+  data-string-select-size="{{ 'tapis.product.select_size' | t | escape }}"
+>
+  <script type="application/json" data-tapis-variants>
+    [
+      {%- for variant in product.variants -%}
+        {%- liquid
+          if section.settings.preview_source == 'texture'
+            assign variant_preview = variant.metafields.tapis.texture_variante.value | default: variant.featured_image
+          else
+            assign variant_preview = variant.featured_image | default: variant.metafields.tapis.texture_variante.value
+          endif
+        -%}
+        {
+          "id": {{ variant.id }},
+          "options": {{ variant.options | json }},
+          "available": {{ variant.available | json }},
+          "price": {% if money_filter == 'money' %}{{ variant.price | money | json }}{% else %}{{ variant.price | money_with_currency | json }}{% endif %},
+          "compare": {% if variant.compare_at_price > variant.price %}{% if money_filter == 'money' %}{{ variant.compare_at_price | money | json }}{% else %}{{ variant.compare_at_price | money_with_currency | json }}{% endif %}{% else %}null{% endif %},
+          "media": {{ variant.featured_media.id | json }},
+          "preview": {% if variant_preview != blank %}{{ variant_preview | image_url: width: 1400 | json }}{% else %}null{% endif %}
+        }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  </script>
+
+  <div class="tapis-container">
+    {%- if section.settings.show_breadcrumbs -%}
+      {%- if breadcrumb_collection != blank -%}
+        {%- render 'tapis-breadcrumbs',
+          parent_title: breadcrumb_collection.title,
+          parent_url: breadcrumb_collection.url,
+          current_title: product.title,
+          current_url: product.url
+        -%}
+      {%- else -%}
+        {%- render 'tapis-breadcrumbs', current_title: product.title, current_url: product.url -%}
+      {%- endif -%}
+    {%- endif -%}
+
+    <div class="tapis-product__grid">
+      {%- comment -%} ---------- Colonne médias ---------- {%- endcomment -%}
+      <div class="tapis-product__media" data-gallery>
+        <ul class="tapis-product__slides list-unstyled" role="list" data-gallery-track>
+          {%- if show_preview -%}
+            <li class="tapis-product__slide tapis-product__slide--preview" data-slide>
+              <div class="tapis-product-preview{% if section.settings.preview_view == 'floor' %} tapis-product-preview--floor{% endif %}">
+                <div class="tapis-stage tapis-product-preview__stage" data-tapis-tilt>
+                  <div
+                    class="tapis-rug{% if section.settings.preview_view == 'floor' %} tapis-rug--floor{% endif %}"
+                    data-preview-rug
+                    {% if size_value != blank %}
+                      data-size="{{ size_value | escape }}"
+                    {% endif %}
+                  >
+                    <div class="tapis-rug__surface" data-preview-surface>
+                      {%- if preview_image != blank -%}
+                        {{
+                          preview_image
+                          | image_url: width: 1400
+                          | image_tag:
+                            loading: 'eager',
+                            fetchpriority: 'high',
+                            widths: '500, 700, 900, 1100, 1400',
+                            sizes: '(min-width: 990px) 45vw, 90vw',
+                            alt: ''
+                        }}
+                      {%- endif -%}
+                    </div>
+                    <span class="tapis-rug__sheen" aria-hidden="true"></span>
+                  </div>
+                  <span class="tapis-rug__shadow" aria-hidden="true"></span>
+                </div>
+                <p class="tapis-product-preview__caption tapis-small" aria-live="polite">
+                  <span class="tapis-product-preview__label">{{ 'tapis.product.preview_label' | t }}</span>
+                  {%- if size_value != blank -%}
+                    <span class="tapis-product-preview__size" data-preview-size>{{ size_value | escape }}</span>
+                  {%- endif -%}
+                </p>
+              </div>
+            </li>
+          {%- endif -%}
+
+          {%- for media in product.media -%}
+            {%- liquid
+              assign media_alt = media.alt | default: product.title
+              assign media_loading = 'lazy'
+              if forloop.first and show_preview == false
+                assign media_loading = 'eager'
+              endif
+            -%}
+            <li
+              class="tapis-product__slide tapis-product__slide--{{ media.media_type }}{% if forloop.first and show_preview == false %} tapis-product__slide--lead{% endif %}"
+              data-slide
+              data-media-id="{{ media.id }}"
+            >
+              {%- case media.media_type -%}
+                {%- when 'image' -%}
+                  <button
+                    type="button"
+                    class="tapis-product__zoom tapis-media"
+                    data-lightbox-open="{{ media.id }}"
+                    aria-haspopup="dialog"
+                    aria-label="{{ 'tapis.product.zoom' | t: index: forloop.index, total: product.media.size | escape }}"
+                  >
+                    {%- if media_loading == 'eager' -%}
+                      {{
+                        media
+                        | image_url: width: 1800
+                        | image_tag:
+                          loading: 'eager',
+                          fetchpriority: 'high',
+                          widths: '500, 750, 1000, 1300, 1800',
+                          sizes: '(min-width: 990px) 55vw, 100vw',
+                          alt: media_alt
+                      }}
+                    {%- else -%}
+                      {{
+                        media
+                        | image_url: width: 1800
+                        | image_tag:
+                          loading: 'lazy',
+                          widths: '400, 600, 800, 1000, 1300, 1800',
+                          sizes: '(min-width: 990px) 28vw, 100vw',
+                          alt: media_alt
+                      }}
+                    {%- endif -%}
+                  </button>
+                {%- when 'video' -%}
+                  <div class="tapis-media tapis-product__video">
+                    {{ media | video_tag: controls: true, preload: 'none', playsinline: true, image_size: '1600x' }}
+                  </div>
+                {%- when 'external_video' -%}
+                  <div class="tapis-media tapis-product__video">
+                    {{ media | external_video_tag: loading: 'lazy' }}
+                  </div>
+                {%- else -%}
+                  <div class="tapis-media">
+                    {{
+                      media.preview_image
+                      | image_url: width: 1400
+                      | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 28vw, 100vw', alt: media_alt
+                    }}
+                  </div>
+              {%- endcase -%}
+            </li>
+          {%- else -%}
+            <li class="tapis-product__slide tapis-product__slide--lead" data-slide>
+              <div class="tapis-media">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <p class="tapis-product__counter tapis-small" aria-hidden="true" data-gallery-counter></p>
+      </div>
+
+      {%- comment -%} ---------- Colonne informations ---------- {%- endcomment -%}
+      <div class="tapis-product__info">
+        <div class="tapis-product__info-inner{% if section.settings.sticky_info %} tapis-product__info-inner--sticky{% endif %}">
+          {%- if section.settings.eyebrow == 'vendor' -%}
+            <p class="tapis-eyebrow">{{ product.vendor | escape }}</p>
+          {%- elsif section.settings.eyebrow == 'collection' and breadcrumb_collection != blank -%}
+            <p class="tapis-eyebrow">{{ breadcrumb_collection.title | escape }}</p>
+          {%- endif -%}
+
+          <h1 class="tapis-product__title">{{ product.title | escape }}</h1>
+
+          <div class="tapis-product__price" id="TapisPrice-{{ section.id }}" role="status">
+            <span class="tapis-product__price-current" data-price>
+              {%- if money_filter == 'money' -%}
+                {{ current_variant.price | money }}
+              {%- else -%}
+                {{ current_variant.price | money_with_currency }}
+              {%- endif -%}
+            </span>
+            <s class="tapis-product__price-compare" data-compare {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>
+              <span class="visually-hidden">{{ 'products.product.price.regular_price' | t }}</span>
+              <span data-compare-value>
+                {%- if current_variant.compare_at_price > current_variant.price -%}
+                  {%- if money_filter == 'money' -%}
+                    {{ current_variant.compare_at_price | money }}
+                  {%- else -%}
+                    {{ current_variant.compare_at_price | money_with_currency }}
+                  {%- endif -%}
+                {%- endif -%}
+              </span>
+            </s>
+          </div>
+
+          {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
+            <div class="tapis-product__tax rte tapis-small tapis-muted">
+              {%- if cart.duties_included and cart.taxes_included -%}
+                {{ 'products.product.duties_and_taxes_included' | t }}
+              {%- elsif cart.taxes_included -%}
+                {{ 'products.product.taxes_included' | t }}
+              {%- elsif cart.duties_included -%}
+                {{ 'products.product.duties_included' | t }}
+              {%- endif -%}
+              {%- if shop.shipping_policy.body != blank -%}
+                {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- form 'product', product, id: installment_form_id, class: 'tapis-product__installments tapis-small' -%}
+            <input type="hidden" name="id" value="{{ current_variant.id }}">
+            {{ form | payment_terms }}
+          {%- endform -%}
+
+          {%- if short_description != blank -%}
+            <div class="tapis-product__excerpt rte">
+              <p>{{ short_description }}</p>
+              {%- if product.description != blank and section.settings.show_excerpt -%}
+                <a href="#TapisDetails-{{ section.id }}" class="tapis-link tapis-small">{{ 'tapis.product.read_more' | t }}</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- unless product.has_only_default_variant -%}
+            <div class="tapis-product__pickers" data-pickers>
+              {%- for option in product.options_with_values -%}
+                {%- liquid
+                  assign option_index = forloop.index0
+                  assign picker_type = 'pill'
+                  if option_index == color_index
+                    assign picker_type = 'swatch'
+                  elsif option_index == size_index
+                    assign picker_type = 'size'
+                  endif
+                -%}
+                <fieldset class="tapis-picker tapis-picker--{{ picker_type }}" data-option-index="{{ option_index }}">
+                  <legend class="tapis-picker__legend">
+                    <span class="tapis-picker__name">{{ option.name | escape }}</span>
+                    <span class="tapis-picker__value" data-selected-value="{{ option_index }}">{{ option.selected_value | escape }}</span>
+                  </legend>
+
+                  <div class="tapis-picker__values">
+                    {%- for value in option.values -%}
+                      {%- liquid
+                        assign input_id = 'Option-' | append: section.id | append: '-' | append: option_index | append: '-' | append: forloop.index0
+                        assign swatch_style = ''
+                        if picker_type == 'swatch'
+                          if value.swatch.image
+                            assign swatch_url = value.swatch.image | image_url: width: 96
+                            assign swatch_style = '--swatch-background: url(' | append: swatch_url | append: ')'
+                          elsif value.swatch.color
+                            assign swatch_style = '--swatch-background: rgb(' | append: value.swatch.color.rgb | append: ')'
+                          elsif value.variant.featured_media
+                            assign swatch_url = value.variant.featured_media.preview_image | image_url: width: 96, height: 96, crop: 'center'
+                            assign swatch_style = '--swatch-background: url(' | append: swatch_url | append: ')'
+                          endif
+                        endif
+                      -%}
+                      <input
+                        type="radio"
+                        id="{{ input_id }}"
+                        class="visually-hidden{% unless value.available %} disabled{% endunless %}"
+                        name="{{ section.id }}-option-{{ option_index }}"
+                        value="{{ value | escape }}"
+                        data-option-input="{{ option_index }}"
+                        {% if value.selected %}
+                          checked
+                        {% endif %}
+                      >
+                      {%- if picker_type == 'swatch' -%}
+                        <label class="tapis-swatch-input" for="{{ input_id }}" title="{{ value | escape }}">
+                          <span class="tapis-swatch" style="{{ swatch_style }}" aria-hidden="true"></span>
+                          <span class="visually-hidden">
+                            {{- value | escape -}}
+                            <span class="tapis-picker__sold" {% if value.available %}hidden{% endif %}>
+                              — {{ 'products.product.sold_out' | t -}}
+                            </span>
+                          </span>
+                        </label>
+                      {%- else -%}
+                        <label class="tapis-pill" for="{{ input_id }}">
+                          {{- value | escape -}}
+                          <span class="visually-hidden tapis-picker__sold" {% if value.available %}hidden{% endif %}>
+                            — {{ 'products.product.sold_out' | t -}}
+                          </span>
+                        </label>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                  {%- if picker_type == 'size' and section.settings.show_size_helper -%}
+                    <button type="button" class="tapis-picker__helper tapis-link tapis-small" data-size-dialog-open aria-haspopup="dialog">
+                      {%- render 'tapis-icon', name: 'ruler' -%}
+                      {{ 'tapis.product.which_size' | t }}
+                    </button>
+                  {%- endif -%}
+                </fieldset>
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
+
+          <p class="tapis-product__availability tapis-small" data-availability role="status">
+            {%- if current_variant.available -%}
+              <span class="tapis-product__dot tapis-product__dot--in" aria-hidden="true"></span>
+              {{- 'tapis.product.in_stock' | t -}}
+            {%- else -%}
+              <span class="tapis-product__dot" aria-hidden="true"></span>
+              {{- 'products.product.sold_out' | t -}}
+            {%- endif -%}
+          </p>
+
+          <div class="tapis-product__buy" data-main-buy>
+            {%- if section.settings.show_quantity -%}
+              <div class="tapis-product__quantity">
+                <label class="visually-hidden" for="Quantity-{{ section.id }}">{{ 'products.product.quantity.label' | t }}</label>
+                <quantity-input class="quantity tapis-quantity">
+                  <button class="quantity__button" name="minus" type="button">
+                    <span class="visually-hidden">{{ 'products.product.quantity.decrease' | t: product: product.title | escape }}</span>
+                    {%- render 'tapis-icon', name: 'minus' -%}
+                  </button>
+                  <input
+                    class="quantity__input"
+                    type="number"
+                    name="quantity"
+                    id="Quantity-{{ section.id }}"
+                    data-min="{{ current_variant.quantity_rule.min }}"
+                    min="{{ current_variant.quantity_rule.min }}"
+                    {% if current_variant.quantity_rule.max != null %}
+                      data-max="{{ current_variant.quantity_rule.max }}"
+                      max="{{ current_variant.quantity_rule.max }}"
+                    {% endif %}
+                    step="{{ current_variant.quantity_rule.increment }}"
+                    value="{{ current_variant.quantity_rule.min }}"
+                    form="{{ product_form_id }}"
+                  >
+                  <button class="quantity__button" name="plus" type="button">
+                    <span class="visually-hidden">{{ 'products.product.quantity.increase' | t: product: product.title | escape }}</span>
+                    {%- render 'tapis-icon', name: 'plus' -%}
+                  </button>
+                </quantity-input>
+              </div>
+            {%- endif -%}
+
+            <product-form class="product-form tapis-product__form" data-section-id="{{ section.id }}">
+              <div class="product-form__error-message-wrapper tapis-product__error tapis-small" role="alert" hidden>
+                <span class="product-form__error-message"></span>
+              </div>
+              {%- form 'product', product, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                <input
+                  type="hidden"
+                  name="id"
+                  value="{{ current_variant.id }}"
+                  class="product-variant-id"
+                  {% unless current_variant.available %}
+                    disabled
+                  {% endunless %}
+                >
+                <div class="product-form__buttons tapis-product__buttons">
+                  <button
+                    id="ProductSubmitButton-{{ section.id }}"
+                    type="submit"
+                    name="add"
+                    class="product-form__submit button button--full-width tapis-product__submit{% if section.settings.button_accent %} tapis-button--accent{% endif %}"
+                    {% unless current_variant.available %}
+                      disabled
+                    {% endunless %}
+                  >
+                    <span data-submit-label>
+                      {%- if current_variant.available -%}
+                        {{ 'products.product.add_to_cart' | t }}
+                      {%- else -%}
+                        {{ 'products.product.sold_out' | t }}
+                      {%- endif -%}
+                    </span>
+                    {%- render 'loading-spinner' -%}
+                  </button>
+                  {%- if section.settings.show_dynamic_checkout -%}
+                    {{ form | payment_button }}
+                  {%- endif -%}
+                </div>
+              {%- endform -%}
+            </product-form>
+          </div>
+
+          {%- comment -%} ---------- Blocs configurables ---------- {%- endcomment -%}
+          <div class="tapis-product__blocks" id="TapisDetails-{{ section.id }}">
+            {%- for block in section.blocks -%}
+              {%- case block.type -%}
+                {%- when '@app' -%}
+                  {% render block %}
+                {%- when 'text' -%}
+                  <div class="tapis-product__text rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+                {%- when 'reassurance' -%}
+                  <div class="tapis-product__reassurance" {{ block.shopify_attributes }}>
+                    {%- render 'tapis-icon', name: block.settings.icon -%}
+                    <div class="tapis-small rte">{{ block.settings.text }}</div>
+                  </div>
+                {%- when 'accordion' -%}
+                  {%- liquid
+                    assign accordion_body = ''
+                    assign accordion_metafield = null
+                    case block.settings.source
+                      when 'description'
+                        assign accordion_body = product.description
+                      when 'composition'
+                        assign accordion_metafield = product.metafields.tapis.composition
+                      when 'dimensions'
+                        assign accordion_metafield = product.metafields.tapis.dimensions_detail
+                      when 'epaisseur'
+                        assign accordion_metafield = product.metafields.tapis.epaisseur
+                      when 'entretien'
+                        assign accordion_metafield = product.metafields.tapis.entretien
+                      when 'origine'
+                        assign accordion_metafield = product.metafields.tapis.origine
+                    endcase
+                    if accordion_metafield != blank
+                      assign accordion_body = accordion_metafield | metafield_tag
+                    endif
+                    if block.settings.source == 'dimensions' and accordion_body == blank and size_index >= 0
+                      assign size_list = product.options_with_values[size_index].values | join: ' · '
+                      capture accordion_body
+                        echo '<p>' | append: size_list | append: '</p>'
+                      endcapture
+                    endif
+                    if block.settings.content != blank
+                      assign accordion_body = accordion_body | append: block.settings.content
+                    endif
+                    if block.settings.page != blank
+                      assign accordion_body = accordion_body | append: block.settings.page.content
+                    endif
+                  -%}
+                  {%- if accordion_body != blank -%}
+                    <details class="tapis-accordion" {{ block.shopify_attributes }} {% if block.settings.open %}open{% endif %}>
+                      <summary class="tapis-accordion__summary">
+                        <span class="tapis-accordion__title">{{ block.settings.heading | escape }}</span>
+                        <span class="tapis-accordion__icon" aria-hidden="true">{%- render 'tapis-icon', name: 'plus' -%}</span>
+                      </summary>
+                      <div class="tapis-accordion__content rte">{{ accordion_body }}</div>
+                    </details>
+                  {%- endif -%}
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} ---------- Barre d'achat fixe (mobile) ---------- {%- endcomment -%}
+  {%- if section.settings.sticky_mobile_bar -%}
+    <div class="tapis-product__bar" data-sticky-bar inert>
+      <div class="tapis-product__bar-info">
+        <p class="tapis-product__bar-title">{{ product.title | escape }}</p>
+        <p class="tapis-product__bar-meta tapis-small">
+          <span class="tapis-product__bar-price" data-bar-price>
+            {%- if money_filter == 'money' -%}
+              {{ current_variant.price | money }}
+            {%- else -%}
+              {{ current_variant.price | money_with_currency }}
+            {%- endif -%}
+          </span>
+          <span data-bar-variant>{% unless product.has_only_default_variant %}{{ current_variant.title | escape }}{% endunless %}</span>
+        </p>
+      </div>
+      <button
+        type="submit"
+        form="{{ product_form_id }}"
+        class="button tapis-product__bar-button{% if section.settings.button_accent %} tapis-button--accent{% endif %}"
+        data-bar-submit
+        {% unless current_variant.available %}
+          disabled
+        {% endunless %}
+      >
+        {%- if current_variant.available -%}
+          {{ 'products.product.add_to_cart' | t }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
+      </button>
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} ---------- Zoom plein écran ---------- {%- endcomment -%}
+  {%- if image_count > 0 -%}
+    <dialog class="tapis-product-lightbox" data-lightbox aria-label="{{ 'tapis.product.gallery' | t: title: product.title | escape }}">
+      <button type="button" class="tapis-product-lightbox__close" data-lightbox-close aria-label="{{ 'tapis.rail.close' | t }}">
+        {%- render 'tapis-icon', name: 'close' -%}
+      </button>
+      <ul class="tapis-product-lightbox__list list-unstyled" role="list">
+        {%- for media in product.media -%}
+          {%- if media.media_type == 'image' -%}
+            <li id="Lightbox-{{ section.id }}-{{ media.id }}" data-lightbox-item="{{ media.id }}">
+              {{
+                media
+                | image_url: width: 2400
+                | image_tag: loading: 'lazy', widths: '1000, 1600, 2400', sizes: '100vw', alt: media.alt
+              }}
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </dialog>
+  {%- endif -%}
+
+  {%- comment -%} ---------- « Quel format choisir ? » ---------- {%- endcomment -%}
+  {%- if size_index >= 0 and section.settings.show_size_helper -%}
+    <dialog class="tapis-size-dialog" data-size-dialog aria-labelledby="SizeDialogTitle-{{ section.id }}">
+      <div class="tapis-size-dialog__inner">
+        <button type="button" class="tapis-size-dialog__close" data-size-dialog-close aria-label="{{ 'tapis.rail.close' | t }}">
+          {%- render 'tapis-icon', name: 'close' -%}
+        </button>
+        <h2 id="SizeDialogTitle-{{ section.id }}" class="h3">{{ 'tapis.product.which_size' | t }}</h2>
+        <p class="tapis-small tapis-muted">{{ 'tapis.product.size_compare_intro' | t }}</p>
+        <div class="tapis-size-compare" data-size-compare></div>
+        {%- if section.settings.size_helper_text != blank -%}
+          <div class="rte tapis-small">{{ section.settings.size_helper_text }}</div>
+        {%- endif -%}
+        {%- if section.settings.size_guide_link != blank -%}
+          <a href="{{ section.settings.size_guide_link }}" class="button button--secondary tapis-size-dialog__link">
+            {{- 'tapis.product.size_guide_link' | t -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </dialog>
+  {%- endif -%}
+</tapis-product>
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "Fiche produit",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Aperçu interactif"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_preview",
+      "label": "Afficher l'aperçu interactif du tapis",
+      "info": "Le tapis prend les proportions réelles de la dimension choisie et affiche la vraie photo de la variante. Aucune recoloration.",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "preview_source",
+      "label": "Image utilisée pour l'aperçu",
+      "options": [
+        { "value": "texture", "label": "Texture de la variante (métachamp), sinon photo de la variante" },
+        { "value": "photo", "label": "Photo de la variante, sinon texture" }
+      ],
+      "default": "texture",
+      "info": "Métachamp de variante « tapis.texture_variante » : une photo du tapis vu de dessus donne le meilleur rendu."
+    },
+    {
+      "type": "select",
+      "id": "preview_view",
+      "label": "Vue",
+      "options": [
+        { "value": "floor", "label": "Posé au sol (légère plongée)" },
+        { "value": "front", "label": "De face" }
+      ],
+      "default": "floor"
+    },
+    {
+      "type": "header",
+      "content": "Informations"
+    },
+    {
+      "type": "select",
+      "id": "eyebrow",
+      "label": "Sur-titre",
+      "options": [
+        { "value": "none", "label": "Aucun" },
+        { "value": "collection", "label": "Collection" },
+        { "value": "vendor", "label": "Marque (fournisseur)" }
+      ],
+      "default": "collection"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_breadcrumbs",
+      "label": "Afficher le fil d'Ariane",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Afficher un extrait de la description",
+      "info": "Si le métachamp « tapis.accroche » est rempli, il est utilisé à la place de l'extrait.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "excerpt_words",
+      "label": "Longueur de l'extrait",
+      "min": 15,
+      "max": 60,
+      "step": 5,
+      "unit": "mots",
+      "default": 30
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_info",
+      "label": "Garder les informations visibles au défilement (ordinateur)",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Dimensions"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_size_helper",
+      "label": "Afficher « Quel format choisir ? »",
+      "info": "Compare à l'échelle les dimensions réelles du produit.",
+      "default": true
+    },
+    {
+      "type": "richtext",
+      "id": "size_helper_text",
+      "label": "Conseil affiché dans « Quel format choisir ? »"
+    },
+    {
+      "type": "url",
+      "id": "size_guide_link",
+      "label": "Lien vers le guide des tailles"
+    },
+    {
+      "type": "header",
+      "content": "Achat"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "Afficher le sélecteur de quantité",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "button_accent",
+      "label": "Bouton « Ajouter au panier » en vert olive",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Afficher les boutons de paiement accéléré",
+      "info": "Moyens de paiement activés dans Shopify (ex. Shop Pay, Apple Pay).",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_mobile_bar",
+      "label": "Barre d'ajout au panier fixe sur mobile",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Schéma de couleurs",
+      "default": "scheme-1"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "accordion",
+      "name": "Accordéon",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Titre",
+          "default": "Description"
+        },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "Contenu",
+          "options": [
+            { "value": "description", "label": "Description du produit" },
+            { "value": "composition", "label": "Métachamp : composition et matières" },
+            { "value": "dimensions", "label": "Métachamp : dimensions (sinon dimensions disponibles)" },
+            { "value": "epaisseur", "label": "Métachamp : épaisseur" },
+            { "value": "entretien", "label": "Métachamp : entretien" },
+            { "value": "origine", "label": "Métachamp : origine et fabrication" },
+            { "value": "custom", "label": "Texte ou page ci-dessous uniquement" }
+          ],
+          "default": "description",
+          "info": "L'accordéon est masqué s'il n'a aucun contenu. N'indiquez que des informations vérifiées."
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Texte complémentaire"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Contenu d'une page",
+          "info": "Ex. page « Livraison et retours »."
+        },
+        {
+          "type": "checkbox",
+          "id": "open",
+          "label": "Ouvert par défaut",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "reassurance",
+      "name": "Réassurance",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icône",
+          "options": [
+            { "value": "truck", "label": "Livraison" },
+            { "value": "return", "label": "Retours" },
+            { "value": "lock", "label": "Paiement" },
+            { "value": "chat", "label": "Conseil" },
+            { "value": "box", "label": "Colis" },
+            { "value": "ruler", "label": "Dimensions" },
+            { "value": "home", "label": "Maison" }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Texte",
+          "default": "<p>[À REMPLACER] Délais et frais de livraison réels.</p>"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Texte",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Texte",
+          "default": "<p>[À REMPLACER] Texte libre.</p>"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

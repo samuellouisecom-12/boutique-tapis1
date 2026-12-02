@@ -1,0 +1,21 @@
+{%- comment -%}
+  Section technique (non ajoutable dans l'éditeur) : rend la carte d'un produit pour la section
+  « Vus récemment », via l'API de rendu des sections (/products/<handle>?section_id=tapis-recent-card).
+{%- endcomment -%}
+{%- if product != blank -%}
+  {%- render 'tapis-product-card',
+    product: product,
+    show_secondary_image: true,
+    show_swatches: true,
+    show_sizes: true,
+    sizes: '(min-width: 990px) 22vw, 50vw'
+  -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Carte (vus récemment)",
+  "tag": "div",
+  "class": "tapis-recent-card"
+}
+{% endschema %}

@@ -16,7 +16,7 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 | 6 | Header et footer | ✅ à vérifier en prévisualisation | étape 2 |
 | 7 | Page d'accueil | ✅ à vérifier avec de vrais produits | étape 3 |
 | 8 | Pages collections | ✅ à vérifier avec de vrais produits et filtres | étape 4 |
-| 9 | Page produit | ⏳ | |
+| 9 | Page produit | ✅ à vérifier avec de vrais produits | étape 5 |
 | 10 | Interactions immersives | ⏳ | |
 | 11 | Panier | ⏳ | |
 | 12 | Pages informatives | ⏳ | |
@@ -68,6 +68,19 @@ Principe : **extension** des sections Dawn (pas de réécriture) pour garder int
 - Testé sur maquette (1440 px et 375 px) : colonne latérale + 3 colonnes, pastille fixe sur mobile.
 - `theme check` : 0 erreur, 9 avertissements Dawn (aucun nouveau).
 
+### 2 décembre 2026 — Étape 9 (page produit)
+`templates/product.json` : fiche + Détails et textures + Guide d'entretien + Guide des dimensions + Recommandations + Vus récemment.
+- `tapis-main-product` : 60 / 40 sur ordinateur, colonne d'informations collante ; galerie au doigt avec compteur sur mobile ; zoom plein écran (`<dialog>`).
+- **Aperçu interactif** : tapis posé au sol (ou de face), inclinaison à la souris uniquement, reflet, ombre ; **vraie photo/texture de la variante** avec fondu ; **proportions et taille réelles** de la dimension choisie, à l'échelle des autres formats.
+- Coloris en pastilles rondes (nom affiché, contour sur l'actif, barre diagonale si épuisé) ; dimensions en boutons ; « Quel format choisir ? » compare à l'échelle les formats du produit et renvoie au guide.
+- Changement de variante sans rechargement : prix (et prix barré), disponibilité, bouton, identifiant du formulaire, URL `?variant=`, paiement fractionné.
+- Ajout au panier : vrai formulaire `product` + `product-form.js` de Dawn → panier latéral et compteur rond ; états chargement / « Ajouté au panier » / erreur / épuisé. Barre d'achat fixe en bas sur mobile quand le bouton principal n'est plus visible.
+- Blocs : accordéons (Description, Composition, Dimensions, Épaisseur, Entretien, Origine, Livraison et retours) alimentés par les métachamps et masqués s'ils sont vides ; réassurance ; texte ; applications.
+- Données structurées produit de Shopify conservées + fil d'Ariane ; H1 unique.
+- Recommandations Shopify natives ; « Vus récemment » mémorisé dans le navigateur (aucune application, aucun cookie).
+- Testé sur maquette (1440 px et 375 px) : proportions, fondu entre coloris, prix, épuisé, URL, dialogues (focus rendu), barre fixe, aucun débordement.
+- `theme check` : 0 erreur, 9 avertissements Dawn (aucun nouveau).
+
 ## Décisions prises
 - ✅ 2 décembre 2026 — Gris taupe passé de `#77736B` à **`#6F6B63`** (4,87:1 sur ivoire, AA). Sur beige : grand texte uniquement.
 
@@ -78,7 +91,9 @@ Principe : **extension** des sections Dawn (pas de réécriture) pour garder int
 - Lancer la prévisualisation : `shopify theme dev --store <boutique>.myshopify.com`.
 - Installer l'app gratuite **Shopify Search & Discovery** et y activer les filtres : Coloris, Taille, Prix, Disponibilité (puis Style, Matière, Forme via les métachamps de l'étape produit).
 - Collections : renseigner pour chacune une description éditoriale et une photo (Produits → Collections).
-- Créer les métachamps listés dans `docs/DESIGN-SYSTEM.md`, à l'étape « page produit ».
+- Créer les métachamps listés dans `docs/DESIGN-SYSTEM.md` (Paramètres → Données personnalisées), dont `tapis.texture_variante` sur les variantes (photo du tapis vu de dessus pour chaque coloris).
+- Nommer les options des produits « Coloris » et « Dimensions » avec des valeurs du type « 160 × 230 cm » ; associer à chaque variante la photo de son coloris.
+- Fiche produit (Personnaliser) : remplacer les textes [À REMPLACER] des blocs Réassurance et « Livraison et retours », renseigner les liens du guide des tailles et du guide d'entretien.
 - Connecter GitHub à Shopify sur un **thème non publié** (jamais sur le thème en ligne).
 - Menus (Boutique en ligne → Navigation) : `main-menu` avec Tous les tapis · Collections · Styles · Matières · Guide des tailles · Notre univers (sous-liens vers les collections pour le mega menu) ; un menu dédié « Collections » et « Aide et informations » pour le footer (par défaut : `main-menu` et `footer`).
 - Paramètres du thème → Informations sur la marque : titre et texte de présentation du footer.

@@ -1,0 +1,82 @@
+{%- comment -%}
+  Produits récemment consultés par le visiteur, mémorisés dans son navigateur (localStorage),
+  sans application ni cookie. Masquée tant qu'aucun autre produit n'a été consulté.
+{%- endcomment -%}
+{{ 'tapis-sections.css' | asset_url | stylesheet_tag }}
+{{ 'tapis-product-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'tapis-recently-viewed.js' | asset_url }}" defer="defer"></script>
+
+<tapis-recently-viewed
+  class="tapis-recent color-{{ section.settings.color_scheme }} gradient"
+  data-current="{{ product.handle }}"
+  data-limit="{{ section.settings.products_to_show }}"
+  data-root="{{ routes.root_url }}"
+  hidden
+>
+  <section class="tapis-section--{{ section.settings.spacing }}" aria-labelledby="RecentHeading-{{ section.id }}">
+    <div class="tapis-container">
+      <header class="tapis-section-header">
+        <div>
+          <h2 id="RecentHeading-{{ section.id }}" class="h2">{{ section.settings.heading | escape }}</h2>
+        </div>
+      </header>
+      <ul
+        class="tapis-product-grid"
+        role="list"
+        style="--cols-desktop: {{ section.settings.products_to_show }}; --cols-mobile: 2;"
+        data-recent-list
+      ></ul>
+    </div>
+  </section>
+</tapis-recently-viewed>
+
+{% schema %}
+{
+  "name": "Vus récemment",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Mémorisé uniquement dans le navigateur du visiteur. Rien n'est envoyé à un service tiers."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Vus récemment"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Nombre de produits",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Schéma de couleurs",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Espacement vertical",
+      "options": [
+        { "value": "tight", "label": "Réduit" },
+        { "value": "normal", "label": "Normal" }
+      ],
+      "default": "tight"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Vus récemment"
+    }
+  ]
+}
+{% endschema %}

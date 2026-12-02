@@ -105,6 +105,17 @@ Classes : `.tapis-container` (+ `--narrow`, `--full`), `.tapis-section` (+ `--ti
 | `sections/tapis-rug-rail.liquid` | `tapis-rail.css` | `tapis-rail.js`, `tapis-tilt.js` |
 | `sections/tapis-featured-products.liquid` + `snippets/tapis-product-card.liquid` | `tapis-product-card.css` | — |
 
+## Fiche produit
+| Fichier | CSS | JS |
+|---|---|---|
+| `sections/tapis-main-product.liquid` | `tapis-product.css`, `tapis-3d.css`, `component-price.css` | `tapis-product.js`, `tapis-tilt.js`, `product-form.js` (Dawn) |
+| `tapis-product-showcase`, `tapis-product-care` | `tapis-product.css`, `tapis-sections.css` | — |
+| `tapis-related-products` | `tapis-product-card.css` | `product-recommendations` (Dawn, global.js) |
+| `tapis-recently-viewed` (+ `tapis-recent-card`, section technique) | `tapis-product-card.css` | `tapis-recently-viewed.js` |
+
+- Aperçu : la largeur du tapis est calculée à l'échelle (cm → px) d'après la valeur de l'option Dimensions (« 160 × 230 cm », « 1,6 x 2,3 m », « Ø 200 cm » pour un tapis rond). Le plus grand format occupe 90 % de la scène.
+- Image de l'aperçu : métachamp de variante `tapis.texture_variante`, sinon photo de la variante, sinon photo d'une variante du même coloris. Jamais de recoloration.
+
 Snippets utilitaires : `tapis-option-position` (repère l'option Coloris/Dimensions d'après les réglages), `tapis-icon` (icônes au trait), `tapis-room-illustration` (plans vus de dessus).
 Espacement par section : `tapis-section--compact` (24 px), `--tight` (55 %), `--normal` (réglage global).
 
@@ -125,6 +136,7 @@ Espacement par section : `tapis-section--compact` (24 px), `--tight` (55 %), `--
 | Style | `tapis.style` | Texte une ligne (liste) | Filtres |
 | Forme | `tapis.forme` | Texte une ligne (liste) | Filtres |
 | Texture de détail | `tapis.texture` | Fichier (image) | Section « détails et textures » |
+| Accroche | `tapis.accroche` | Texte une ligne | Description courte de la fiche (sinon extrait automatique) |
 
 Métachamps de variante : `tapis.texture_variante` (Fichier image) — photo de texture du coloris, utilisée en repli si la variante n'a pas de photo associée.
-(Définitions finalisées à l'étape « page produit ».)
+Aucun métachamp n'est obligatoire : un accordéon ou une section sans contenu est simplement masqué.

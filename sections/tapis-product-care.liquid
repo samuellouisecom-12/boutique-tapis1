@@ -1,0 +1,98 @@
+{%- comment -%}
+  Guide d'entretien : contenu du métachamp tapis.entretien du produit, sinon texte de la section,
+  et lien vers le guide complet. Masquée si aucun contenu.
+{%- endcomment -%}
+{{ 'tapis-sections.css' | asset_url | stylesheet_tag }}
+{{ 'tapis-product.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign care = ''
+  if product.metafields.tapis.entretien != blank
+    assign care = product.metafields.tapis.entretien | metafield_tag
+  elsif section.settings.text != blank
+    assign care = section.settings.text
+  endif
+-%}
+
+{%- if care != blank -%}
+  <section
+    class="tapis-care color-{{ section.settings.color_scheme }} gradient tapis-section--{{ section.settings.spacing }}"
+    aria-labelledby="CareHeading-{{ section.id }}"
+  >
+    <div class="tapis-container tapis-care__grid">
+      <div class="tapis-care__intro">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="tapis-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 id="CareHeading-{{ section.id }}" class="h2">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+          <a href="{{ section.settings.button_link }}" class="button button--secondary">{{ section.settings.button_label | escape }}</a>
+        {%- endif -%}
+      </div>
+      <div class="tapis-care__content rte">{{ care }}</div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Guide d'entretien",
+  "tag": "div",
+  "class": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Affiche le métachamp « tapis.entretien » du produit. Le texte ci-dessous ne sert que si ce métachamp est vide. Indiquez uniquement des conseils vérifiés."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Sur-titre",
+      "default": "Entretien"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Prendre soin de votre tapis"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Texte par défaut"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Texte du bouton",
+      "default": "Guide d'entretien complet"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Lien du bouton"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Schéma de couleurs",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Espacement vertical",
+      "options": [
+        { "value": "tight", "label": "Réduit" },
+        { "value": "normal", "label": "Normal" }
+      ],
+      "default": "tight"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Guide d'entretien"
+    }
+  ]
+}
+{% endschema %}
