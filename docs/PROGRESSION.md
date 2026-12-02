@@ -23,7 +23,7 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 | 13 | Optimisation mobile | ✅ | étape 9 |
 | 14 | SEO | ✅ | étape 9 |
 | 15 | Performances | ✅ à mesurer sur la boutique (Lighthouse) | étape 9 |
-| 16 | Tests fonctionnels | 🟡 boutique réelle testée ; ajout au panier à retester avec du stock | voir journal |
+| 16 | Tests fonctionnels | ✅ boutique réelle testée, panier compris | voir journal |
 | 17 | Corrections finales | 🟡 corrections issues de la boutique réelle faites | voir journal |
 
 ## Journal
@@ -115,7 +115,8 @@ Aperçu `shopify theme dev` sur le thème de développement (jamais publié). Te
 - Collection : en-tête, fil d'Ariane, nombre de tapis, les 8 filtres de Search & Discovery affichés (Disponibilité, Prix, Catégorie, Couleur, Taille, Style, Matériau, Forme), tri, carte produit ; bouton « Filtrer » fixe sur mobile.
 - Fiche produit (Tapis de test) : changement de taille → aperçu redimensionné à l'échelle (120 × 170 → 240 × 340 cm), URL `?variant=`, libellés, disponibilité mis à jour ; barre fixe mobile.
 - Corrections : croix de fermeture visible à côté de la loupe (en-tête) ; icônes menu/croix superposées dans le menu mobile ; fil d'Ariane sans style sur la fiche produit (CSS désormais chargé par le snippet, `tapis-breadcrumbs.css`) ; « Page d'accueil » (collection frontpage) exclue du fil d'Ariane ; coloris sans visuel → boutons texte au lieu de pastilles vides ; barre d'achat fixe et bouton « Filtrer » masqués quand le menu, le panier ou la recherche sont ouverts.
-- Non testable pour l'instant : l'ajout au panier, car toutes les variantes du produit de test sont épuisées (stock à 0) ; le panier latéral s'ouvre bien (vide).
+- Panier (après ajout de stock) : ajout depuis la fiche (Gris / 160 × 230 cm) → panier latéral ouvert avec la bonne variante, pastille du panier à jour, bouton « Ajouté au panier » ; page panier : quantité modifiée (2 → total 498 €), suppression → panier vide et pastille retirée ; panier latéral vérifié à 390 px.
+- Corrections : virgule parasite après la valeur d'option dans le panier latéral (héritée de Dawn) supprimée ; cartes produits : coloris sans visuel → « 4 coloris » (ou les noms si 3 ou moins) au lieu de pastilles grises vides.
 - Le bandeau de cookies de Shopify réapparaît à chaque page en local (127.0.0.1) : comportement de l'aperçu, pas du thème.
 
 ## Décisions prises
@@ -125,8 +126,7 @@ Aperçu `shopify theme dev` sur le thème de développement (jamais publié). Te
 - Nom de la marque et logo : non fournis (le thème utilise le nom de la boutique Shopify).
 
 ## Actions à faire par le propriétaire (plus tard)
-- Produit de test : mettre du stock sur au moins une variante (ou « Continuer à vendre en cas de rupture ») pour tester l'ajout au panier.
-- Coloris : pour des pastilles colorées, définir une nuance par valeur (catégorie de produit + métachamp couleur Shopify) ou associer une photo à chaque variante ; sinon le thème affiche des boutons texte.
+- Coloris : pour des pastilles colorées, définir une nuance par valeur (catégorie de produit + métachamp couleur Shopify) ou associer une photo à chaque variante ; sinon le thème affiche des boutons texte (fiche) et « N coloris » (cartes).
 - Aperçu à l'échelle : renseigner `tapis.texture_variante` (photo du tapis vu de dessus) sur chaque variante ; à défaut, la photo de la variante ou du produit est utilisée, et une photo de pièce rend l'aperçu peu lisible.
 - Collections : renseigner pour chacune une description éditoriale et une photo (Produits → Collections).
 - Créer les métachamps listés dans `docs/DESIGN-SYSTEM.md` (Paramètres → Données personnalisées), dont `tapis.texture_variante` sur les variantes (photo du tapis vu de dessus pour chaque coloris).

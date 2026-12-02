@@ -97,6 +97,25 @@
         {%- assign color_index = color_position | plus: 0 | minus: 1 -%}
         {%- assign color_option = product.options_with_values[color_index] -%}
         {%- assign color_values = color_option.values -%}
+        {%- liquid
+          # Pastilles seulement si au moins un coloris a un visuel ; sinon, ligne de texte.
+          assign has_swatch_visual = false
+          for v in color_values
+            if v.swatch.image or v.swatch.color or v.variant.featured_media
+              assign has_swatch_visual = true
+              break
+            endif
+          endfor
+        -%}
+        {%- unless has_swatch_visual -%}
+          <p class="tapis-card__sizes tapis-small tapis-muted">
+            {%- if color_values.size <= 3 -%}
+              {{ color_values | join: ' · ' | escape }}
+            {%- else -%}
+              {{- 'tapis.card.colors_count' | t: count: color_values.size -}}
+            {%- endif -%}
+          </p>
+        {%- else -%}
         <div class="tapis-card__swatches">
           <span class="visually-hidden">{{ color_option.name | escape }} :</span>
           <ul class="tapis-card__swatch-list list-unstyled" role="list">
@@ -123,6 +142,7 @@
             {%- endif -%}
           </ul>
         </div>
+        {%- endunless -%}
       {%- endif -%}
 
       {%- if show_sizes and size_position != blank -%}

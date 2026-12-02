@@ -535,6 +535,10 @@
   "tapis": {
     "card": {
       "placeholder_title": "Rug name",
+      "colors_count": {
+        "one": "{{ count }} colour",
+        "other": "{{ count }} colours"
+      },
       "sizes_range": {
         "one": "{{ count }} size: {{ min }}",
         "other": "{{ count }} sizes, from {{ min }} to {{ max }}"

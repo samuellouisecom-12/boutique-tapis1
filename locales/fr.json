@@ -547,6 +547,10 @@
   "tapis": {
     "card": {
       "placeholder_title": "Nom du tapis",
+      "colors_count": {
+        "one": "{{ count }} coloris",
+        "other": "{{ count }} coloris"
+      },
       "sizes_range": {
         "one": "{{ count }} dimension : {{ min }}",
         "other": "{{ count }} dimensions, de {{ min }} à {{ max }}"
