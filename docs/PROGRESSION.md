@@ -24,7 +24,7 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 | 14 | SEO | ✅ | étape 9 |
 | 15 | Performances | ✅ à mesurer sur la boutique (Lighthouse) | étape 9 |
 | 16 | Tests fonctionnels | ✅ boutique réelle testée, panier compris | voir journal |
-| 17 | Corrections finales | 🟡 corrections issues de la boutique réelle faites | voir journal |
+| 17 | Corrections finales | ✅ audit accessibilité, mouvement, code ; reste : contenus du propriétaire | voir journal |
 
 ## Journal
 ### 2 décembre 2026 — Étapes 1 à 5
@@ -119,6 +119,15 @@ Aperçu `shopify theme dev` sur le thème de développement (jamais publié). Te
 - Corrections : virgule parasite après la valeur d'option dans le panier latéral (héritée de Dawn) supprimée ; cartes produits : coloris sans visuel → « 4 coloris » (ou les noms si 3 ou moins) au lieu de pastilles grises vides.
 - Le bandeau de cookies de Shopify réapparaît à chaque page en local (127.0.0.1) : comportement de l'aperçu, pas du thème.
 
+### 2 décembre 2026 — Étape 17 (corrections finales)
+- Console : aucune erreur JavaScript du thème. Seule erreur : le composant compte client de Shopify cherche le menu « customer-account-main-menu », absent de la boutique (voir actions propriétaire).
+- Accessibilité (accueil, collection, produit, contact) : aucune image sans texte alternatif, aucun bouton ou lien sans nom, aucun champ sans étiquette, aucun saut de niveau de titre, un seul H1, langue `fr` ; focus clavier visible (contour 2 px) sur coloris, dimensions, accordéons et zoom ; contrastes conformes AA sur collection, produit et contact (sur l'accueil, textes posés sur photos : à revérifier avec les vraies photos).
+- Liens légaux du footer agrandis à 24 px de haut (cible tactile minimale WCAG 2.5.8).
+- Mouvement : règle globale « mouvement réduit » + classe équivalente si les animations sont désactivées dans les réglages ; inclinaison, parallaxe et rail suspendu réservés à la souris ; effets de survol limités aux appareils qui les gèrent.
+- Code : aucun TODO, `console.log` ni code de débogage ; deux icônes inutilisées supprimées (`tapis-icon-arrow.svg`, `tapis-icon-chevron.svg`).
+- README : présentation du projet en tête (les notes de Dawn restent en dessous).
+- Non vérifiable en local : la page 404 (l'aperçu CLI répond 401) ; à contrôler via le lien de prévisualisation.
+
 ## Décisions prises
 - ✅ 2 décembre 2026 — Gris taupe passé de `#77736B` à **`#6F6B63`** (4,87:1 sur ivoire, AA). Sur beige : grand texte uniquement.
 
@@ -126,6 +135,8 @@ Aperçu `shopify theme dev` sur le thème de développement (jamais publié). Te
 - Nom de la marque et logo : non fournis (le thème utilise le nom de la boutique Shopify).
 
 ## Actions à faire par le propriétaire (plus tard)
+- Navigation : créer le menu « customer-account-main-menu » (Boutique en ligne → Navigation) ou le laisser tel quel — le compte client Shopify utilise alors ses liens par défaut.
+- Avant mise en ligne : remplacer tous les [À REMPLACER], choisir les photos, mesurer Lighthouse sur le lien de prévisualisation, vérifier la page 404, puis seulement publier (sur votre décision).
 - Coloris : pour des pastilles colorées, définir une nuance par valeur (catégorie de produit + métachamp couleur Shopify) ou associer une photo à chaque variante ; sinon le thème affiche des boutons texte (fiche) et « N coloris » (cartes).
 - Aperçu à l'échelle : renseigner `tapis.texture_variante` (photo du tapis vu de dessus) sur chaque variante ; à défaut, la photo de la variante ou du produit est utilisée, et une photo de pièce rend l'aperçu peu lisible.
 - Collections : renseigner pour chacune une description éditoriale et une photo (Produits → Collections).

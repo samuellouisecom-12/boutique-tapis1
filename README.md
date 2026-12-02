@@ -1,4 +1,27 @@
-# Dawn
+# Thème « Tapis » — boutique de tapis haut de gamme
+
+Thème Shopify sur mesure, construit sur **Dawn 16.2.0** (thème officiel) : Liquid, CSS et JavaScript natifs, sans dépendance externe ni étape de compilation.
+
+## Documentation du projet
+- [`docs/CAHIER-DES-CHARGES.md`](docs/CAHIER-DES-CHARGES.md) — demande initiale.
+- [`docs/DESIGN-SYSTEM.md`](docs/DESIGN-SYSTEM.md) — couleurs, typographies, composants, sections, métachamps.
+- [`docs/PROGRESSION.md`](docs/PROGRESSION.md) — étapes, journal, décisions et **actions à faire par le propriétaire**.
+
+## Fichiers du thème
+- Fichiers ajoutés préfixés `tapis-` (sections, snippets, assets) ; variables CSS `--tapis-*` ; réglages `tapis_*`.
+- Textes de la vitrine en français et en anglais (`locales/fr.json`, `locales/en.default.json`, clés `tapis.*`).
+- Textes provisoires marqués **[À REMPLACER]** : rien n'est inventé (avis, notes, atelier, origine, engagements).
+
+## Travailler en local
+```sh
+shopify theme dev --store gn3jk4-mz.myshopify.com   # aperçu local sur un thème de développement
+shopify theme check                                 # contrôle : 0 erreur, 9 avertissements d'origine Dawn
+```
+Ne jamais publier ce thème ni pousser vers une branche liée au thème en ligne sans accord explicite.
+
+---
+
+## Dawn (thème de base)
 
 [![Build status](https://github.com/shopify/dawn/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Shopify/dawn/actions/workflows/ci.yml?query=branch%3Amain)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?color=informational)](/.github/CONTRIBUTING.md)

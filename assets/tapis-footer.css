@@ -151,6 +151,9 @@
 }
 
 .tapis-footer .copyright__content a {
+  display: inline-block;
+  min-height: 2.4rem; /* cible tactile minimale 24 px (WCAG 2.5.8) */
+  padding-block: 0.3rem;
   color: inherit;
 }
 
