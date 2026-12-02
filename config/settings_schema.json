@@ -251,8 +251,8 @@
         "type": "range",
         "id": "tapis_body_size",
         "label": "Texte courant",
-        "min": 15,
-        "max": 17,
+        "min": 14,
+        "max": 18,
         "step": 1,
         "unit": "px",
         "default": 16
@@ -261,8 +261,8 @@
         "type": "range",
         "id": "tapis_nav_size",
         "label": "Navigation et boutons",
-        "min": 13,
-        "max": 15,
+        "min": 12,
+        "max": 16,
         "step": 1,
         "unit": "px",
         "default": 14

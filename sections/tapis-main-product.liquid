@@ -636,8 +636,8 @@
       "id": "preview_source",
       "label": "Image utilisée pour l'aperçu",
       "options": [
-        { "value": "texture", "label": "Texture de la variante (métachamp), sinon photo de la variante" },
-        { "value": "photo", "label": "Photo de la variante, sinon texture" }
+        { "value": "texture", "label": "Texture de la variante, sinon sa photo" },
+        { "value": "photo", "label": "Photo de la variante, sinon sa texture" }
       ],
       "default": "texture",
       "info": "Métachamp de variante « tapis.texture_variante » : une photo du tapis vu de dessus donne le meilleur rendu."
@@ -683,11 +683,10 @@
     {
       "type": "range",
       "id": "excerpt_words",
-      "label": "Longueur de l'extrait",
+      "label": "Longueur de l'extrait (en mots)",
       "min": 15,
       "max": 60,
       "step": 5,
-      "unit": "mots",
       "default": 30
     },
     {
@@ -774,7 +773,7 @@
           "options": [
             { "value": "description", "label": "Description du produit" },
             { "value": "composition", "label": "Métachamp : composition et matières" },
-            { "value": "dimensions", "label": "Métachamp : dimensions (sinon dimensions disponibles)" },
+            { "value": "dimensions", "label": "Métachamp : dimensions (ou tailles disponibles)" },
             { "value": "epaisseur", "label": "Métachamp : épaisseur" },
             { "value": "entretien", "label": "Métachamp : entretien" },
             { "value": "origine", "label": "Métachamp : origine et fabrication" },
