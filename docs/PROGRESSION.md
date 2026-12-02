@@ -17,7 +17,7 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 | 7 | Page d'accueil | ✅ à vérifier avec de vrais produits | étape 3 |
 | 8 | Pages collections | ✅ à vérifier avec de vrais produits et filtres | étape 4 |
 | 9 | Page produit | ✅ à vérifier avec de vrais produits | étape 5 |
-| 10 | Interactions immersives | ⏳ | |
+| 10 | Interactions immersives | ✅ | étape 6 |
 | 11 | Panier | ⏳ | |
 | 12 | Pages informatives | ⏳ | |
 | 13 | Optimisation mobile | ⏳ | |
@@ -80,6 +80,12 @@ Principe : **extension** des sections Dawn (pas de réécriture) pour garder int
 - Recommandations Shopify natives ; « Vus récemment » mémorisé dans le navigateur (aucune application, aucun cookie).
 - Testé sur maquette (1440 px et 375 px) : proportions, fondu entre coloris, prix, épuisé, URL, dialogues (focus rendu), barre fixe, aucun débordement.
 - `theme check` : 0 erreur, 9 avertissements Dawn (aucun nouveau).
+
+### 2 décembre 2026 — Étape 10 (interactions immersives)
+Déjà en place : galerie suspendue (rail), aperçu produit 3D, inclinaison souris, zooms discrets, menus, apparitions au défilement (Dawn).
+- Hero : profondeur au défilement en CSS seul (`animation-timeline: view()`), sans JavaScript ; ignorée par les navigateurs qui ne la gèrent pas, coupée si mouvement réduit ou animations désactivées.
+- Cartes produits : la 2e photo apparaît aussi au clavier (`:focus-within`), rien n'exige la souris.
+- Aperçu Shopify : le thème de développement (id 213959737682) est envoyé, mais `shopify theme dev` s'arrête avec « lost its lock » quelques secondes après le démarrage (voir actions propriétaire).
 
 ## Décisions prises
 - ✅ 2 décembre 2026 — Gris taupe passé de `#77736B` à **`#6F6B63`** (4,87:1 sur ivoire, AA). Sur beige : grand texte uniquement.

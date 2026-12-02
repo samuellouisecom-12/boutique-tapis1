@@ -160,3 +160,12 @@
   margin: 0;
   font-variant-numeric: tabular-nums;
 }
+
+/* Même effet au clavier qu'au survol : rien n'exige la souris. */
+.tapis-card--has-secondary:focus-within .tapis-card__image--secondary {
+  opacity: 1;
+}
+
+.tapis-card--has-secondary:focus-within .tapis-card__image--primary {
+  opacity: 0;
+}

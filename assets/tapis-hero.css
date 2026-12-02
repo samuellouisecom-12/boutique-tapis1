@@ -233,3 +233,21 @@
     transform: none;
   }
 }
+
+/* Profondeur au défilement : la photo glisse un peu moins vite que la page (CSS seul, navigateurs récents).
+   Désactivé si le visiteur réduit les animations ou si le réglage « animations » est coupé. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.tapis-motion-off) .tapis-hero__media {
+      animation: tapis-hero-depth linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes tapis-hero-depth {
+  to {
+    transform: translateY(14%);
+  }
+}
