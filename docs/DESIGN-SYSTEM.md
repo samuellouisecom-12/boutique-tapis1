@@ -17,7 +17,7 @@ Le code lit ces réglages via `snippets/tapis-variables.liquid`, qui les expose 
 | Fond principal — ivoire chaud | `--tapis-color-ivoire` | `#F7F5F0` | Fond dominant |
 | Fond secondaire — beige naturel | `--tapis-color-beige` | `#EAE4DA` | Newsletter, fonds d'images, alternance |
 | Texte principal — noir charbon | `--tapis-color-text` | `#252521` | Texte, boutons principaux |
-| Texte secondaire — gris taupe | `--tapis-color-text-muted` | `#77736B` | Sur-titres, légendes, bordures de champs |
+| Texte secondaire — gris taupe | `--tapis-color-text-muted` | `#6F6B63` (cahier des charges : `#77736B`, foncé pour l'accessibilité) | Sur-titres, légendes, bordures de champs |
 | Accent — vert olive | `--tapis-color-accent` | `#626B52` | Bouton d'achat, compteur panier, focus, états actifs (parcimonie) |
 | Accent secondaire — brun terre | `--tapis-color-accent-2` | `#A58A70` | Décoratif uniquement |
 | Bordures | `--tapis-color-border` | `#DDD8CF` | Séparateurs, pilules au repos |
@@ -36,14 +36,15 @@ Le code lit ces réglages via `snippets/tapis-variables.liquid`, qui les expose 
 | Texte \ fond | Ivoire | Beige | Blanc |
 |---|---|---|---|
 | Charbon | 14,1 ✅ | 12,2 ✅ | 15,4 ✅ |
-| Gris taupe | **4,33 ⚠️** | **3,73 ⚠️** | 4,72 ✅ |
+| Gris taupe `#6F6B63` (retenu) | 4,87 ✅ | **4,19 ⚠️** | 5,30 ✅ |
+| Gris taupe `#77736B` (d'origine) | 4,33 ⚠️ | 3,73 ⚠️ | 4,72 ✅ |
 | Olive | 5,15 ✅ | 4,44 ⚠️ | 5,61 ✅ |
 | Brun terre | 2,98 ❌ | 2,57 ❌ | 3,25 ❌ |
 | Blanc sur olive | 5,61 ✅ | | |
 
 ⚠️ = conforme uniquement pour le **grand texte** (≥ 24 px, ou ≥ 18,66 px en gras) ou les éléments d'interface (≥ 3:1).
 Règles appliquées :
-- Gris taupe : sur-titres en majuscules espacées, légendes ≥ 15 px, bordures de champs. **Décision en attente** : foncer légèrement le taupe (ex. `#6F6B63` : 4,87:1 sur ivoire, 4,19:1 sur beige) pour les petits textes. Ce changement n'est pas fait sans accord.
+- Gris taupe : **`#6F6B63` retenu (décision du 2 décembre 2026)**. Conforme AA sur ivoire et blanc. Sur beige (4,19:1), réservé au grand texte ; les petits textes secondaires sur beige passent en charbon.
 - Olive sur beige : jamais pour du petit texte.
 - Brun terre : jamais pour du texte, uniquement des filets et ornements.
 - Bordure `#DDD8CF` : décorative seulement. Les champs de formulaire utilisent le taupe (≥ 3:1).

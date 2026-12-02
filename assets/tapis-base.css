@@ -249,6 +249,12 @@ p {
   color: var(--tapis-color-text-muted);
 }
 
+/* Sur fond beige, le taupe n'atteint pas 4,5:1 : charbon à 75 % (5,9:1). */
+.color-scheme-2 .tapis-muted,
+.color-scheme-2 .tapis-eyebrow {
+  color: rgba(var(--color-foreground), 0.75);
+}
+
 /* Sur fond sombre/accent, le gris taupe n'est pas lisible : on dérive du texte du schéma. */
 .color-scheme-3 .tapis-muted,
 .color-scheme-4 .tapis-muted,

@@ -34,8 +34,10 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 - `layout/theme.liquid` : classes `tapis-motion-off` / `tapis-3d-off`, texte en charbon plein, chargement de `tapis-variables` + `tapis-base.css`.
 - `theme check` : 0 erreur, 9 avertissements Dawn (aucun nouveau).
 
+## Décisions prises
+- ✅ 2 décembre 2026 — Gris taupe passé de `#77736B` à **`#6F6B63`** (4,87:1 sur ivoire, AA). Sur beige : grand texte uniquement.
+
 ## Décisions en attente
-- ⚠️ **Gris taupe `#77736B`** : contraste 4,33:1 sur ivoire, sous le seuil AA (4,5:1) pour le petit texte. Proposition : `#6F6B63` (4,87:1 sur ivoire ; reste insuffisant sur beige, 4,19:1) pour les petits textes, ou réserver le taupe aux textes ≥ 18,66 px en gras ou ≥ 24 px. Pas de changement sans accord.
 - Nom de la marque et logo : non fournis (le thème utilise le nom de la boutique Shopify).
 
 ## Actions à faire par le propriétaire (plus tard)

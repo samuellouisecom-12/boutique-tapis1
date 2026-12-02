@@ -41,4 +41,5 @@ Références détaillées : `docs/CAHIER-DES-CHARGES.md`, `docs/DESIGN-SYSTEM.md
 - Métachamps produits : définitions documentées dans `docs/DESIGN-SYSTEM.md`, créées par le propriétaire ; accordéons masqués si vides.
 - Pages légales = politiques Shopify (admin), simplement liées par le thème.
 - Mega menu : piloté par des blocks du header (image + collection par entrée).
+- Gris taupe : `#6F6B63` (au lieu de `#77736B`, pour le contraste AA). Sur fond beige, petits textes secondaires en charbon.
 - Avis clients : section désactivée par défaut, conteneur pour bloc d'app ; aucune note dans les données structurées.
