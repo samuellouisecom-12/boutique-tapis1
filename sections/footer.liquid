@@ -4,6 +4,8 @@
 {{ 'component-list-menu.css' | asset_url | stylesheet_tag }}
 {{ 'component-list-payment.css' | asset_url | stylesheet_tag }}
 {{ 'component-list-social.css' | asset_url | stylesheet_tag }}
+{%- comment %} tapis: footer premium en colonnes {% endcomment %}
+{{ 'tapis-footer.css' | asset_url | stylesheet_tag }}
 
 {%- style -%}
   .footer {
@@ -27,7 +29,7 @@
   }
 {%- endstyle -%}
 
-<footer class="footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+<footer class="footer tapis-footer color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
   {%- liquid
     assign has_social_icons = true
     if settings.social_facebook_link == blank and settings.social_instagram_link == blank and settings.social_youtube_link == blank and settings.social_tiktok_link == blank and settings.social_twitter_link == blank and settings.social_pinterest_link == blank and settings.social_snapchat_link == blank and settings.social_tumblr_link == blank and settings.social_vimeo_link == blank
@@ -68,7 +70,7 @@
           >
             {%- for block in section.blocks -%}
               <div
-                class="footer-block grid__item{% if block.type == 'link_list' %} footer-block--menu{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                class="footer-block grid__item tapis-footer__block tapis-footer__block--{{ block.type }}{% if block.type == 'link_list' %} footer-block--menu{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                 {{ block.shopify_attributes }}
                 {% if settings.animations_reveal_on_scroll %}
                   data-cascade
@@ -82,6 +84,57 @@
                 {%- case block.type -%}
                   {%- when '@app' -%}
                     {% render block %}
+                  {%- when 'tapis_newsletter' -%}
+                    {%- liquid
+                      assign form_id = 'ContactFooter-' | append: block.id
+                      assign input_id = 'NewsletterFooter-' | append: block.id
+                    -%}
+                    <div class="tapis-footer__newsletter">
+                      {%- if block.settings.text != blank -%}
+                        <div class="rte tapis-small">{{ block.settings.text }}</div>
+                      {%- endif -%}
+                      {%- form 'customer', id: form_id, class: 'tapis-footer__newsletter-form' -%}
+                        <input type="hidden" name="contact[tags]" value="newsletter">
+                        <label class="visually-hidden" for="{{ input_id }}">{{ 'newsletter.label' | t }}</label>
+                        <div class="tapis-footer__newsletter-row">
+                          <input
+                            id="{{ input_id }}"
+                            type="email"
+                            name="contact[email]"
+                            class="tapis-field"
+                            value="{{ form.email }}"
+                            autocomplete="email"
+                            autocorrect="off"
+                            autocapitalize="off"
+                            placeholder="{{ 'newsletter.label' | t }}"
+                            required
+                            aria-required="true"
+                            {% if form.errors %}
+                              aria-invalid="true"
+                              aria-describedby="{{ form_id }}-error"
+                            {% elsif form.posted_successfully? %}
+                              aria-describedby="{{ form_id }}-success"
+                            {% endif %}
+                          >
+                          <button type="submit" class="button tapis-footer__newsletter-button">
+                            {{ block.settings.button_label | default: 'S’inscrire' | escape }}
+                          </button>
+                        </div>
+                        {%- if form.errors -%}
+                          <p class="tapis-small tapis-footer__message" id="{{ form_id }}-error" role="alert">
+                            {{ form.errors.translated_fields.email | capitalize }}
+                            {{ form.errors.messages.email }}
+                          </p>
+                        {%- elsif form.posted_successfully? -%}
+                          <p class="tapis-small tapis-footer__message" id="{{ form_id }}-success" role="status" tabindex="-1">
+                            {{ 'newsletter.success' | t }}
+                          </p>
+                        {%- endif -%}
+                        {%- if block.settings.legal_note != blank -%}
+                          <div class="rte tapis-small tapis-muted tapis-footer__legal">{{ block.settings.legal_note }}</div>
+                        {%- endif -%}
+                      {%- endform -%}
+                    </div>
                   {%- when 'text' -%}
                     <div class="footer-block__details-content rte">
                       {{ block.settings.subtext }}
@@ -302,7 +355,9 @@
         <small class="copyright__content"
           >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url -}}
         </small>
-        <small class="copyright__content">{{ powered_by_link }}</small>
+        {%- if section.settings.tapis_show_powered_by -%}
+          <small class="copyright__content">{{ powered_by_link }}</small>
+        {%- endif -%}
         {%- if section.settings.show_policy -%}
           <ul class="policies list-unstyled">
             {%- for policy in shop.policies -%}
@@ -421,6 +476,37 @@
           "default": "center"
         }
       ]
+    },
+    {
+      "type": "tapis_newsletter",
+      "name": "Newsletter (colonne)",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "label": "Titre",
+          "default": "Restons en contact"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Texte",
+          "default": "<p>Recevez nos inspirations, nos nouveautés et nos conseils décoration.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Texte du bouton",
+          "default": "S’inscrire"
+        },
+        {
+          "type": "richtext",
+          "id": "legal_note",
+          "label": "Mention sous le formulaire",
+          "info": "Par exemple un lien vers votre politique de confidentialité."
+        }
+      ]
     }
   ],
   "settings": [
@@ -438,7 +524,7 @@
     {
       "type": "checkbox",
       "id": "newsletter_enable",
-      "default": true,
+      "default": false,
       "label": "t:sections.footer.settings.newsletter_enable.label"
     },
     {
@@ -454,7 +540,7 @@
     {
       "type": "checkbox",
       "id": "enable_follow_on_shop",
-      "default": true,
+      "default": false,
       "label": "t:sections.footer.settings.enable_follow_on_shop.label",
       "info": "t:sections.footer.settings.enable_follow_on_shop.info"
     },
@@ -491,6 +577,12 @@
       "default": true,
       "label": "t:sections.footer.settings.show_policy.label",
       "info": "t:sections.footer.settings.show_policy.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "tapis_show_powered_by",
+      "label": "Afficher la mention « Optimisé par Shopify »",
+      "default": false
     },
     {
       "type": "header",
@@ -534,10 +626,16 @@
   "default": {
     "blocks": [
       {
+        "type": "brand_information"
+      },
+      {
         "type": "link_list"
       },
       {
-        "type": "text"
+        "type": "link_list"
+      },
+      {
+        "type": "tapis_newsletter"
       }
     ]
   }

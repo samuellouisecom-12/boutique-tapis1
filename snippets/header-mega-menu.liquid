@@ -1,5 +1,6 @@
 {% doc %}
   Renders the header menu in the mega menu style.
+  tapis: ajoute une colonne de photos (blocs « Photo du mega menu » ou photos des collections liées).
 
   @param {object} [section] - The current header section context, supplied implicitly when rendered from that section and used for menu settings.
 
@@ -12,6 +13,39 @@
     {%- for link in section.settings.menu.links -%}
       <li>
         {%- if link.links != blank -%}
+          {%- liquid
+            assign item_key = link.title | downcase | strip
+            assign card_count = 0
+            assign max_cards = section.settings.tapis_mega_max_images | default: 3
+          -%}
+          {%- capture mega_cards -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'tapis_mega_card' -%}
+                {%- assign block_key = block.settings.menu_item | downcase | strip -%}
+                {%- if block_key == item_key and card_count < max_cards -%}
+                  {%- assign card_count = card_count | plus: 1 -%}
+                  {%- render 'tapis-mega-card',
+                    image: block.settings.image,
+                    collection: block.settings.collection,
+                    title: block.settings.title,
+                    caption: block.settings.caption,
+                    url: block.settings.link,
+                    attributes: block.shopify_attributes
+                  -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            {%- if card_count == 0 and section.settings.tapis_mega_auto_images -%}
+              {%- for childlink in link.links -%}
+                {%- if childlink.type == 'collection_link' and childlink.object.featured_image != blank and card_count < max_cards -%}
+                  {%- assign card_count = card_count | plus: 1 -%}
+                  {%- render 'tapis-mega-card', collection: childlink.object, title: childlink.title, url: childlink.url -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endcapture -%}
+
           <header-menu>
             <details id="Details-HeaderMenu-{{ forloop.index }}" class="mega-menu">
               <summary
@@ -32,43 +66,50 @@
                 class="mega-menu__content color-{{ section.settings.menu_color_scheme }} gradient motion-reduce global-settings-popup"
                 tabindex="-1"
               >
-                <ul
-                  class="mega-menu__list page-width{% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
-                  role="list"
-                >
-                  {%- for childlink in link.links -%}
-                    <li>
-                      <a
-                        id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
-                        href="{{ childlink.url }}"
-                        class="mega-menu__link mega-menu__link--level-2 link{% if childlink.current %} mega-menu__link--active{% endif %}"
-                        {% if childlink.current %}
-                          aria-current="page"
-                        {% endif %}
-                      >
-                        {{ childlink.title | escape }}
-                      </a>
-                      {%- if childlink.links != blank -%}
-                        <ul class="list-unstyled" role="list">
-                          {%- for grandchildlink in childlink.links -%}
-                            <li>
-                              <a
-                                id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
-                                href="{{ grandchildlink.url }}"
-                                class="mega-menu__link link{% if grandchildlink.current %} mega-menu__link--active{% endif %}"
-                                {% if grandchildlink.current %}
-                                  aria-current="page"
-                                {% endif %}
-                              >
-                                {{ grandchildlink.title | escape }}
-                              </a>
-                            </li>
-                          {%- endfor -%}
-                        </ul>
-                      {%- endif -%}
-                    </li>
-                  {%- endfor -%}
-                </ul>
+                <div class="tapis-mega page-width{% if card_count > 0 %} tapis-mega--with-cards tapis-mega--cards-{{ card_count }}{% endif %}">
+                  <ul
+                    class="mega-menu__list{% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
+                    role="list"
+                  >
+                    {%- for childlink in link.links -%}
+                      <li>
+                        <a
+                          id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"
+                          href="{{ childlink.url }}"
+                          class="mega-menu__link mega-menu__link--level-2 link{% if childlink.current %} mega-menu__link--active{% endif %}"
+                          {% if childlink.current %}
+                            aria-current="page"
+                          {% endif %}
+                        >
+                          {{ childlink.title | escape }}
+                        </a>
+                        {%- if childlink.links != blank -%}
+                          <ul class="list-unstyled" role="list">
+                            {%- for grandchildlink in childlink.links -%}
+                              <li>
+                                <a
+                                  id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}"
+                                  href="{{ grandchildlink.url }}"
+                                  class="mega-menu__link link{% if grandchildlink.current %} mega-menu__link--active{% endif %}"
+                                  {% if grandchildlink.current %}
+                                    aria-current="page"
+                                  {% endif %}
+                                >
+                                  {{ grandchildlink.title | escape }}
+                                </a>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                  {%- if card_count > 0 -%}
+                    <ul class="tapis-mega__cards list-unstyled" role="list">
+                      {{ mega_cards }}
+                    </ul>
+                  {%- endif -%}
+                </div>
               </div>
             </details>
           </header-menu>

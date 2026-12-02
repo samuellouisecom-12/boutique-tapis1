@@ -125,6 +125,9 @@
 {%- endstyle -%}
 
 <script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
+{%- comment %} tapis: styles et comportements du header de la boutique {% endcomment %}
+{{ 'tapis-header.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'tapis-header.js' | asset_url }}" defer="defer"></script>
 
 {%- liquid
   for block in section.blocks
@@ -137,6 +140,12 @@
 {% liquid
   assign header_tag = 'div'
 
+  # tapis: header transparent sur la première section de l'accueil
+  assign tapis_transparent = false
+  if section.settings.tapis_transparent_home and request.page_type == 'index'
+    assign tapis_transparent = true
+  endif
+
   if section.settings.sticky_header_type != 'none'
     assign header_tag = 'sticky-header'
   endif
@@ -146,7 +155,10 @@
   {% if header_tag == 'sticky-header' %}
     data-sticky-type="{{ section.settings.sticky_header_type }}"
   {% endif %}
-  class="header-wrapper color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}"
+  class="header-wrapper color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %} tapis-header{% if tapis_transparent %} tapis-header--transparent tapis-header--text-{{ section.settings.tapis_transparent_text }}{% endif %}"
+  {% if tapis_transparent %}
+    data-tapis-transparent
+  {% endif %}
 >
   {%- liquid
     assign social_links = false
@@ -181,12 +193,25 @@
     -%}
 
     {%- if section.settings.logo_position != 'middle-center' -%}
-      {%- if request.page_type == 'index' -%}
-        <h1 class="header__heading">
-      {%- endif -%}
       <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
+        {%- if tapis_transparent and section.settings.tapis_transparent_logo != blank -%}
+          <div class="header__heading-logo-wrapper tapis-header__logo-transparent">
+            {%- assign logo_alt = section.settings.tapis_transparent_logo.alt | default: shop.name | escape -%}
+            {%- assign logo_height = settings.logo_width | divided_by: section.settings.tapis_transparent_logo.aspect_ratio -%}
+            {{
+              section.settings.tapis_transparent_logo
+              | image_url: width: 600
+              | image_tag:
+                class: 'header__heading-logo',
+                height: logo_height,
+                width: settings.logo_width,
+                alt: logo_alt,
+                preload: true
+            }}
+          </div>
+        {%- endif -%}
         {%- if settings.logo != blank -%}
-          <div class="header__heading-logo-wrapper">
+          <div class="header__heading-logo-wrapper{% if tapis_transparent and section.settings.tapis_transparent_logo != blank %} tapis-header__logo-solid{% endif %}">
             {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
             {%- assign logo_height = settings.logo_width | divided_by: settings.logo.aspect_ratio -%}
             {% capture sizes %}(max-width: {{ settings.logo_width | times: 2 }}px) 50vw, {{ settings.logo_width }}px{% endcapture %}
@@ -205,12 +230,9 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <span class="h2 tapis-header__wordmark">{{ shop.name }}</span>
         {%- endif -%}
       </a>
-      {%- if request.page_type == 'index' -%}
-        </h1>
-      {%- endif -%}
     {%- endif -%}
 
     {%- liquid
@@ -224,12 +246,25 @@
     %}
 
     {%- if section.settings.logo_position == 'middle-center' -%}
-      {%- if request.page_type == 'index' -%}
-        <h1 class="header__heading">
-      {%- endif -%}
       <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
+        {%- if tapis_transparent and section.settings.tapis_transparent_logo != blank -%}
+          <div class="header__heading-logo-wrapper tapis-header__logo-transparent">
+            {%- assign logo_alt = section.settings.tapis_transparent_logo.alt | default: shop.name | escape -%}
+            {%- assign logo_height = settings.logo_width | divided_by: section.settings.tapis_transparent_logo.aspect_ratio -%}
+            {{
+              section.settings.tapis_transparent_logo
+              | image_url: width: 600
+              | image_tag:
+                class: 'header__heading-logo',
+                height: logo_height,
+                width: settings.logo_width,
+                alt: logo_alt,
+                preload: true
+            }}
+          </div>
+        {%- endif -%}
         {%- if settings.logo != blank -%}
-          <div class="header__heading-logo-wrapper">
+          <div class="header__heading-logo-wrapper{% if tapis_transparent and section.settings.tapis_transparent_logo != blank %} tapis-header__logo-solid{% endif %}">
             {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
             {%- assign logo_height = settings.logo_width | divided_by: settings.logo.aspect_ratio -%}
             {% capture sizes %}(min-width: 750px) {{ settings.logo_width }}px, 50vw{% endcapture %}
@@ -248,12 +283,9 @@
             }}
           </div>
         {%- else -%}
-          <span class="h2">{{ shop.name }}</span>
+          <span class="h2 tapis-header__wordmark">{{ shop.name }}</span>
         {%- endif -%}
       </a>
-      {%- if request.page_type == 'index' -%}
-        </h1>
-      {%- endif -%}
     {%- endif -%}
 
     <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
@@ -287,7 +319,7 @@
           menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}"
           class="header__icon header__icon--account link focus-inset"
         >
-          <span slot="signed-out-avatar" class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+          <span slot="signed-out-avatar" class="svg-wrapper">{{ 'tapis-icon-account.svg' | inline_asset_content }}</span>
           <span slot="signed-out-avatar" class="visually-hidden">{{ 'customer.log_in' | t }}</span>
         </shopify-account>
       {%- endif -%}
@@ -300,11 +332,7 @@
       {%- endfor -%}
 
       <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
-        {% if cart == empty %}
-          <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
-        {% else %}
-          <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
-        {% endif %}
+        <span class="svg-wrapper">{{ 'tapis-icon-bag.svg' | inline_asset_content }}</span>
         <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
         {%- if cart != empty -%}
           <div class="cart-count-bubble">
@@ -502,7 +530,7 @@
 {
   "name": "t:sections.header.name",
   "class": "section-header",
-  "max_blocks": 3,
+  "max_blocks": 16,
   "settings": [
     {
       "type": "select",
@@ -568,7 +596,7 @@
           "label": "t:sections.header.settings.menu_type_desktop.options__3.label"
         }
       ],
-      "default": "dropdown",
+      "default": "mega",
       "label": "t:sections.header.settings.menu_type_desktop.label"
     },
     {
@@ -603,6 +631,59 @@
     },
     {
       "type": "header",
+      "content": "Header transparent (accueil)"
+    },
+    {
+      "type": "checkbox",
+      "id": "tapis_transparent_home",
+      "label": "Header transparent sur la première section de l'accueil",
+      "info": "Le header devient opaque dès que le visiteur fait défiler la page ou ouvre un menu.",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "tapis_transparent_text",
+      "label": "Couleur du texte en mode transparent",
+      "options": [
+        {
+          "value": "light",
+          "label": "Claire (photo sombre)"
+        },
+        {
+          "value": "dark",
+          "label": "Foncée (photo claire)"
+        }
+      ],
+      "default": "light"
+    },
+    {
+      "type": "image_picker",
+      "id": "tapis_transparent_logo",
+      "label": "Logo pour le mode transparent",
+      "info": "Facultatif. Par exemple une version blanche du logo."
+    },
+    {
+      "type": "header",
+      "content": "Mega menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "tapis_mega_auto_images",
+      "label": "Afficher automatiquement les photos des collections",
+      "info": "Si aucun bloc « Photo du mega menu » n'est défini pour une rubrique, les photos des collections liées sont utilisées.",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "tapis_mega_max_images",
+      "label": "Nombre maximum de photos par rubrique",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "header",
       "content": "t:sections.header.settings.header__1.content"
     },
     {
@@ -624,14 +705,14 @@
     {
       "type": "checkbox",
       "id": "enable_country_selector",
-      "default": true,
+      "default": false,
       "label": "t:sections.header.settings.enable_country_selector.label",
       "info": "t:sections.header.settings.enable_country_selector.info"
     },
     {
       "type": "checkbox",
       "id": "enable_language_selector",
-      "default": true,
+      "default": false,
       "label": "t:sections.header.settings.enable_language_selector.label",
       "info": "t:sections.header.settings.enable_language_selector.info"
     },
@@ -681,6 +762,47 @@
   "blocks": [
     {
       "type": "@app"
+    },
+    {
+      "type": "tapis_mega_card",
+      "name": "Photo du mega menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "menu_item",
+          "label": "Rubrique du menu",
+          "info": "Titre exact de l'élément de premier niveau du menu (ex. « Collections »).",
+          "default": "Collections"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Photo"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection",
+          "info": "Utilisée pour le lien, et pour la photo si aucune photo n'est choisie."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Titre",
+          "info": "Par défaut : titre de la collection."
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Légende"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Lien",
+          "info": "Par défaut : lien de la collection."
+        }
+      ]
     }
   ]
 }

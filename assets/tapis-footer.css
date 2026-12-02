@@ -1,0 +1,163 @@
+/*
+ * tapis-footer.css — Footer en colonnes (marque / collections / aide / newsletter).
+ * Chargé par sections/footer.liquid, après section-footer.css de Dawn.
+ */
+
+.tapis-footer .footer__content-top {
+  padding-bottom: clamp(4rem, 6vw, 7.2rem);
+}
+
+/* Grille : 1 colonne (mobile), 2 (tablette), 4 colonnes éditoriales (ordinateur) */
+.tapis-footer .footer__blocks-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4rem;
+  margin: 0;
+  padding: 0;
+}
+
+.tapis-footer .footer__blocks-wrapper > .grid__item {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media screen and (min-width: 750px) {
+  .tapis-footer .footer__blocks-wrapper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4.8rem 4rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .tapis-footer .footer__blocks-wrapper {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    gap: 4.8rem 6.4rem;
+  }
+
+  .tapis-footer .footer__blocks-wrapper:has(> :nth-child(4):last-child) {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+}
+
+/* La newsletter « globale » de Dawn est remplacée par le bloc colonne : on masque le conteneur vide. */
+.tapis-footer .footer-block--newsletter:not(:has(*)) {
+  display: none;
+}
+
+/* Titres de colonnes : sur-titres discrets */
+.tapis-footer .footer-block__heading {
+  margin: 0 0 1.6rem;
+  font-family: var(--font-body-family);
+  font-size: var(--tapis-eyebrow-size);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+/* Bloc marque : titre éditorial en Fraunces */
+.tapis-footer .footer-block__brand-info .footer-block__heading {
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.2rem, 2.2vw, 2.8rem);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: var(--tapis-heading-tracking);
+  line-height: 1.2;
+  text-transform: none;
+  color: rgb(var(--color-foreground));
+}
+
+.tapis-footer .footer-block__brand-info .rte {
+  max-width: 36ch;
+  font-size: var(--tapis-small-size);
+  line-height: 1.7;
+}
+
+/* Liens */
+.tapis-footer .footer-block__details-content .list-menu__item--link {
+  display: inline-block;
+  padding: 0.5rem 0;
+  font-size: var(--tapis-small-size);
+  line-height: 1.5;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .tapis-footer .footer-block__details-content .list-menu__item--link:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+}
+
+.tapis-footer .footer-block__details-content > li {
+  margin: 0;
+}
+
+/* Newsletter (colonne) */
+.tapis-footer__newsletter .rte {
+  margin-bottom: 1.6rem;
+}
+
+.tapis-footer__newsletter-row {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.tapis-footer__newsletter-row .tapis-field {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tapis-footer__newsletter-button {
+  flex: none;
+  min-width: auto;
+  padding: 0 2rem;
+}
+
+.tapis-footer__message {
+  margin: 1.2rem 0 0;
+}
+
+.tapis-footer__legal {
+  margin-top: 1.2rem;
+}
+
+.tapis-footer__legal a {
+  color: inherit;
+}
+
+/* Réseaux sociaux */
+.tapis-footer .footer__list-social {
+  justify-content: flex-start;
+  margin-top: 2rem;
+  margin-left: -1.1rem;
+}
+
+/* Bas de footer : paiements, langue/devise, mentions */
+.tapis-footer .footer__content-bottom {
+  border-top: 1px solid var(--tapis-color-border);
+  padding-top: 2.8rem;
+}
+
+.tapis-footer .copyright__content,
+.tapis-footer .policies li a {
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.tapis-footer .copyright__content a {
+  color: inherit;
+}
+
+.tapis-footer .list-payment {
+  gap: 0.6rem;
+}
+
+.tapis-footer .localization-form__select {
+  border-radius: var(--inputs-radius);
+}

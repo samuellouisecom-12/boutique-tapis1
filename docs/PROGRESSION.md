@@ -13,7 +13,7 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 | 3 | Configuration du projet local | ✅ branche `dev`, `CLAUDE.md`, `docs/` | étape 1 |
 | 4 | Design system | ✅ `docs/DESIGN-SYSTEM.md`, `tapis-base.css`, `tapis-3d.css`, `tapis-tilt.js` | étape 1 |
 | 5 | Réglages globaux | ✅ palette, typos, espacements, formes, mouvement, options de variantes | étape 1 |
-| 6 | Header et footer | ⏳ | |
+| 6 | Header et footer | ✅ à vérifier en prévisualisation | étape 2 |
 | 7 | Page d'accueil | ⏳ | |
 | 8 | Pages collections | ⏳ | |
 | 9 | Page produit | ⏳ | |
@@ -34,6 +34,15 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 - `layout/theme.liquid` : classes `tapis-motion-off` / `tapis-3d-off`, texte en charbon plein, chargement de `tapis-variables` + `tapis-base.css`.
 - `theme check` : 0 erreur, 9 avertissements Dawn (aucun nouveau).
 
+### 2 décembre 2026 — Étape 6 (header et footer)
+Principe : **extension** des sections Dawn (pas de réécriture) pour garder intacts le compteur panier, la recherche prédictive, le compte client et Shopify Markets.
+- Header (`sections/header.liquid`) : mega menu par défaut ; header **transparent** sur la 1re section de l'accueil (texte clair/foncé, logo alternatif facultatif), opaque au défilement, au survol, au focus et à l'ouverture d'un menu ; logo plus en `<h1>` (le H1 de l'accueil sera celui du hero) ; icônes fines `tapis-icon-*.svg` ; compteur panier rond olive.
+- Mega menu (`snippets/header-mega-menu.liquid` + `tapis-mega-card.liquid`) : colonne de photos via blocs « Photo du mega menu » (rubrique, photo, collection, titre, légende, lien) ou, à défaut, photos des collections liées ; ouverture au survol à la souris (`assets/tapis-header.js`), clic/clavier/Échap conservés.
+- Menu mobile : tiroir latéral Dawn restylé (Fraunces, 88 vw max 420 px).
+- Barre d'annonce : charbon, majuscules espacées, message neutre (« Découvrez nos nouvelles collections »).
+- Footer : bloc « Newsletter (colonne) » (`{% form 'customer' %}`), 4 colonnes marque / collections / aide / newsletter sur fond beige ; moyens de paiement réels (`shop.enabled_payment_types`), politiques Shopify, sélecteurs pays/devise et langue ; mention « Optimisé par Shopify » désactivable (masquée par défaut).
+- `theme check` : 0 erreur, 9 avertissements Dawn (aucun nouveau).
+
 ## Décisions prises
 - ✅ 2 décembre 2026 — Gris taupe passé de `#77736B` à **`#6F6B63`** (4,87:1 sur ivoire, AA). Sur beige : grand texte uniquement.
 
@@ -45,3 +54,5 @@ Légende : ✅ terminé · 🔄 en cours · ⏳ à faire · ⚠️ décision en 
 - Installer l'app gratuite **Shopify Search & Discovery** (filtres), à l'étape « collections ».
 - Créer les métachamps listés dans `docs/DESIGN-SYSTEM.md`, à l'étape « page produit ».
 - Connecter GitHub à Shopify sur un **thème non publié** (jamais sur le thème en ligne).
+- Menus (Boutique en ligne → Navigation) : `main-menu` avec Tous les tapis · Collections · Styles · Matières · Guide des tailles · Notre univers (sous-liens vers les collections pour le mega menu) ; un menu dédié « Collections » et « Aide et informations » pour le footer (par défaut : `main-menu` et `footer`).
+- Paramètres du thème → Informations sur la marque : titre et texte de présentation du footer.

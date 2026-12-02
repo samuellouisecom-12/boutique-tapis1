@@ -1,8 +1,5 @@
-{% if cart == empty %}
-  <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
-{% else %}
-  <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
-{% endif %}
+{%- comment %} tapis: icône de sac au trait fin (identique panier vide / plein ; le compteur rond indique le contenu) {% endcomment %}
+<span class="svg-wrapper">{{ 'tapis-icon-bag.svg' | inline_asset_content }}</span>
 
 <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
 {%- if cart != empty -%}

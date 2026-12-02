@@ -1,0 +1,312 @@
+/*
+ * tapis-header.css — Barre d'annonce, header, mega menu et menu mobile.
+ * Chargé par sections/header.liquid. Complète les styles Dawn sans les remplacer.
+ */
+
+/* ---------- Barre d'annonce ---------- */
+
+.announcement-bar__message {
+  min-height: 3.6rem;
+  padding: 0.9rem 0;
+  font-size: 1.2rem;
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.announcement-bar__link {
+  text-underline-offset: 0.3em;
+}
+
+/* ---------- Header ---------- */
+
+.tapis-header {
+  transition:
+    background-color var(--tapis-duration) var(--tapis-ease),
+    color var(--tapis-duration) var(--tapis-ease),
+    border-color var(--tapis-duration) var(--tapis-ease);
+}
+
+.tapis-header.header-wrapper--border-bottom {
+  border-bottom: 1px solid var(--tapis-color-border);
+}
+
+.tapis-header .header__menu-item {
+  padding: 1.2rem 1.4rem;
+  font-size: var(--tapis-nav-size);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.05em;
+  color: rgb(var(--color-foreground));
+}
+
+.tapis-header .header__menu-item span {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  padding-bottom: 0.3rem;
+  transition: background-size var(--tapis-duration) var(--tapis-ease-out);
+}
+
+@media (hover: hover) {
+  .tapis-header .header__menu-item:hover span {
+    background-size: 100% 1px;
+    text-decoration: none;
+  }
+}
+
+.tapis-header .header__active-menu-item,
+.tapis-header details[open] > .header__menu-item span {
+  background-size: 100% 1px;
+  text-decoration: none;
+}
+
+.tapis-header .header__menu-item .icon-caret {
+  width: 1rem;
+  right: 0.2rem;
+  opacity: 0.6;
+}
+
+.tapis-header__wordmark {
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.2rem, 2vw, 2.8rem);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+/* Icônes fines */
+.tapis-header .header__icon .svg-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tapis-header .header__icon .tapis-icon,
+.tapis-header .header__icon-close .tapis-icon,
+.tapis-header .menu-drawer-container .tapis-icon {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+/* Compteur panier rond (vert olive) */
+.tapis-header .cart-count-bubble {
+  top: 0.6rem;
+  bottom: auto;
+  left: auto;
+  right: 0.2rem;
+  min-width: 1.8rem;
+  width: auto;
+  height: 1.8rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background-color: var(--tapis-color-accent);
+  color: var(--tapis-color-white);
+  font-family: var(--font-body-family);
+  font-size: 1.1rem;
+  font-weight: var(--font-body-weight-bold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* ---------- Header transparent (première section de l'accueil) ---------- */
+
+/* La première section de la page remonte sous le header. --tapis-header-h est mesurée par tapis-header.js. */
+body:has(.tapis-header--transparent) #MainContent > .shopify-section:first-child {
+  margin-top: calc(-1 * var(--tapis-header-h, 0px));
+}
+
+.section-header:has(.tapis-header--transparent) {
+  margin-bottom: 0;
+}
+
+.tapis-header--transparent:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open])) {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+.tapis-header--transparent.tapis-header--text-light:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open])) {
+  --color-foreground: 255, 255, 255;
+}
+
+.tapis-header--transparent.tapis-header--text-dark:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open])) {
+  --color-foreground: var(--tapis-color-text-rgb);
+}
+
+/* Léger voile pour la lisibilité du texte clair sur photo, sans assombrir la photo */
+.tapis-header--transparent.tapis-header--text-light::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -3rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0));
+  opacity: 0;
+  transition: opacity var(--tapis-duration) var(--tapis-ease);
+}
+
+.tapis-header--transparent.tapis-header--text-light:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open]))::before {
+  opacity: 1;
+}
+
+.tapis-header--transparent {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Logo alternatif en mode transparent */
+.tapis-header__logo-transparent {
+  display: none;
+}
+
+.tapis-header--transparent:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open])) .tapis-header__logo-transparent {
+  display: block;
+}
+
+.tapis-header--transparent:not(.is-solid):not(:hover):not(:focus-within):not(:has(details[open])) .tapis-header__logo-solid {
+  display: none;
+}
+
+/* ---------- Mega menu ---------- */
+
+.tapis-header .mega-menu__content {
+  padding-top: 4rem;
+  padding-bottom: 4.8rem;
+  border-top: 1px solid var(--tapis-color-border);
+  border-bottom: 1px solid var(--tapis-color-border);
+  box-shadow: var(--tapis-shadow-soft);
+}
+
+.tapis-header .js .mega-menu__content,
+.js .tapis-header .mega-menu__content {
+  transform: translateY(-0.8rem);
+  transition:
+    opacity var(--tapis-duration) var(--tapis-ease),
+    transform var(--tapis-duration) var(--tapis-ease-out);
+}
+
+.js .tapis-header .mega-menu[open] .mega-menu__content {
+  transform: translateY(0);
+}
+
+.tapis-mega {
+  display: grid;
+  gap: 4.8rem;
+}
+
+.tapis-mega .mega-menu__list {
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 2rem 4rem;
+  padding: 0;
+  margin: 0;
+}
+
+.tapis-mega--with-cards {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+}
+
+.tapis-mega--with-cards.tapis-mega--cards-1 {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+.tapis-header .mega-menu__link {
+  color: var(--tapis-color-text-muted);
+  font-size: var(--tapis-body-size);
+  padding-block: 0.5rem;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+
+.tapis-header .mega-menu__link--level-2 {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  font-size: 2rem;
+  color: rgb(var(--color-foreground));
+  margin-bottom: 0.4rem;
+}
+
+.tapis-header .mega-menu__link:hover,
+.tapis-header .mega-menu__link--active {
+  color: rgb(var(--color-foreground));
+}
+
+.tapis-mega__cards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2.4rem;
+  margin: 0;
+}
+
+.tapis-mega__card-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.tapis-mega__card-media {
+  aspect-ratio: 4 / 5;
+  margin-bottom: 1.2rem;
+}
+
+.tapis-mega__card-media .placeholder-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tapis-mega__card-title {
+  font-family: var(--font-heading-family);
+  font-size: 1.8rem;
+  line-height: 1.3;
+}
+
+@media (hover: hover) {
+  .tapis-mega__card-link:hover .tapis-mega__card-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+}
+
+/* ---------- Menu mobile (tiroir latéral) ---------- */
+
+.tapis-header .menu-drawer {
+  width: min(42rem, 88vw);
+  border-right: 1px solid var(--tapis-color-border);
+}
+
+.tapis-header .menu-drawer__navigation {
+  padding: 2.4rem 0;
+}
+
+.tapis-header .menu-drawer__menu > li > .menu-drawer__menu-item {
+  padding: 1.2rem var(--tapis-gutter);
+  font-family: var(--font-heading-family);
+  font-size: 2.4rem;
+  line-height: 1.25;
+}
+
+.tapis-header .menu-drawer__submenu .menu-drawer__menu-item {
+  padding: 1rem var(--tapis-gutter);
+  font-family: var(--font-body-family);
+  font-size: var(--tapis-body-size);
+}
+
+.tapis-header .menu-drawer__menu-item--active {
+  background-color: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.tapis-header .menu-drawer__utility-links {
+  padding: 2.4rem var(--tapis-gutter);
+  background-color: var(--tapis-color-beige);
+}
+
+.tapis-header .menu-drawer__account {
+  font-size: var(--tapis-nav-size);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0.04em;
+}

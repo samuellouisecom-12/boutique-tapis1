@@ -1,0 +1,43 @@
+{% doc %}
+  Carte photo du mega menu (photo + titre + légende facultative).
+  La photo choisie a priorité ; à défaut, la photo de la collection est utilisée.
+
+  @param {image} [image] - Photo choisie dans l'éditeur
+  @param {collection} [collection] - Collection liée (lien et photo de repli)
+  @param {string} [title] - Titre affiché (par défaut : titre de la collection)
+  @param {string} [caption] - Légende courte
+  @param {string} [url] - Lien (par défaut : lien de la collection)
+  @param {string} [attributes] - Attributs de bloc pour l'éditeur de thème
+
+  @example
+  {% render 'tapis-mega-card', collection: childlink.object, title: childlink.title, url: childlink.url %}
+{% enddoc %}
+{%- liquid
+  assign card_image = image | default: collection.featured_image
+  assign card_title = title | default: collection.title
+  assign card_url = url | default: collection.url
+-%}
+<li class="tapis-mega__card" {{ attributes }}>
+  <a href="{{ card_url | default: '#' }}" class="tapis-mega__card-link tapis-zoom-trigger">
+    {%- comment %} Image décorative : le titre du lien suffit aux lecteurs d'écran {% endcomment %}
+    <div class="tapis-media tapis-media--zoom tapis-mega__card-media">
+      {%- if card_image != blank -%}
+        {{
+          card_image
+          | image_url: width: 720
+          | image_tag:
+            loading: 'lazy',
+            widths: '240, 360, 480, 720',
+            sizes: '(min-width: 990px) 22vw, 50vw',
+            alt: ''
+        }}
+      {%- else -%}
+        {{ 'collection-1' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    <span class="tapis-mega__card-title">{{ card_title | escape }}</span>
+    {%- if caption != blank -%}
+      <span class="tapis-mega__card-caption tapis-small tapis-muted">{{ caption | escape }}</span>
+    {%- endif -%}
+  </a>
+</li>
